@@ -14,9 +14,21 @@ if (!payloadPath) {
   process.exit(2);
 }
 
+function readJsonWithRetry(filePath, maxAttempts = 5) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return JSON.parse(fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
+    } catch (err) {
+      const transient = err && (err.code === 'EPERM' || err.code === 'EBUSY' || err.code === 'EACCES');
+      if (!transient || attempt === maxAttempts) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, attempt * 500);
+    }
+  }
+}
+
 let payload;
 try {
-  payload = JSON.parse(fs.readFileSync(payloadPath, 'utf8').replace(/^\uFEFF/, ''));
+  payload = readJsonWithRetry(payloadPath);
   validatePayload(payload);
 } catch (err) {
   console.error(err.message);
@@ -24,7 +36,19 @@ try {
 }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();
+const run = (cmd, args, cwd) => {
+  try {
+    return execFileSync(cmd, args, {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+    }).trim();
+  } catch (err) {
+    if (err.stderr) process.stderr.write(err.stderr);
+    throw err;
+  }
+};
 const repo = run('git', ['rev-parse', '--show-toplevel'], here);
 
 if (dryRun) {
@@ -35,7 +59,7 @@ if (dryRun) {
 const branch = `briefing/${payload.date}`;
 const onOrigin = (() => {
   try {
-    execFileSync('git', ['ls-remote', '--exit-code', '--heads', 'origin', branch], { cwd: repo, stdio: 'ignore' });
+    execFileSync('git', ['ls-remote', '--exit-code', '--heads', 'origin', branch], { cwd: repo, stdio: 'ignore', windowsHide: true });
     return true;
   } catch {
     return false;
@@ -47,6 +71,7 @@ if (onOrigin) {
 }
 // A local branch with no remote twin is debris from an aborted run of this script.
 try {
+  execFileSync('git', ['show-ref', '--verify', '--quiet', `refs/heads/${branch}`], { cwd: repo, stdio: 'ignore', windowsHide: true });
   run('git', ['branch', '-D', branch], repo);
 } catch {}
 
@@ -54,7 +79,7 @@ run('git', ['fetch', 'origin', 'main'], repo);
 // A second run for a date that is already published would otherwise replace that page. Skip idempotently.
 const published = (() => {
   try {
-    execFileSync('git', ['cat-file', '-e', `origin/main:${briefingRepoPath(payload.date)}`], { cwd: repo, stdio: 'ignore' });
+    execFileSync('git', ['cat-file', '-e', `origin/main:${briefingRepoPath(payload.date)}`], { cwd: repo, stdio: 'ignore', windowsHide: true });
     return true;
   } catch {
     return false;
