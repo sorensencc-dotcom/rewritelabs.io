@@ -1,0 +1,14 @@
+content-site/scripts/publish-briefing.mjs
+  h_5c172e9b435f5a 17-28,31,39-51,62,74,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb663ea56d2cf596b33b28188f360fee577db93e",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
