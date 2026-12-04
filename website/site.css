@@ -509,11 +509,11 @@ html:not(.js) .pinstate { position: static; min-height: 0; margin-block: var(--s
 .sg-rooms__h { font-size: var(--text-xl); }
 .sg-rooms__group:not(.sg-rooms__group--aside) .sg-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sg-points--stack { grid-template-columns: minmax(0, 1fr); }
-.sg-rooms__group .sg-points--three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
-.sg-points__item h4 { font-size: var(--text-lg); }
+.sg-rooms__group:not(.sg-rooms__group--aside) .sg-points--three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.sg-points__item h4 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.05; font-size: var(--text-lg); }
 .sg-points__item code { font-family: var(--font-outlier); font-size: 0.88em; background: var(--color-paper-2); padding: var(--space-3xs) var(--space-2xs); border-radius: var(--radius-chip); }
 .sg-promise__panel { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
 .sg-promise__panel p { max-width: 64ch; color: var(--color-ink-2); }
 .sg-promise__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
-@media (max-width: 60rem) { .sg-points, .sg-rooms__group:not(.sg-rooms__group--aside) .sg-points, .sg-rooms__group .sg-points--three { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .sg-rooms__group--aside { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .sg-rooms__group--aside .sg-shot { max-width: 26rem; } }
+@media (max-width: 60rem) { .sg-points, .sg-rooms__group:not(.sg-rooms__group--aside) .sg-points, .sg-rooms__group:not(.sg-rooms__group--aside) .sg-points--three { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .sg-rooms__group--aside { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .sg-rooms__group--aside .sg-shot { max-width: 26rem; } }
 @media (max-width: 40rem) { .sg-promise__panel { padding: var(--space-lg); } }
