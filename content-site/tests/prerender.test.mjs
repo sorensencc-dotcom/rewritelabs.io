@@ -7,7 +7,7 @@ import { prerender } from '../scripts/prerender-pages.mjs';
 
 const website = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'website');
 
-for (const file of ['index.html', 'case-study.html', 'privacy.html']) {
+for (const file of ['index.html', 'case-study.html', 'sigil.html', 'privacy.html']) {
   test(`${file} is pre-rendered and up to date`, () => {
     const html = fs.readFileSync(path.join(website, file), 'utf8');
     assert.equal(prerender(html), html, 'run `npm run prerender` in content-site and commit the result');
@@ -34,7 +34,7 @@ test('self-hosted React is the installed React build and no third-party hosts re
   const ds = fs.readdirSync(path.join(website, '_ds'))[0];
   const dsFonts = fs.readFileSync(path.join(website, '_ds', ds, 'tokens', 'fonts.css'), 'utf8');
   assert.doesNotMatch(dsFonts, /googleapis|gstatic/, 'a design-system re-sync must keep fonts.css pointing at /fonts.css');
-  for (const file of ['index.html', 'case-study.html', 'privacy.html']) {
+  for (const file of ['index.html', 'case-study.html', 'sigil.html', 'privacy.html']) {
     const html = fs.readFileSync(path.join(website, file), 'utf8');
     assert.doesNotMatch(html, /unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/);
   }

@@ -1,10 +1,12 @@
 {
   "rewrites": [
     { "source": "/case-study", "destination": "/case-study.html" },
+    { "source": "/sigil", "destination": "/sigil.html" },
     { "source": "/privacy", "destination": "/privacy.html" }
   ],
   "redirects": [
     { "source": "/case-study.html", "destination": "/case-study", "permanent": true },
+    { "source": "/sigil.html", "destination": "/sigil", "permanent": true },
     { "source": "/privacy.html", "destination": "/privacy", "permanent": true }
   ]
 }

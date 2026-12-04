@@ -165,7 +165,7 @@ function PlatformSection(){
           h("a",{href:it.href,className:"link",onClick:function(e){e.preventDefault();goTo(it.href.slice(1));}},it.action)))))));
 }
 
-function WaitlistSection(){
+function WaitlistSection({source='landing',title='Be first in line.',lede='We’re opening access to a limited group of early users. Drop your email and we’ll reach out when we’re ready for you.'}={}){
   const[email,setEmail]=React.useState('');
   const[sent,setSent]=React.useState(false);
   const[busy,setBusy]=React.useState(false);
@@ -175,7 +175,7 @@ function WaitlistSection(){
     e.preventDefault();
     if(busy)return;
     setBusy(true);setErr('');
-    fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,website:trap,source:'landing'})})
+    fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,website:trap,source})})
       .then(r=>r.json().then(j=>r.ok&&j.ok?'ok':r.status===429?'limited':r.status>=500?'server':'invalid'))
       .catch(()=>'server')
       .then(res=>{
@@ -187,8 +187,8 @@ function WaitlistSection(){
   return h("section",{id:"waitlist","aria-labelledby":"waitlist-title",className:"waitlist"},
     h("div",{className:"container waitlist__grid"},
       h("div",{className:"waitlist__text"},
-        h("h2",{id:"waitlist-title"},"Be first in line."),
-        h("p",{className:"lead"},"We’re opening access to a limited group of early users. Drop your email and we’ll reach out when we’re ready for you.")),
+        h("h2",{id:"waitlist-title"},title),
+        h("p",{className:"lead"},lede)),
       h("div",{className:"waitlist__panel"},
         !sent
           ?h("form",{onSubmit:submit,className:"waitlist__form",noValidate:true},
