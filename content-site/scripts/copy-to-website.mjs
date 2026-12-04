@@ -26,7 +26,7 @@ for (const dir of ['blog', 'ai-news-feed', '_cs']) {
 
 // Sitemap: the static pages plus every built blog and briefing page.
 const origin = 'https://rewritelabs.io';
-const urls = ['/', '/case-study', '/privacy'];
+const urls = ['/', '/case-study', '/sigil', '/privacy'];
 for (const dir of ['blog', 'ai-news-feed']) {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(d, e.name)) : e.name === 'index.html' ? [d] : []);

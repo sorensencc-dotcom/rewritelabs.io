@@ -12,7 +12,7 @@ const React = require('react');
 const { renderToString } = require('react-dom/server');
 
 // Local assets a browser could cache stale. Their ?v= is a content hash, so it changes whenever the file does.
-const VERSIONED = ['site.css', 'fonts.css', 'theme.js', 'screens.js', 'casestudy.js'];
+const VERSIONED = ['site.css', 'fonts.css', 'theme.js', 'screens.js', 'casestudy.js', 'sigil.js'];
 const stampRe = new RegExp(`((?:href|src)="/?)(${VERSIONED.map((f) => f.replace('.', '\\.')).join('|')})(?:\\?v=[0-9a-f]+)?"`, 'g');
 const stamp = (html, dir) =>
   html.replace(stampRe, (_m, head, file) => {

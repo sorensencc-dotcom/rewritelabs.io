@@ -62,7 +62,7 @@ test('the media-query light theme matches the [data-theme="light"] block', () =>
   assert.deepEqual(media, attr, 'keep the two light blocks in site.css identical');
 });
 
-for (const file of ['index.html', 'case-study.html', 'privacy.html']) {
+for (const file of ['index.html', 'case-study.html', 'sigil.html', 'privacy.html']) {
   test(`${file} applies the saved theme before paint and loads the toggle script`, () => {
     const html = read(file);
     assert.match(html, /localStorage\.getItem\("rl-theme"\)/);

@@ -481,3 +481,23 @@ html:not(.js) .pinstate { position: static; min-height: 0; margin-block: var(--s
 .newsletter__note--error { color: var(--color-error); }
 .newsletter__note--done { color: var(--color-success); }
 @media (max-width: 40rem) { .newsletter-box { padding: var(--space-lg); } }
+
+/* Sigil page (/sigil). Uses the shared tokens only; no new colours. */
+.sg-hero { padding-block: var(--space-3xl) var(--section-gap-s); }
+.sg-brand { display: inline-flex; align-items: center; gap: var(--space-xs); margin: 0; }
+.sg-brand__name { font-size: var(--text-lg); font-weight: 500; color: var(--color-ink); }
+.sg-brand__by { font-size: var(--text-sm); color: var(--color-muted); }
+.sg-mark__tile { fill: var(--color-paper-2); stroke: var(--color-rule-2); stroke-width: 1; }
+.sg-mark__ring { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
+.sg-mark__seal { fill: var(--color-cool); }
+.sg-path, .sg-rooms, .sg-promise { padding-block: var(--section-gap-s); }
+.sg-trail { max-width: 62ch; }
+.sg-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-3xl); list-style: none; padding: 0; margin: 0; }
+.sg-points__item { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.sg-points__item h3 { font-size: var(--text-lg); }
+.sg-points__item p { color: var(--color-ink-2); max-width: 46ch; }
+.sg-promise__panel { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.sg-promise__panel p { max-width: 64ch; color: var(--color-ink-2); }
+.sg-promise__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+@media (max-width: 60rem) { .sg-points { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+@media (max-width: 40rem) { .sg-promise__panel { padding: var(--space-lg); } }
