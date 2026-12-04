@@ -80,12 +80,12 @@ function RoomShot({src,width,height,alt,caption}){
     h("figcaption",null,caption));
 }
 
-function RoomGroup({id,title,lead,points,aside}){
+function RoomGroup({id,title,lead,points,aside,cols}){
   return h("div",{className:"sg-rooms__group"+(aside?" sg-rooms__group--aside":""),"aria-labelledby":id},
     h("div",{className:"sg-rooms__text"},
       h("h3",{id,className:"sg-rooms__h"},title),
       lead?h("p",{className:"sg-rooms__lead"},lead):null,
-      h("ul",{className:"sg-points sg-points--stack"},points.map(([t,body])=>h("li",{key:t,className:"sg-points__item"},
+      h("ul",{className:("sg-points "+(aside?"sg-points--stack":cols===3?"sg-points--three":"")).trim()},points.map(([t,body])=>h("li",{key:t,className:"sg-points__item"},
         h("h4",null,t),
         h("p",null,body))))),
     aside||null);
@@ -121,7 +121,7 @@ function Rooms(){
       aside:h(RoomShot,{src:"/img/sigil/rooms-roster.webp",width:580,height:884,
         alt:"The roster panel of a Sigil room. It lists each member with a role, each agent with its wake rule and who may call it, a join request waiting for a role, and forms to invite a person or an agent.",
         caption:"The roster, as a room manager sees it. Sample data."})}),
-    h(RoomGroup,{id:"rooms-waking",title:"When agents answer",points:waking}),
+    h(RoomGroup,{id:"rooms-waking",title:"When agents answer",points:waking,cols:3}),
     h(RoomGroup,{id:"rooms-control",title:"Staying in control",points:control}));
 }
 
