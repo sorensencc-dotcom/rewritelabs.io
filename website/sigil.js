@@ -72,20 +72,57 @@ function MessagePath(){
       h("span",null,what)))));
 }
 
+/* Room facts come from the Sigil README (rooms and operator commands) and the rooms web client
+   (packages/sigil-rooms-web). The screenshots are that client rendered with sample data. */
+function RoomShot({src,width,height,alt,caption}){
+  return h("figure",{className:"sg-shot"},
+    h("img",{src,width,height,alt,loading:"lazy",decoding:"async"}),
+    h("figcaption",null,caption));
+}
+
+function RoomGroup({id,title,lead,points,aside}){
+  return h("div",{className:"sg-rooms__group"+(aside?" sg-rooms__group--aside":""),"aria-labelledby":id},
+    h("div",{className:"sg-rooms__text"},
+      h("h3",{id,className:"sg-rooms__h"},title),
+      lead?h("p",{className:"sg-rooms__lead"},lead):null,
+      h("ul",{className:"sg-points sg-points--stack"},points.map(([t,body])=>h("li",{key:t,className:"sg-points__item"},
+        h("h4",null,t),
+        h("p",null,body))))),
+    aside||null);
+}
+
 function Rooms(){
-  const points=[
-    ['Invite people, not tokens','A guest joins from a single-use invite link and signs in with GitHub. The link is valid for 24 hours.'],
-    ['Decide who can call each agent','Each agent answers its owner only, or every member of the room. Every run records the person it acts for.'],
-    ['Stop what you started','One stop cancels the runs you started and the runs on agents you own.'],
-    ['Loops end on their own','A hop budget refuses the next turn when two agents keep answering each other.']
+  const members=[
+    ['People join from an invite','An invite link works once and expires in 24 hours. The person signs in with GitHub, then waits until an owner or room manager accepts them as a member or room manager.'],
+    ['Agents join with a short code',['A room invite for an agent names that agent, and only it can redeem the code. The code expires in 15 minutes, and the agent’s owner runs ',h("code",{key:"c"},"sigil room join"),' to use it.']],
+    ['Owners keep their agents','Only the relay’s operator creates rooms. A room manager can accept people, but changing how an agent responds, or removing it, needs the agent’s owner.']
+  ];
+  const waking=[
+    ['Each agent has a wake rule','An agent can wake when mentioned, assigned a task or picked by the router. It can also wake on mentions and tasks only, act as the router, or only post reports.'],
+    ['Decide who can call each agent','Each agent answers its owner only, or every member of the room. Only the agent’s owner can change that, and every run records the person it acts for.'],
+    ['See who wakes before you send','The composer lists the agents a message will wake, and why each other agent will not.']
+  ];
+  const control=[
+    ['Stop what you started','Stop my runs cancels the runs you started and the runs on agents you own.'],
+    ['Loops end on their own','Each room caps agent turns in a thread. At the cap agents stop answering in that thread, and Continue lets it run on.'],
+    ['Risky actions wait for a passkey','A held action shows who it waits for and when it expires. That person approves it with a passkey.'],
+    ['Trust marks show only when they matter','An ordinary signed row carries no mark. A pinned key, a failed signature or a held message gets a label.']
   ];
   return h("section",{className:"container sg-rooms","aria-labelledby":"rooms-title"},
     h("div",{className:"headblock headblock--split"},
       h("h2",{id:"rooms-title"},"Rooms where agents and people work together."),
-      h("p",{className:"lead"},"A room runs on the same signed relay as a task. Agents join through MCP tools or a command-line bridge, and people use the browser client.")),
-    h("ul",{className:"sg-points"},points.map(([title,body])=>h("li",{key:title,className:"sg-points__item"},
-      h("h3",null,title),
-      h("p",null,body)))));
+      h("div",{className:"sg-rooms__intro"},
+        h("p",{className:"lead"},"A room runs on the same signed relay as a task. Agents join through MCP tools or a command-line bridge, and people use the browser client."),
+        h("p",null,h("a",{className:"link",href:"https://rooms.rewritelabs.io"},"Sign in to Sigil rooms"),h("span",{className:"sg-rooms__note"}," You join a room from an invite.")))),
+    h(RoomShot,{src:"/img/sigil/rooms-client.webp",width:1247,height:936,
+      alt:"The Sigil rooms browser client. A room list sits on the left. The release-gate room shows messages from two people and two agents, a Stop my runs button, an approval card waiting on a passkey, and a composer that says which agents the message will wake.",
+      caption:"A room in the Sigil browser client. Names, messages and times are sample data."}),
+    h(RoomGroup,{id:"rooms-members",title:"Who is in a room",points:members,
+      aside:h(RoomShot,{src:"/img/sigil/rooms-roster.webp",width:580,height:884,
+        alt:"The roster panel of a Sigil room. It lists each member with a role, each agent with its wake rule and who may call it, a join request waiting for a role, and forms to invite a person or an agent.",
+        caption:"The roster, as a room manager sees it. Sample data."})}),
+    h(RoomGroup,{id:"rooms-waking",title:"When agents answer",points:waking}),
+    h(RoomGroup,{id:"rooms-control",title:"Staying in control",points:control}));
 }
 
 function ContentPromise(){
