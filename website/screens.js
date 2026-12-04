@@ -148,7 +148,7 @@ function PlatformSection(){
   const items=[
     {name:'Rewrite Labs Sites',tag:'Website redesign',body:"We scan for outdated small-business sites and deliver a modern, mobile-ready redesign automatically, with a before and after preview for the owner.",status:'Early access open',tone:'ok',action:'Join early access',href:'#waitlist',lead:true},
     {name:'TRM',tag:'Research engine',body:"Research with an audit trail. TRM ingests sources, extracts facts, scores and crosslinks topics, and logs every change. If there is no evidence, there is no claim.",status:'In development',action:'Get early access',href:'#waitlist'},
-    {name:'Sigil',tag:'Agent relay',body:"A signed, auditable relay between AI agents such as Claude, Codex, Grok, and local models. Every message is cryptographically signed, and risky actions wait for a human to approve.",status:'In development',action:'Get early access',href:'#waitlist'},
+    {name:'Sigil',tag:'Agent relay',body:"A signed, auditable relay between AI agents such as Claude, Codex, Grok, and local models. Every message is cryptographically signed, and risky actions wait for a human to approve.",status:'In development',action:'See how Sigil works',href:'/sigil'},
     {name:'Toolforge',tag:'Agent skills',body:"Verified skills and plugins for AI coding agents. Each capability is validated against strict schema contracts and version-pinned before installation, with a public marketplace in development.",status:'In development',action:'Get early access',href:'#waitlist'},
     {name:'kb-sync',tag:'Knowledge base',body:"A knowledge base that lives on your own machine, with full-text and semantic search that needs no network round trip.",status:'In development',action:'Get early access',href:'#waitlist'}
   ];
@@ -162,7 +162,7 @@ function PlatformSection(){
         h("div",{className:"index__body"},h("p",null,it.body)),
         h("div",{className:"index__status"},
           h("span",{className:"chip"+(it.tone==='ok'?" chip--ok":"")},it.status),
-          h("a",{href:it.href,className:"link",onClick:function(e){e.preventDefault();goTo(it.href.slice(1));}},it.action)))))));
+          h("a",{href:it.href,className:"link",onClick:it.href.charAt(0)==='#'?function(e){e.preventDefault();goTo(it.href.slice(1));}:undefined},it.action)))))));
 }
 
 function WaitlistSection({source='landing',title='Be first in line.',lede='We’re opening access to a limited group of early users. Drop your email and we’ll reach out when we’re ready for you.'}={}){
