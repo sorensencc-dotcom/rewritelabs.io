@@ -12,28 +12,85 @@ const REPO = 'sorensencc-dotcom/rewritelabs.io';
 const FILE_NAME = 'briefing-payload.json';
 const FOLDER_NAME = 'AI';
 
-function findLatestPayloadFile_() {
+function pickNewest_(files, maxItems) {
   let latest = null;
-  const folders = DriveApp.getFoldersByName(FOLDER_NAME);
-  const sources = [];
-
-  while (folders.hasNext()) {
-    sources.push(folders.next().getFilesByName(FILE_NAME));
-  }
-  if (sources.length === 0) {
-    sources.push(DriveApp.getFilesByName(FILE_NAME));
-  }
-
-  for (const files of sources) {
-    while (files.hasNext()) {
-      const f = files.next();
-      if (f.isTrashed()) continue;
-      if (!latest || f.getLastUpdated() > latest.getLastUpdated()) {
-        latest = f;
-      }
+  let count = 0;
+  while (files.hasNext() && count < maxItems) {
+    count++;
+    const f = files.next();
+    if (f.isTrashed()) continue;
+    if (!latest || f.getLastUpdated() > latest.getLastUpdated()) {
+      latest = f;
     }
   }
   return latest;
+}
+
+function findLatestPayloadFile_(props) {
+  const cachedFolderId = (props.getProperty('AI_FOLDER_ID') || '').trim();
+  if (cachedFolderId) {
+    try {
+      const hit = pickNewest_(DriveApp.getFolderById(cachedFolderId).getFilesByName(FILE_NAME), 25);
+      if (hit) return hit;
+    } catch (e) {
+      Logger.log('Cached AI_FOLDER_ID lookup failed, falling back to search: ' + e);
+    }
+  }
+
+  const query = 'title = "' + FILE_NAME + '" and trashed = false';
+  const files = DriveApp.searchFiles(query);
+  let latestInAi = null;
+  let latestAny = null;
+  let aiFolderId = null;
+  let count = 0;
+
+  while (files.hasNext() && count < 50) {
+    count++;
+    const f = files.next();
+    if (!latestAny || f.getLastUpdated() > latestAny.getLastUpdated()) {
+      latestAny = f;
+    }
+    const parents = f.getParents();
+    while (parents.hasNext()) {
+      const parent = parents.next();
+      if (parent.getName() === FOLDER_NAME) {
+        if (!latestInAi || f.getLastUpdated() > latestInAi.getLastUpdated()) {
+          latestInAi = f;
+          aiFolderId = parent.getId();
+        }
+        break;
+      }
+    }
+  }
+
+  if (aiFolderId) {
+    props.setProperty('AI_FOLDER_ID', aiFolderId);
+  }
+  return latestInAi || latestAny;
+}
+
+function fetchWithRetry_(url, options, maxAttempts) {
+  let lastError = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = UrlFetchApp.fetch(url, options);
+      const code = res.getResponseCode();
+      if (code === 204) return res;
+      const body = res.getContentText();
+      const retryable = code === 429 || code >= 500;
+      lastError = new Error('GitHub dispatch failed: HTTP ' + code + ' ' + body);
+      if (!retryable) throw lastError;
+    } catch (e) {
+      lastError = e;
+      if (attempt === maxAttempts || (e.message && e.message.indexOf('GitHub dispatch failed: HTTP 4') === 0 && e.message.indexOf('HTTP 429') === -1)) {
+        throw e;
+      }
+    }
+    if (attempt < maxAttempts) {
+      Utilities.sleep(2000 * Math.pow(2, attempt - 1));
+    }
+  }
+  throw lastError;
 }
 
 function dispatchBriefing(force) {
@@ -41,7 +98,7 @@ function dispatchBriefing(force) {
   const token = (props.getProperty('GH_DISPATCH_TOKEN') || '').trim();
   if (!token) throw new Error('Set GH_DISPATCH_TOKEN in Project Settings > Script Properties.');
 
-  const file = findLatestPayloadFile_();
+  const file = findLatestPayloadFile_(props);
   if (!file) {
     Logger.log('No ' + FILE_NAME + ' found in Drive.');
     return;
@@ -54,30 +111,29 @@ function dispatchBriefing(force) {
   }
 
   const lastDate = props.getProperty('LAST_DISPATCHED_DATE');
-  if (!force && lastDate === payload.date) {
+  if (force !== true && lastDate === payload.date) {
     Logger.log('Already dispatched briefing for ' + payload.date + '; skipping.');
     return;
   }
 
-  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/dispatches', {
-    method: 'post',
-    contentType: 'application/json',
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: 'Bearer ' + token,
-      'X-GitHub-Api-Version': '2022-11-28',
+  fetchWithRetry_(
+    'https://api.github.com/repos/' + REPO + '/dispatches',
+    {
+      method: 'post',
+      contentType: 'application/json',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: 'Bearer ' + token,
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      payload: JSON.stringify({
+        event_type: 'publish-briefing',
+        client_payload: payload,
+      }),
+      muteHttpExceptions: true,
     },
-    payload: JSON.stringify({
-      event_type: 'publish-briefing',
-      client_payload: payload,
-    }),
-    muteHttpExceptions: true,
-  });
-
-  const code = res.getResponseCode();
-  if (code !== 204) {
-    throw new Error('GitHub dispatch failed: HTTP ' + code + ' ' + res.getContentText());
-  }
+    3
+  );
 
   props.setProperty('LAST_DISPATCHED_DATE', payload.date);
   Logger.log('Dispatched publish-briefing for ' + payload.date + ' (' + file.getId() + ').');
