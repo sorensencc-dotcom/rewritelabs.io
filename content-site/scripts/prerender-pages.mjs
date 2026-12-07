@@ -12,9 +12,12 @@ const React = require('react');
 const { renderToString } = require('react-dom/server');
 
 // Local assets a browser could cache stale. Their ?v= is a content hash, so it changes whenever the file does.
+// Only the Cloudflare Pages build (CF_PAGES=1) stamps it. A committed stamp goes stale whenever any of these
+// files changes, so two PRs that each passed could leave main red.
 const VERSIONED = ['site.css', 'fonts.css', 'theme.js', 'screens.js', 'casestudy.js', 'sigil.js'];
 const stampRe = new RegExp(`((?:href|src)="/?)(${VERSIONED.map((f) => f.replace('.', '\\.')).join('|')})(?:\\?v=[0-9a-f]+)?"`, 'g');
-const stamp = (html, dir) =>
+const unstamp = (html) => html.replace(stampRe, (_m, head, file) => `${head}${file}"`);
+export const stampAssetVersions = (html, dir = website) =>
   html.replace(stampRe, (_m, head, file) => {
     const v = createHash('sha1').update(fs.readFileSync(path.join(dir, file))).digest('hex').slice(0, 8);
     return `${head}${file}?v=${v}"`;
@@ -62,23 +65,27 @@ export function prerender(html, dir = website) {
 
   const markup = renderToString(tree);
   const script = inline[0].replace(CREATE_ROOT, HYDRATE_ROOT);
-  return stamp(
+  return unstamp(
     html.slice(0, innerStart) + markup + html.slice(rootClose, inline.index) + script +
     html.slice(inline.index + inline[0].length),
-    dir,
   );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
+  const deploy = !check && process.env.CF_PAGES === '1';
   let stale = 0;
   for (const file of fs.readdirSync(website).filter((f) => f.endsWith('.html'))) {
     const full = path.join(website, file);
     const before = fs.readFileSync(full, 'utf8');
-    const after = prerender(before);
-    if (after === null || after === before) continue;
+    const rendered = prerender(before);
+    if (rendered === null) continue;
+    const after = deploy ? stampAssetVersions(rendered) : rendered;
+    if (after === before) continue;
     if (check) {
-      console.error(`stale prerender: website/${file}`);
+      console.error(before !== unstamp(before)
+        ? `website/${file} carries ?v= asset stamps. Only the Cloudflare Pages build adds them: run \`npm run prerender\` in content-site and commit the unstamped page.`
+        : `stale prerender: website/${file}. Run \`npm run prerender\` in content-site and commit the result.`);
       stale++;
     } else {
       fs.writeFileSync(full, after);
