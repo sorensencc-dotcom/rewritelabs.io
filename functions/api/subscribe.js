@@ -58,14 +58,21 @@ async function kitPost(env, path, body) {
 }
 
 // Sends one signup to Kit: create the subscriber as inactive, add them to the double opt-in form (Kit
-// emails the confirmation), then tag each track they picked. Marks the KV entry "sent" once Kit took
-// it; on any failure the entry stays "pending" so it can be sent again. Never logs the address.
+// emails the confirmation), then tag each track they picked. Tagging lives here, in this function —
+// not in Kit's visual automation, which is a paid Creator feature and stops when the trial lapses.
+// A tag that fails is logged and skipped, never a reason to fail the signup: the reader is already
+// in Kit and will still get the confirmation email. Only a failure creating the subscriber or adding
+// them to the form leaves the entry "pending" so it can be sent again. Never logs the address.
 export async function syncToKit(env, key, entry) {
   try {
     await kitPost(env, '/subscribers', { email_address: entry.email, state: 'inactive' });
     await kitPost(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: entry.email });
     for (const track of entry.tracks) {
-      await kitPost(env, `/tags/${env[KIT_TAG_VARS[track]]}/subscribers`, { email_address: entry.email });
+      try {
+        await kitPost(env, `/tags/${env[KIT_TAG_VARS[track]]}/subscribers`, { email_address: entry.email });
+      } catch (err) {
+        console.error(`subscribe: tagging ${track} failed, signup continues (${err.message})`);
+      }
     }
     await env.NEWSLETTER.put(key, JSON.stringify({ ...entry, status: 'sent', sentAt: new Date().toISOString() }));
     return true;
