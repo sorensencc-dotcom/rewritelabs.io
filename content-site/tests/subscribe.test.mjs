@@ -151,6 +151,17 @@ test('a Kit failure keeps the entry pending and the reader gets the same answer'
   });
 });
 
+test('a tag failure does not fail the signup', async () => {
+  await withFetch((url) => new Response('{}', { status: url.includes('/tags/') ? 500 : 201 }), async (calls) => {
+    const env = kitEnv();
+    const res = await post(JSON.stringify({ email: 'a@b.co', tracks: ['operator'] }), env);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ok: true });
+    assert.ok(calls.some((c) => c.url.includes('/tags/222/')));
+    assert.equal(JSON.parse(env.NEWSLETTER.store.get('email:a@b.co')).status, 'sent');
+  });
+});
+
 test('a known address is never sent to Kit again', async () => {
   await withFetch(() => new Response('{}', { status: 201 }), async (calls) => {
     const env = kitEnv();
