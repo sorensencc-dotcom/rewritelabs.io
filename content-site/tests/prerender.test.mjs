@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prerender } from '../scripts/prerender-pages.mjs';
+import { prerender, stampAssetVersions } from '../scripts/prerender-pages.mjs';
 
 const website = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'website');
 
@@ -13,7 +13,8 @@ for (const file of ['index.html', 'case-study.html', 'sigil.html', 'privacy.html
     assert.equal(prerender(html), html, 'run `npm run prerender` in content-site and commit the result');
     assert.match(html, /<h1[ >]/, 'crawlable <h1> present in the static HTML');
     assert.match(html, /hydrateRoot/, 'client hydrates instead of re-rendering');
-    assert.match(html, /site\.css\?v=[0-9a-f]{8}/, 'site.css is versioned so a stale browser copy cannot be reused');
+    assert.doesNotMatch(html, /\?v=[0-9a-f]/, 'asset stamps are added at deploy, not committed');
+    assert.match(stampAssetVersions(html), /site\.css\?v=[0-9a-f]{8}/, 'the deploy build versions site.css so a stale browser copy cannot be reused');
     assert.match(html, /<link rel="canonical"/);
     assert.match(html, /og:image" content="https:\/\/rewritelabs\.io\/og\.png/);
   });
