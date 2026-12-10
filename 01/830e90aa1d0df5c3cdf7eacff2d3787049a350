@@ -1,0 +1,25 @@
+engine/fetchHtml.js
+  s_b7b8c1e0efabd6::t_b121dc3a344103 4,10,23
+engine/osm/enumerator.js
+  s_b7b8c1e0efabd6::t_6262a4a66641fd 83-84,89-100
+engine/osm/http.js
+  s_b7b8c1e0efabd6::t_75e77faedaaca3 1-2,24-32,34-39
+scanner/scanSite.js
+  s_b7b8c1e0efabd6::t_2ae1e6b5fc7fd5 4,28,32-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "01830e90aa1d0df5c3cdf7eacff2d3787049a350",
+  "prompts": {},
+  "sessions": {
+    "s_b7b8c1e0efabd6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "95d3d9b2-c61a-4c81-87a1-eb9f21f707b8",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
