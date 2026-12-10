@@ -1,7 +1,7 @@
 // scanner/scanSite.js
 
-import fetch from "node-fetch";
 import * as cheerio from "cheerio";
+import { safeFetch, RobotsDisallowedError } from "../engine/safeFetch.js";
 
 export async function scanSite(url) {
   const result = {
@@ -25,11 +25,13 @@ export async function scanSite(url) {
   let html;
 
   try {
-    const res = await fetch(url, { timeout: 8000 });
+    const res = await safeFetch(url, { timeoutMs: 8000 });
     html = await res.text();
     result.performance.html_size_kb = (html.length / 1024).toFixed(1);
   } catch (err) {
-    result.reason.push("Site unreachable");
+    result.reason.push(
+      err instanceof RobotsDisallowedError ? "Blocked by robots.txt" : "Site unreachable"
+    );
     return result;
   }
 

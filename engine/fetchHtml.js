@@ -1,15 +1,13 @@
 // File: engine/fetchHtml.js
 
 import { logInfo, logWarn, logError } from "./logger.js";
+import { safeFetch } from "./safeFetch.js";
 
 export async function fetchHtmlForUrl(url, timeoutMs = 8000) {
   logInfo(`fetching ${url}`);
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await safeFetch(url, { timeoutMs });
     const contentType = res.headers.get("content-type") || "";
 
     if (!res.ok || !contentType.includes("text/html")) {
@@ -22,8 +20,6 @@ export async function fetchHtmlForUrl(url, timeoutMs = 8000) {
     return { ok: true, status: res.status, html, contentType };
   } catch (err) {
     logError(`fetch failed for ${url}: ${err}`);
-    return { ok: false, status: 0, html: "", error: String(err) };
-  } finally {
-    clearTimeout(timeout);
+    return { ok: false, status: err?.status || 0, html: "", error: String(err) };
   }
 }

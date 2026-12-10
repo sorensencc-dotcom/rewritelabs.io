@@ -1,3 +1,5 @@
+import { safeFetch } from "../safeFetch.js";
+
 // File: engine/osm/http.js
 // Overpass-safe HTTP POST with retries, rotation, backoff, and UA header
 
@@ -19,32 +21,22 @@ function nextEndpoint() {
  * Low-level POST with timeout + UA header
  */
 async function postRaw(query, endpoint) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
+  const res = await safeFetch(endpoint, {
+    method: "POST",
+    body: query,
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    timeoutMs: 25000,
+    checkRobots: false
+  });
 
-  try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      body: query,
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent": "RewriteLabsSweeper/1.0 (contact: youremail@example.com)"
-      },
-      signal: controller.signal
-    });
-
-    clearTimeout(timeout);
-
-    const text = await res.text();
-    return {
-      statusCode: res.status,
-      body: text,
-      bytes: text.length
-    };
-  } catch (err) {
-    clearTimeout(timeout);
-    throw err;
-  }
+  const text = await res.text();
+  return {
+    statusCode: res.status,
+    body: text,
+    bytes: text.length
+  };
 }
 
 /**

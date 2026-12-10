@@ -51,3 +51,9 @@
 ### 4. Client Discovery & Scanner (`engine/`, `scanner/`, `discovery/`)
 - Site crawlers and Lighthouse audit automation.
 - Ingests domain metrics, assesses mobile responsiveness, contrast, and performance failures.
+
+---
+
+## Architecture Decision Records
+
+- `docs/adr/0001-static-ssg-vs-runtime-genui.md` — Locks core marketing/content routes to pre-rendered static HTML and isolates any future "Ask & Act" / GenUI modules to `/app/*` or opt-in post-LCP Shadow-DOM islands.

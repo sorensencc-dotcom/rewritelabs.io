@@ -80,32 +80,24 @@ function mockItems(zip, category) {
   ];
 }
 
+import { safeFetch } from "../safeFetch.js";
+
 // -----------------------------
 // HTTP POST with retries + UA header
 // -----------------------------
 async function postOverpass(query, endpoint) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
+  const res = await safeFetch(endpoint, {
+    method: "POST",
+    body: query,
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    timeoutMs: 25000,
+    checkRobots: false
+  });
 
-  try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      body: query,
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent": "RewriteLabsSweeper/1.0 (contact: youremail@example.com)"
-      },
-      signal: controller.signal
-    });
-
-    clearTimeout(timeout);
-
-    const text = await res.text();
-    return { status: res.status, body: text };
-  } catch (err) {
-    clearTimeout(timeout);
-    throw err;
-  }
+  const text = await res.text();
+  return { status: res.status, body: text };
 }
 
 async function postWithRetry(query, zip, category) {
