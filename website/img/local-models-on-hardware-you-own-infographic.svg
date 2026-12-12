@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1600" height="1000" fill="#0d1117"/><rect width="1600" height="10" fill="#ff2d78"/>
+<text x="70" y="72" font-size="26" font-weight="700" fill="#ff2d78">Rewrite / Labs · Operator Notes</text>
+<text x="70" y="145" font-size="58" font-weight="700" fill="#e6edf3">Local models on hardware you own</text>
+<text x="70" y="213" font-size="58" font-weight="700" fill="#58c7ff">where the math actually works</text>
+<text x="70" y="258" font-size="28" fill="#8b949e">It is not local vs cloud. It is workload shape: volume, latency, privacy, reasoning.</text>
+<rect x="70" y="292" width="470" height="430" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="70" y="292" width="470" height="8" fill="#58c7ff"/>
+<text x="98" y="350" font-size="34" font-weight="700" fill="#e6edf3">Qwen4-35B-A3B</text>
+<text x="98" y="388" font-size="24" font-weight="700" fill="#58c7ff">Small active footprint</text>
+<circle cx="105" cy="424" r="5" fill="#58c7ff"/>
+<text x="122" y="432" font-size="24" fill="#e6edf3">~35B total · ~3.8B active</text>
+<circle cx="105" cy="466" r="5" fill="#58c7ff"/>
+<text x="122" y="474" font-size="24" fill="#e6edf3">256 routed experts · 1M</text>
+<circle cx="105" cy="504" r="5" fill="#58c7ff"/>
+<text x="122" y="512" font-size="24" fill="#e6edf3">context</text>
+<circle cx="105" cy="546" r="5" fill="#58c7ff"/>
+<text x="122" y="554" font-size="24" fill="#e6edf3">~330 tok/s single-stream</text>
+<circle cx="105" cy="588" r="5" fill="#58c7ff"/>
+<text x="122" y="596" font-size="24" fill="#e6edf3">~2,660 tok/s · 64 concurrent</text>
+<circle cx="105" cy="630" r="5" fill="#58c7ff"/>
+<text x="122" y="638" font-size="24" fill="#e6edf3">32 GB MacBook Air / RTX 2060</text>
+<line x1="98" y1="650" x2="512" y2="650" stroke="#30363d" stroke-width="2"/>
+<text x="98" y="690" font-size="25" font-weight="700" fill="#58c7ff">Steady queue = local wins</text>
+<rect x="565" y="292" width="470" height="430" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="565" y="292" width="470" height="8" fill="#d29922"/>
+<text x="593" y="350" font-size="34" font-weight="700" fill="#e6edf3">MiniMax M4</text>
+<text x="593" y="388" font-size="24" font-weight="700" fill="#d29922">Scale needs memory story</text>
+<circle cx="600" cy="424" r="5" fill="#d29922"/>
+<text x="617" y="432" font-size="24" fill="#e6edf3">2.74T total · 66B active</text>
+<circle cx="600" cy="466" r="5" fill="#d29922"/>
+<text x="617" y="474" font-size="24" fill="#e6edf3">Hosted: $0.80 / $3.10 per 1M</text>
+<circle cx="600" cy="508" r="5" fill="#d29922"/>
+<text x="617" y="516" font-size="24" fill="#e6edf3">Cached input: $0.05 per 1M</text>
+<circle cx="600" cy="550" r="5" fill="#d29922"/>
+<text x="617" y="558" font-size="24" fill="#e6edf3">10M in + 10M out = $39</text>
+<circle cx="600" cy="592" r="5" fill="#d29922"/>
+<text x="617" y="600" font-size="24" fill="#e6edf3">100M cached in = $5, not $80</text>
+<circle cx="600" cy="634" r="5" fill="#d29922"/>
+<text x="617" y="642" font-size="24" fill="#e6edf3">4x smaller KV cache</text>
+<line x1="593" y1="650" x2="1007" y2="650" stroke="#30363d" stroke-width="2"/>
+<text x="593" y="690" font-size="25" font-weight="700" fill="#d29922">Bursty / frontier = API wins</text>
+<rect x="1060" y="292" width="470" height="430" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="1060" y="292" width="470" height="8" fill="#3fb950"/>
+<text x="1088" y="350" font-size="34" font-weight="700" fill="#e6edf3">MedGemma 2</text>
+<text x="1088" y="388" font-size="24" font-weight="700" fill="#3fb950">Offline is the feature</text>
+<circle cx="1095" cy="424" r="5" fill="#3fb950"/>
+<text x="1112" y="432" font-size="24" fill="#e6edf3">26B MoE · 4B active</text>
+<circle cx="1095" cy="466" r="5" fill="#3fb950"/>
+<text x="1112" y="474" font-size="24" fill="#e6edf3">E4B edge: phones + tablets</text>
+<circle cx="1095" cy="508" r="5" fill="#3fb950"/>
+<text x="1112" y="516" font-size="24" fill="#e6edf3">Native FHIR EHR querying</text>
+<circle cx="1095" cy="550" r="5" fill="#3fb950"/>
+<text x="1112" y="558" font-size="24" fill="#e6edf3">95.6 EHR QA over FHIR</text>
+<circle cx="1095" cy="592" r="5" fill="#3fb950"/>
+<text x="1112" y="600" font-size="24" fill="#e6edf3">86.3 MedAgentBench</text>
+<circle cx="1095" cy="634" r="5" fill="#3fb950"/>
+<text x="1112" y="642" font-size="24" fill="#e6edf3">Zero network calls</text>
+<line x1="1088" y1="650" x2="1502" y2="650" stroke="#30363d" stroke-width="2"/>
+<text x="1088" y="690" font-size="25" font-weight="700" fill="#3fb950">On-site only = local wins</text>
+<rect x="70" y="750" width="1460" height="118" rx="18" fill="#121826" stroke="#30363d" stroke-width="2"/>
+<text x="98" y="792" font-size="28" font-weight="700" fill="#ff2d78">Break-even test</text>
+<text x="98" y="836" font-size="27" fill="#e6edf3">1  Predictable volume?     2  Fits the active footprint?     3  Frontier reasoning the bottleneck?</text>
+<text x="70" y="972" font-size="21" fill="#8b949e">Sources: Rewrite Labs AI News Feed, Dec 4–5, 2026 · rewritelabs.io/blog/local-models-on-hardware-you-own/</text>
+</svg>
