@@ -59,7 +59,7 @@ function StackRecord(){
       h("ul",{className:"chips","aria-label":"Principles"},
         h("li",{className:"chip chip--ok"},"Local first"),
         h("li",{className:"chip chip--ok"},"Audited actions"),
-        h("li",{className:"chip chip--ok"},"Zero telemetry")),
+        h("li",{className:"chip chip--ok"},"No ad trackers")),
       h("a",{href:"#platform",className:"link",onClick:function(e){e.preventDefault();goTo("platform");}},"Explore the platform")));
 }
 
