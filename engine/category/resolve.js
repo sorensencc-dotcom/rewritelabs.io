@@ -1,7 +1,7 @@
 //engine/category/resolve.js
 
 const normalize = require('./normalize');
-const registry = require('./registry');
+const registry = require('./registry.cjs');
 const score = require('./score');
 
 module.exports = function resolveCategory(input) {

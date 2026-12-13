@@ -1,6 +1,6 @@
 // File: engine/parallel.js
 
-import { loadQueueItems } from "./ingest.js";
+import { claimQueueFile, loadQueueItems } from "./ingest.js";
 import { fingerprintHtml } from "./fingerprint.js";
 import { classifyFingerprint } from "./classify.js";
 import { updateFeeds } from "./updateFeeds.js";
@@ -21,6 +21,10 @@ export async function processQueueParallel(concurrency = 20) {
       if (!item) break;
 
       try {
+        const claimed = await claimQueueFile(item.path);
+        if (!claimed) continue;
+        item.path = claimed;
+
         logInfo(`fp: ${item.url}`);
         const fp = fingerprintHtml({ url: item.url, html: item.html });
 

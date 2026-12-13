@@ -3,8 +3,8 @@
 import dotenv from "dotenv";
 import express from "express";
 import { db } from "../shared/db.js";
-import { createCheckoutLink, handleStripeWebhook } from "./stripe.js";
-import { generateEmail, sendEmail } from "./outreach.js";
+import { createCheckoutLink, handleStripeWebhook } from "../sales/stripe.js";
+import { generateEmail, sendEmail } from "../sales/outreach.js";
 
 dotenv.config();
 

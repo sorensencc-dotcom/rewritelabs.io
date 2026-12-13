@@ -153,3 +153,30 @@ test('the visitor record does not contain the raw IP address', async () => {
   assert.equal(rl.length, 1);
   assert.ok(!rl[0][0].includes('203.0.113.7') && !rl[0][1].includes('203.0.113.7'));
 });
+
+test('two concurrent first-time waitlist posts store one membership', async () => {
+  const store = new Map();
+  let unblock;
+  const gate = new Promise((r) => {
+    unblock = r;
+  });
+  let emailGets = 0;
+  const WAITLIST = {
+    store,
+    get: async (k, type) => {
+      const v = store.get(k) ?? null;
+      if (String(k).startsWith('email:') && emailGets++ === 0) await gate;
+      return type === 'json' && v ? JSON.parse(v) : v;
+    },
+    put: async (k, v) => void store.set(k, v),
+  };
+  const env = { WAITLIST };
+  const body = JSON.stringify({ email: 'race@b.co' });
+  const p1 = post(body, env, { ip: '203.0.113.10' });
+  const p2 = post(body, env, { ip: '203.0.113.11' });
+  unblock();
+  const [a, b] = await Promise.all([p1, p2]);
+  assert.equal(a.status, 200);
+  assert.equal(b.status, 200);
+  assert.equal(entries(env).length, 1);
+});

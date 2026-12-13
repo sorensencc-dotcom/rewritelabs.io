@@ -1,3 +1,5 @@
+import { claimKey } from './claimKey.js';
+
 // Newsletter signup for the blog and AI News Feed. Kept apart from the product waitlist on purpose:
 // its own endpoint, its own KV binding (NEWSLETTER), its own records. Nothing here touches WAITLIST.
 // Each signup is stored as "pending", then sent to Kit, the email platform. Kit's own double opt-in
@@ -137,7 +139,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
     createdAt: new Date().toISOString(),
     country: request.cf?.country || null,
   };
-  await env.NEWSLETTER.put(key, JSON.stringify(entry));
+  const won = await claimKey(key, async () => {
+    if (await env.NEWSLETTER.get(key)) return false;
+    await env.NEWSLETTER.put(key, JSON.stringify(entry));
+    return true;
+  });
+  if (!won) return json({ ok: true });
 
   const exp = active ? active.exp : now + WINDOW_SECONDS;
   await env.NEWSLETTER.put(visitor, JSON.stringify({ n: (active?.n ?? 0) + 1, exp }), { expiration: Math.max(exp, now + 60) });

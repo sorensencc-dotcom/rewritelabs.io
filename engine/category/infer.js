@@ -2,7 +2,7 @@
 
 const normalize = require('./normalize');
 const expand = require('./expand');
-const registry = require('./registry');
+const registry = require('./registry.cjs');
 
 module.exports = function inferCategoryFromText(text) {
   const norm = normalize(text);

@@ -1,3 +1,5 @@
+import { claimKey } from './claimKey.js';
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // Where the signup came from, such as "blog:autonomy-is-a-tooling-problem". Anything else is dropped.
 const SOURCE_RE = /^[a-z0-9:_\-/]{1,80}$/i;
@@ -77,15 +79,20 @@ export async function onRequestPost({ request, env }) {
   }
 
   const source = SOURCE_RE.test(String(data?.source ?? '')) ? String(data.source) : null;
-  await env.WAITLIST.put(
-    key,
-    JSON.stringify({
-      email,
-      createdAt: new Date().toISOString(),
-      country: request.cf?.country || null,
-      source,
-    }),
-  );
+  const won = await claimKey(key, async () => {
+    if (await env.WAITLIST.get(key)) return false;
+    await env.WAITLIST.put(
+      key,
+      JSON.stringify({
+        email,
+        createdAt: new Date().toISOString(),
+        country: request.cf?.country || null,
+        source,
+      }),
+    );
+    return true;
+  });
+  if (!won) return json({ ok: true });
 
   // KV is eventually consistent, so this limit is approximate under a burst of parallel requests. A Cloudflare
   // rate limiting rule on /api/waitlist is the hard edge limit; this is the second layer.
