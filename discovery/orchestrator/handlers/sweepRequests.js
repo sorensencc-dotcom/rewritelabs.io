@@ -1,5 +1,7 @@
 import { db } from "../../shared/db.js";
 import { queues } from "../../shared/queue.js";
+import { claimSweep, releaseSweep } from "../claimSweep.js";
+import { pickOnlineNodes } from "../pickOnlineNodes.js";
 
 export async function handleSweepRequest(job) {
   const msg = job.data;
@@ -7,27 +9,17 @@ export async function handleSweepRequest(job) {
   const level = msg.level; // 'continent' | 'country'
   const sweepId = msg.sweep_id;
 
-  await db.query(
-    `UPDATE sweep
-     SET status = 'running', started_at = NOW()
-     WHERE id = $1`,
-    [sweepId]
-  );
-
   const shardSpecs = ["aa-ff", "fg-ll", "lm-rr", "rs-zz"];
 
-  const { rows: nodes } = await db.query(
-    `SELECT id FROM sweeper_node
-     WHERE status = 'online'
-     ORDER BY random()
-     LIMIT $1`,
-    [shardSpecs.length]
-  );
+  const nodes = await pickOnlineNodes(db, shardSpecs.length);
 
   if (nodes.length === 0) {
     console.warn("[orchestrator] No online sweeper nodes available");
     return;
   }
+
+  const claimed = await claimSweep(db, sweepId);
+  if (!claimed) return;
 
   const values = [];
   const params = [];
@@ -39,12 +31,18 @@ export async function handleSweepRequest(job) {
     params.push(sweepId, node.id, { type: "tld_range", start, end });
   }
 
-  const { rows } = await db.query(
-    `INSERT INTO shard (id, sweep_id, node_id, spec, status)
-     VALUES ${values.join(", ")}
-     RETURNING id, node_id, spec`,
-    params
-  );
+  let rows;
+  try {
+    ({ rows } = await db.query(
+      `INSERT INTO shard (id, sweep_id, node_id, spec, status)
+       VALUES ${values.join(", ")}
+       RETURNING id, node_id, spec`,
+      params
+    ));
+  } catch (err) {
+    await releaseSweep(db, sweepId);
+    throw err;
+  }
 
   const timestamp = new Date().toISOString();
   const jobs = rows.map(row => ({

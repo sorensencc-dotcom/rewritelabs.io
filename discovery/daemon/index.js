@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import express from "express";
 import { db, testDB } from "../shared/db.js";
 import { queues, createWorker } from "../shared/queue.js";
+import { claimDueCandidates } from "./claimDue.js";
 import { handleRecrawlRequest } from "./handlers/recrawlRequests.js";
 
 dotenv.config();
@@ -22,13 +23,7 @@ app.get("/health", async (req, res) => {
 
 // Scheduler: enqueue recrawls every minute
 async function scheduleRecrawls() {
-  const { rows } = await db.query(
-    `SELECT id, domain
-     FROM candidate
-     WHERE status = 'active'
-       AND last_seen < NOW() - INTERVAL '7 days'
-     LIMIT 100`
-  );
+  const rows = await claimDueCandidates(db);
 
   for (const row of rows) {
     await queues.recrawlRequests.add("recrawl", {

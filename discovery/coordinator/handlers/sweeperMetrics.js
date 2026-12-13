@@ -8,6 +8,7 @@ export async function handleSweeperMetrics(job) {
   await db.query(
     `UPDATE sweeper_node
      SET last_heartbeat = NOW(),
+         status = 'online',
          meta = $2
      WHERE id = $1`,
     [msg.node_id, msg]

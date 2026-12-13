@@ -162,6 +162,36 @@ test('a tag failure does not fail the signup', async () => {
   });
 });
 
+test('two concurrent first-time posts store one entry and call Kit once', async () => {
+  await withFetch(() => new Response('{}', { status: 201 }), async (calls) => {
+    const store = new Map();
+    let unblock;
+    const gate = new Promise((r) => {
+      unblock = r;
+    });
+    let emailGets = 0;
+    const NEWSLETTER = {
+      store,
+      get: async (k, type) => {
+        const v = store.get(k) ?? null;
+        if (String(k).startsWith('email:') && emailGets++ === 0) await gate;
+        return type === 'json' && v ? JSON.parse(v) : v;
+      },
+      put: async (k, v) => void store.set(k, v),
+    };
+    const env = { ...kitEnv(), NEWSLETTER };
+    const body = JSON.stringify({ email: 'race@b.co', tracks: ['operator'] });
+    const p1 = post(body, env, { ip: '203.0.113.10' });
+    const p2 = post(body, env, { ip: '203.0.113.11' });
+    unblock();
+    const [a, b] = await Promise.all([p1, p2]);
+    assert.equal(a.status, 200);
+    assert.equal(b.status, 200);
+    assert.equal([...store.keys()].filter((k) => k.startsWith('email:')).length, 1);
+    assert.equal(calls.filter((c) => c.url === 'https://api.kit.com/v4/subscribers').length, 1);
+  });
+});
+
 test('a known address is never sent to Kit again', async () => {
   await withFetch(() => new Response('{}', { status: 201 }), async (calls) => {
     const env = kitEnv();

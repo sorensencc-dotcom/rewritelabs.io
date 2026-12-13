@@ -9,6 +9,7 @@
 import fetch from "node-fetch";
 import { db } from "../../shared/db.js";
 import { queues } from "../../shared/queue.js";
+import { markCandidateStatus, setDeployedUrl } from "../../shared/candidateStatus.js";
 import { detectTech } from "../lib/techDetector.js";
 
 // Minimum legacy_score to proceed to AI classify + DB insert.
@@ -89,14 +90,9 @@ async function crawlDomain(domain) {
   const ssl = headers['strict-transport-security'] != null || url.startsWith('https');
 
   // 4) Rewrite if AI flags high priority AND legacy score confirms target quality
-  let deployed_url = null;
-
+  let rewrite = null;
   if (ai?.rewrite_priority === "high" && tech_fingerprint.legacy_score >= 0.5) {
-    const rewrite = await aiRewrite(html, domain);
-    if (rewrite) {
-      const deploy = await deployRewrite(null, domain, rewrite);
-      deployed_url = deploy?.hosting_url || null;
-    }
+    rewrite = await aiRewrite(html, domain);
   }
 
   return {
@@ -107,7 +103,8 @@ async function crawlDomain(domain) {
     tech_fingerprint,   // deterministic — cms, js_libs, css_frameworks, signals, legacy_score
     mobile_score,
     ssl,
-    deployed_url
+    rewrite,
+    deployed_url: null
   };
 }
 
@@ -156,28 +153,45 @@ export async function handleShardAssignment(job) {
        VALUES ${values.join(', ')}
        ON CONFLICT (domain) DO UPDATE
          SET last_seen     = NOW(),
-             tech_fingerprint = EXCLUDED.tech_fingerprint,
-             deployed_url  = EXCLUDED.deployed_url
-       RETURNING id, domain`,
+             tech_fingerprint = EXCLUDED.tech_fingerprint
+       WHERE candidate.status IN ('active', 'recrawling')
+       RETURNING id, domain, status`,
       params
     );
 
-    const domainToId = new Map();
+    const domainToRow = new Map();
     for (const row of rows) {
-      domainToId.set(row.domain, row.id);
+      domainToRow.set(row.domain, row);
     }
 
-    const jobs = sites.map(site => ({
-      name: "discovered",
-      data: {
-        v: 1,
-        candidate_id: domainToId.get(site.domain),
-        ...site,
-        first_seen: new Date().toISOString(),
-        last_seen: new Date().toISOString(),
-        sweep_id: msg.sweep_id
-      }
-    }));
+    for (const site of sites) {
+      const row = domainToRow.get(site.domain);
+      if (!row || !site.rewrite || row.status === "purchased") continue;
+      const deploy = await deployRewrite(row.id, site.domain, site.rewrite);
+      const hosting_url = deploy?.hosting_url || null;
+      if (!hosting_url) continue;
+      const { applied } = await setDeployedUrl(db, row.id, hosting_url);
+      if (!applied) continue;
+      site.deployed_url = hosting_url;
+      await markCandidateStatus(db, row.id, "deployed");
+    }
+
+    const jobs = sites.flatMap((site) => {
+      const row = domainToRow.get(site.domain);
+      if (!row) return [];
+      const { rewrite, ...rest } = site;
+      return [{
+        name: "discovered",
+        data: {
+          v: 1,
+          candidate_id: row.id,
+          ...rest,
+          first_seen: new Date().toISOString(),
+          last_seen: new Date().toISOString(),
+          sweep_id: msg.sweep_id
+        }
+      }];
+    });
 
     if (queues.candidateDiscovered.addBulk) {
       await queues.candidateDiscovered.addBulk(jobs);

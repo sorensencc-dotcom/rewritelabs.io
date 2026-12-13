@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import express from "express";
 import { db, testDB } from "../shared/db.js";
 import { createWorker } from "../shared/queue.js";
+import { beatNode } from "../shared/nodeHeartbeat.js";
 import { handleSweeperMetrics } from "./handlers/sweeperMetrics.js";
 
 dotenv.config();
@@ -24,14 +25,7 @@ app.get("/health", async (req, res) => {
 app.post("/nodes/register", async (req, res) => {
   const { id, name, region, provider } = req.body;
 
-  await db.query(
-    `INSERT INTO sweeper_node (id, name, region, provider, status, last_heartbeat)
-     VALUES ($1, $2, $3, $4, 'online', NOW())
-     ON CONFLICT (id) DO UPDATE
-       SET last_heartbeat = NOW(),
-           status = 'online'`,
-    [id, name, region, provider]
-  );
+  await beatNode(db, { id, name, region, provider });
 
   res.json({ ok: true });
 });

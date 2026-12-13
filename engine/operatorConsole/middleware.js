@@ -9,10 +9,6 @@ export function updateSweepState({ city, zip, category, pct }) {
   sweepState.progressPct = pct;
 }
 
-export function updateBreakerState(isOpen) {
-  sweepState.osmBreakerOpen = isOpen;
-}
-
 export function recordMetric(m) {
   pushMetric(m);
 }

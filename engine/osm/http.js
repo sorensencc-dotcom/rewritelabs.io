@@ -17,6 +17,17 @@ function nextEndpoint() {
   return OVERPASS_ENDPOINTS[endpointIndex];
 }
 
+const BREAKER_MS = 60 * 1000;
+let breakerUntil = 0;
+
+export function isOsmBreakerOpen(now = Date.now()) {
+  return now < breakerUntil;
+}
+
+export function tripOsmBreaker(now = Date.now(), cooldownMs = BREAKER_MS) {
+  breakerUntil = now + cooldownMs;
+}
+
 /**
  * Low-level POST with timeout + UA header
  */
@@ -47,6 +58,10 @@ async function postRaw(query, endpoint) {
  * - Overpass-friendly behavior
  */
 export async function postWithRetry(query, { zip, category }) {
+  if (isOsmBreakerOpen()) {
+    throw new Error("OVERPASS_UNAVAILABLE");
+  }
+
   let attempts = 0;
   let endpoint = OVERPASS_ENDPOINTS[endpointIndex];
 
@@ -77,5 +92,6 @@ export async function postWithRetry(query, { zip, category }) {
     }
   }
 
+  tripOsmBreaker();
   throw new Error("OVERPASS_UNAVAILABLE");
 }

@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import { db } from "../shared/db.js";
+import { markCandidateStatus } from "../shared/candidateStatus.js";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -49,12 +50,7 @@ export async function handleStripeWebhook(req, res) {
     const session = event.data.object;
 
     console.log("[sales] Payment completed for:", session.metadata.domain);
-    await db.query(
-      `UPDATE candidate
-       SET status = 'purchased', last_seen = NOW()
-       WHERE id = $1`,
-      [session.metadata.candidate_id]
-    );
+    await markCandidateStatus(db, session.metadata.candidate_id, "purchased");
   }
 
   res.json({ received: true });

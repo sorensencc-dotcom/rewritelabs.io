@@ -2,6 +2,7 @@
 
 import fs from "fs";
 import path from "path";
+import { isOsmBreakerOpen } from "../osm/http.js";
 
 // ------------------------------
 // In-memory state (updated by sweeper)
@@ -59,7 +60,7 @@ function tailFile(filePath, lines = 200) {
 // ------------------------------
 
 export function handleState(req, res) {
-  res.json(sweepState);
+  res.json({ ...sweepState, osmBreakerOpen: isOsmBreakerOpen() });
 }
 
 export function handleMetrics(req, res) {

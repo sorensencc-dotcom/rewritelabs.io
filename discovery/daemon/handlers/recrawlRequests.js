@@ -3,6 +3,7 @@
 import fetch from "node-fetch";
 import { db } from "../../shared/db.js";
 import { queues } from "../../shared/queue.js";
+import { applyRecrawlOutcome } from "../claimDue.js";
 
 async function probe(domain) {
   try {
@@ -34,12 +35,8 @@ export async function handleRecrawlRequest(job) {
   const res = await probe(msg.domain);
 
   if (!res.alive) {
-    await db.query(
-      `UPDATE candidate
-       SET status = 'invalid', last_seen = NOW()
-       WHERE id = $1`,
-      [msg.candidate_id]
-    );
+    const { applied } = await applyRecrawlOutcome(db, msg.candidate_id, "invalid");
+    if (!applied) return;
 
     await queues.candidateInvalid.add("invalid", {
       v: 1,
@@ -62,12 +59,8 @@ export async function handleRecrawlRequest(job) {
   };
 
   if (modernized) {
-    await db.query(
-      `UPDATE candidate
-       SET status = 'graduated', last_seen = NOW()
-       WHERE id = $1`,
-      [msg.candidate_id]
-    );
+    const { applied } = await applyRecrawlOutcome(db, msg.candidate_id, "graduated");
+    if (!applied) return;
 
     await queues.candidateGraduated.add("graduated", {
       v: 1,
@@ -80,6 +73,9 @@ export async function handleRecrawlRequest(job) {
     console.log("[daemon] Candidate graduated:", msg.domain);
     return;
   }
+
+  const { applied } = await applyRecrawlOutcome(db, msg.candidate_id, "active");
+  if (!applied) return;
 
   await queues.candidateUpdated.add("updated", {
     v: 1,

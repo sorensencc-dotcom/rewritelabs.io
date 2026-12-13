@@ -2,6 +2,7 @@
 
 import fs from "fs/promises";
 import path from "path";
+import { withFileLock } from "../fileLock.js";
 
 export const FEEDS_DIR = path.join("data", "feeds");
 
@@ -66,26 +67,28 @@ export function looksLikeSmallBusinessDomain(domain) {
   return true;
 }
 
-export async function appendDomainsToFeeds(domains) {
-  await ensureDir(FEEDS_DIR);
+export async function appendDomainsToFeeds(domains, feedsDir = FEEDS_DIR) {
+  await ensureDir(feedsDir);
 
-  const domainsFile = path.join(FEEDS_DIR, "domains.txt");
-  const existing = new Set(await readLines(domainsFile));
+  const domainsFile = path.join(feedsDir, "domains.txt");
+  return withFileLock(domainsFile + ".lock", async () => {
+    const existing = new Set(await readLines(domainsFile));
 
-  const toAppend = [];
-  for (const d of domains) {
-    if (!d) continue;
-    if (existing.has(d)) continue;
-    existing.add(d);
-    toAppend.push(d);
-  }
+    const toAppend = [];
+    for (const d of domains) {
+      if (!d) continue;
+      if (existing.has(d)) continue;
+      existing.add(d);
+      toAppend.push(d);
+    }
 
-  if (toAppend.length > 0) {
-    await fs.appendFile(domainsFile, toAppend.join("\n") + "\n", "utf8");
-  }
+    if (toAppend.length > 0) {
+      await fs.appendFile(domainsFile, toAppend.join("\n") + "\n", "utf8");
+    }
 
-  return {
-    discovered: domains.size,
-    added: toAppend.length,
-  };
+    return {
+      discovered: domains.size,
+      added: toAppend.length,
+    };
+  });
 }

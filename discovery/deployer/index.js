@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import express from "express";
 import fetch from "node-fetch";
 import { db, testDB } from "../shared/db.js";
+import { markCandidateStatus } from "../shared/candidateStatus.js";
 
 dotenv.config();
 
@@ -21,12 +22,7 @@ app.post("/deploy", async (req, res) => {
 
   console.log("[deployer] Received deploy request for", domain);
 
-  await db.query(
-    `UPDATE candidate
-     SET status = 'deployed', last_seen = NOW()
-     WHERE id = $1`,
-    [candidate_id]
-  );
+  await markCandidateStatus(db, candidate_id, "deployed");
 
   res.json({
     ok: true,

@@ -53,15 +53,20 @@ export async function flushDailyMetrics() {
   const zipCsvFile = path.join(METRICS_DIR, `sweep-zip-${date}.csv`);
   const catCsvFile = path.join(METRICS_DIR, `sweep-category-${date}.csv`);
 
+  async function writeAtomic(file, body) {
+    const tmp = file + ".tmp";
+    await fs.writeFile(tmp, body, "utf8");
+    await fs.rename(tmp, file);
+  }
+
   // JSON
-  await fs.writeFile(
+  await writeAtomic(
     jsonFile,
     JSON.stringify({
       modules: metricsState.modules,
       perZip: Object.fromEntries(metricsState.perZip),
       perCategory: Object.fromEntries(metricsState.perCategory)
     }, null, 2),
-    "utf8"
   );
 
   // MODULE CSV
@@ -73,7 +78,7 @@ export async function flushDailyMetrics() {
       ].join(",")
     )
   ];
-  await fs.writeFile(csvFile, moduleRows.join("\n") + "\n", "utf8");
+  await writeAtomic(csvFile, moduleRows.join("\n") + "\n");
 
   // ZIP CSV
   const zipRows = [
@@ -84,7 +89,7 @@ export async function flushDailyMetrics() {
       return [city, state, zip, avg, v.count, v.ok, v.fail].join(",");
     })
   ];
-  await fs.writeFile(zipCsvFile, zipRows.join("\n") + "\n", "utf8");
+  await writeAtomic(zipCsvFile, zipRows.join("\n") + "\n");
 
   // CATEGORY CSV
   const catRows = [
@@ -95,5 +100,5 @@ export async function flushDailyMetrics() {
       return [region, category, avg, v.count, v.ok, v.fail].join(",");
     })
   ];
-  await fs.writeFile(catCsvFile, catRows.join("\n") + "\n", "utf8");
+  await writeAtomic(catCsvFile, catRows.join("\n") + "\n");
 }

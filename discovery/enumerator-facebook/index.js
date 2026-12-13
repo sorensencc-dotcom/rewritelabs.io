@@ -6,6 +6,7 @@ import fs from "fs";
 import path from "path";
 import fetch from "node-fetch";
 import { queues } from "../shared/queue.js";
+import { applyControlUpdate } from "./configFile.js";
 import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -109,12 +110,13 @@ app.get("/health", (req, res) => {
   });
 });
 
-app.post("/control", (req, res) => {
-  const updates = req.body || {};
-  const newCfg = { ...config, ...updates };
-  fs.writeFileSync(configPath, JSON.stringify(newCfg, null, 2));
-  config = newCfg;
-  res.json({ ok: true, config: newCfg });
+app.post("/control", async (req, res) => {
+  try {
+    config = await applyControlUpdate(configPath, req.body || {});
+    res.json({ ok: true, config });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
 });
 
 // -------------------------------
@@ -217,12 +219,17 @@ function startLoop() {
     `[${SERVICE_NAME}] starting loop: ${effectiveInterval}ms interval`
   );
 
+  let enumerating = false;
   setInterval(() => {
     if (config.kill_switch) return;
     if (!config.enabled) return;
-    enumerateOnce().catch((err) =>
-      console.error(`[${SERVICE_NAME}] error:`, err.message)
-    );
+    if (enumerating) return;
+    enumerating = true;
+    enumerateOnce()
+      .catch((err) => console.error(`[${SERVICE_NAME}] error:`, err.message))
+      .finally(() => {
+        enumerating = false;
+      });
   }, effectiveInterval);
 }
 
