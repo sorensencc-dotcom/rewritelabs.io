@@ -7,18 +7,7 @@ function goWaitlist(){
 }
 
 function SitesHero(){
-  const stats=[
-    ['Zero','Page bloat'],
-    ['None','Ad trackers'],
-    ['Always on','Mobile call CTA'],
-    ['End to end','Delivery']
-  ];
-  const highlights=[
-    {name:'Navigation',tag:'Focused',proof:'Services, areas, and contact'},
-    {name:'Mobile bar',tag:'Sticky CTA',proof:'Tap-to-call and quote buttons'},
-    {name:'Service pages',tag:'Structured',proof:'Dedicated page per service'},
-    {name:'Hosting',tag:'Static edge',proof:'No plugins or theme updates'}
-  ];
+  const services=['Interior Painting','Exterior Painting','Power Washing','Commercial Cleaning'];
   return h("section",{className:"hero","aria-labelledby":"sites-title"},
     h("div",{className:"container hero__grid"},
       h("div",{className:"hero__text"},
@@ -27,17 +16,31 @@ function SitesHero(){
         h("div",{className:"hero__actions"},
           h("button",{type:"button",className:"btn btn--primary",onClick:goWaitlist},"Request a free preview"),
           h("a",{href:"/case-study",className:"btn btn--quiet"},"See a sample redesign"))),
-      h("figure",{className:"record","aria-labelledby":"sites-record-title"},
-        h("figcaption",{id:"sites-record-title",className:"record__head"},"Shipped client work: Bay State Painting & Cleaning"),
-        h("dl",{className:"record__stats"},stats.map(([v,l])=>h("div",{key:l,className:"record__stat"},h("dt",null,l),h("dd",{className:"measured"},v)))),
-        h("ul",{className:"record__stack"},highlights.map(s=>h("li",{key:s.name,className:"record__item"},
-          h("span",{className:"record__name"},s.name," ",h("span",{className:"record__tag"},s.tag)),
-          h("span",{className:"record__proof"},s.proof)))),
-        h("div",{className:"record__foot"},
-          h("ul",{className:"chips","aria-label":"Highlights"},
-            h("li",{className:"chip chip--ok"},"Mobile ready"),
-            h("li",{className:"chip chip--ok"},"No ad trackers"),
-            h("li",{className:"chip chip--ok"},"Client approved")),
+      h("figure",{className:"site-preview","aria-labelledby":"sites-preview-title"},
+        h("div",{className:"site-preview__chrome"},
+          h("div",{className:"site-preview__dots","aria-hidden":"true"},
+            h("span",null),h("span",null),h("span",null)),
+          h("span",{className:"site-preview__url measured"},"baystatecleaningandpainting.com")),
+        h("div",{className:"site-preview__viewport"},
+          h("div",{className:"site-preview__nav"},
+            h("strong",null,"Bay State Painting & Cleaning"),
+            h("div",{className:"site-preview__navlinks"},
+              h("span",null,"Services"),
+              h("span",null,"About"),
+              h("span",{className:"site-preview__cta-pill"},"Get a Quote"))),
+          h("div",{className:"site-preview__hero"},
+            h("p",{className:"site-preview__eyebrow"},"Owner-operated · Insured · Massachusetts"),
+            h("p",{className:"site-preview__h"},"Painting, power washing & commercial cleaning done right."),
+            h("div",{className:"site-preview__btns"},
+              h("span",{className:"site-preview__btn-main"},"Request a free quote"),
+              h("span",{className:"site-preview__btn-sub"},"Call now"))),
+          h("ul",{className:"site-preview__services","aria-label":"Featured services"},
+            services.map(s=>h("li",{key:s},s))),
+          h("div",{className:"site-preview__bar"},
+            h("span",null,"Sticky mobile call bar"),
+            h("span",{className:"chip chip--ok"},"Zero trackers"))),
+        h("figcaption",{id:"sites-preview-title",className:"site-preview__cap"},
+          h("span",null,"Shipped client site · Bay State Painting & Cleaning"),
           h("a",{href:"/case-study",className:"link"},"See before & after")))));
 }
 
