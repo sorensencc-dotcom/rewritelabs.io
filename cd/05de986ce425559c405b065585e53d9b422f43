@@ -1,0 +1,18 @@
+website/site.css
+  h_5c172e9b435f5a 520-540
+website/sites.html
+  h_5c172e9b435f5a 3,8
+website/sites.js
+  h_5c172e9b435f5a 10,19-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd05de986ce425559c405b065585e53d9b422f43",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
