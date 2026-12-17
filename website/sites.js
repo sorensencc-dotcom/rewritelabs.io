@@ -7,7 +7,7 @@ function goWaitlist(){
 }
 
 function SitesHero(){
-  const services=['Interior Painting','Exterior Painting','Power Washing','Commercial Cleaning'];
+  const services=['Commercial Cleaning','Property Maintenance','Painting','Power Washing'];
   return h("section",{className:"hero","aria-labelledby":"sites-title"},
     h("div",{className:"container hero__grid"},
       h("div",{className:"hero__text"},
@@ -15,7 +15,7 @@ function SitesHero(){
         h("p",{className:"lead hero__lead"},"Built to turn visitors into phone calls and quote requests. Mobile-first, zero ad trackers, and handled end to end."),
         h("div",{className:"hero__actions"},
           h("button",{type:"button",className:"btn btn--primary",onClick:goWaitlist},"Request a free preview"),
-          h("a",{href:"/case-study",className:"btn btn--quiet"},"See a sample redesign"))),
+          h("a",{href:"/case-study",className:"btn btn--quiet"},"See the Bay State case study"))),
       h("figure",{className:"site-preview","aria-labelledby":"sites-preview-title"},
         h("div",{className:"site-preview__chrome"},
           h("div",{className:"site-preview__dots","aria-hidden":"true"},
@@ -23,24 +23,24 @@ function SitesHero(){
           h("span",{className:"site-preview__url measured"},"baystatecleaningandpainting.com")),
         h("div",{className:"site-preview__viewport"},
           h("div",{className:"site-preview__nav"},
-            h("strong",null,"Bay State Painting & Cleaning"),
+            h("strong",null,"Bay State Cleaning & Painting"),
             h("div",{className:"site-preview__navlinks"},
               h("span",null,"Services"),
               h("span",null,"About"),
               h("span",{className:"site-preview__cta-pill"},"Get a Quote"))),
           h("div",{className:"site-preview__hero"},
-            h("p",{className:"site-preview__eyebrow"},"Owner-operated · Insured · Massachusetts"),
-            h("p",{className:"site-preview__h"},"Painting, power washing & commercial cleaning done right."),
+            h("p",{className:"site-preview__eyebrow"},"Watertown, MA · 25 years in business · Insured"),
+            h("p",{className:"site-preview__h"},"One insured crew for cleaning, maintenance, and painting."),
             h("div",{className:"site-preview__btns"},
               h("span",{className:"site-preview__btn-main"},"Request a free quote"),
-              h("span",{className:"site-preview__btn-sub"},"Call now"))),
+              h("span",{className:"site-preview__btn-sub"},"617-212-5562"))),
           h("ul",{className:"site-preview__services","aria-label":"Featured services"},
             services.map(s=>h("li",{key:s},s))),
           h("div",{className:"site-preview__bar"},
             h("span",null,"Sticky mobile call bar"),
             h("span",{className:"chip chip--ok"},"Zero trackers"))),
         h("figcaption",{id:"sites-preview-title",className:"site-preview__cap"},
-          h("span",null,"Shipped client site · Bay State Painting & Cleaning"),
+          h("span",null,"Shipped client site · Bay State Cleaning and Painting"),
           h("a",{href:"/case-study",className:"link"},"See before & after")))));
 }
 
@@ -54,12 +54,15 @@ function SitesIncluded(){
     h("div",{className:"container"},
       h("div",{className:"headblock headblock--split"},
         h("h2",{id:"included-title"},"Built for how local customers actually shop."),
-        h("p",{className:"lead"},"A homeowner looking for a contractor wants your phone number, your service area, and proof you’re legitimate—in three seconds.")),
+        h("p",{className:"lead"},"A homeowner or property manager wants your phone number, your service area, and proof you’re legitimate—in three seconds.")),
       h("ul",{className:"index"},items.map(it=>h("li",{key:it.name,className:"index__row"},
         h("div",{className:"index__name"},h("h3",null,it.name),h("p",{className:"index__tag"},it.tag)),
         h("div",{className:"index__body"},h("p",null,it.body)),
         h("div",{className:"index__status"},
-          h("span",{className:"chip"+(it.tone==='ok'?" chip--ok":"")},it.status)))))));
+          h("span",{className:"chip"+(it.tone==='ok'?" chip--ok":"")},it.status))))),
+      h("figure",{className:"rl-testimonial"},
+        h("blockquote",null,"“Our old site didn’t reflect 25 years of real commercial work, and customers on their phones had to hunt just to call us. Rewrite Labs put a working preview in front of us, organized every service clearly, and got our quote and phone buttons front and center without any hassle.”"),
+        h("figcaption",null,h("strong",null,"Richard Howard")," · Owner, Bay State Cleaning and Painting"))));
 }
 
 function SitesProcess(){

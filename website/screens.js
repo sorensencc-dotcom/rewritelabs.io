@@ -87,7 +87,7 @@ function stateFor(i,on){
     h("figcaption",{className:"pinstate__head"},"What the crawler scores"),
     h("ul",{className:"pinlist"},["Design age","Mobile responsiveness","Page speed","Accessibility"].map(t=>h("li",{key:t,className:"pinlist__row"},h("span",null,t),h("span",{className:"chip chip--cool"},"Scored")))));
   if(i===1)return h("figure",{className:cls},
-    h("figcaption",{className:"pinstate__head"},"What the draft changed on the Sunbelt sample"),
+    h("figcaption",{className:"pinstate__head"},"What the draft changed for Bay State"),
     h("div",{className:"diff"},
       minus("Nine-item flat navigation, three levels of dropdowns"),
       plus("Four links, one always-visible phone call-to-action"),

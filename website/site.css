@@ -538,3 +538,9 @@ html:not(.js) .pinstate { position: static; min-height: 0; margin-block: var(--s
 .site-preview__services li { padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-chip); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); font-size: var(--text-xs); color: var(--color-ink-2); }
 .site-preview__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-xs); color: var(--color-muted); }
 .site-preview__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-lg); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* Client testimonial */
+.rl-testimonial { margin-top: var(--space-2xl); padding: var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-left: 3px solid var(--color-accent); border-radius: var(--radius-card); display: flex; flex-direction: column; gap: var(--space-md); }
+.rl-testimonial blockquote { margin: 0; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); max-width: 62ch; }
+.rl-testimonial figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.rl-testimonial figcaption strong { color: var(--color-ink); }
