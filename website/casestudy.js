@@ -42,7 +42,19 @@ function NewSite(){
       h("div",{className:"bs-real__tabs"},tabs.map((t,i)=>h("div",{key:t,className:"bs-real__tab"+(i===0?" is-active":"")},h("span",null,t),h("span",null,"→")))),
       h("div",{className:"bs-real__panel"},
         h("strong",null,"Commercial Cleaning"),
-        h("span",null,"Reliable commercial cleaning for offices, storefronts, and managed buildings inside the Route 128 belt."))));
+        h("span",null,"Reliable commercial cleaning for offices, storefronts, and managed buildings inside the Route 128 belt."))),
+    h("div",{className:"bs-real__cta-band"},
+      h("div",null,
+        h("strong",null,"Need a reliable crew for your property?"),
+        h("span",null,"Owner-operated by Richard Howard · 25 years in business · Insured")),
+      h("div",{className:"bs-real__cta"},"Get a Quote")),
+    h("div",{className:"bs-real__foot"},
+      h("div",{className:"bs-real__foot-row"},
+        h("span",null,h("strong",null,"Bay State Cleaning and Painting")," · Watertown, MA"),
+        h("span",null,"617-212-5562 · Available 24/7")),
+      h("div",{className:"bs-real__foot-bot"},
+        h("span",null,"\xA9 Bay State Cleaning and Painting"),
+        h("span",null,"Website by Rewrite Labs"))));
 }
 
 function CaseStudyHeader(){
