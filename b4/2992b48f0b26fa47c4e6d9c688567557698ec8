@@ -1,0 +1,22 @@
+website/case-study.html
+  h_5c172e9b435f5a 8
+website/casestudy.js
+  h_5c172e9b435f5a 27-45,61
+website/site.css
+  h_5c172e9b435f5a 547-569
+website/sites.html
+  h_5c172e9b435f5a 8
+website/sites.js
+  h_5c172e9b435f5a 25-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b42992b48f0b26fa47c4e6d9c688567557698ec8",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
