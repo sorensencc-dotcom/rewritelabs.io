@@ -13,7 +13,8 @@
         "test": "npm --prefix content-site test",
         "wiki:sync": "node scripts/sync-wiki.mjs",
         "wiki:publish": "node scripts/sync-wiki.mjs --push",
-        "start:console": "node engine/operatorConsole/server.js"
+        "start:console": "node engine/operatorConsole/server.js",
+        "preview:ui": "npx serve website -l 4173"
     },
     "keywords": [],
     "author": "",
