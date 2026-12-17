@@ -30,6 +30,7 @@ function Nav(){
     h("a",{className:"skip",href:"#main"},"Skip to content"),
     h("div",{className:"nav__bar"},
       h("div",{className:"nav__links"},
+        h("a",{href:"/sites",className:"nav__link"},"Websites"),
         h("a",{href:"/case-study",className:"nav__link"},"Case study"),
         h("a",{href:"/blog/",className:"nav__link nav__link--wide"},"Blog"),
         h("a",{href:"/ai-news-feed/",className:"nav__link nav__link--wide"},"AI news")),
@@ -68,10 +69,10 @@ function Hero(){
     h("div",{className:"container hero__grid"},
       h("div",{className:"hero__text"},
         h("h1",{id:"hero-title"},"Automation that runs on your own ground."),
-        h("p",{className:"lead hero__lead"},"AI tools that keep your data and keys on your machines."),
+        h("p",{className:"lead hero__lead"},"AI tools and modern small-business websites—built fast, tracker-free, and kept on your own machines."),
         h("div",{className:"hero__actions"},
-          h("button",{type:"button",className:"btn btn--primary",onClick:function(){goTo("waitlist");}},"Get early access"),
-          h("button",{type:"button",className:"btn btn--quiet",onClick:function(){goTo("platform");}},"See what we build"))),
+          h("a",{href:"/sites",className:"btn btn--primary"},"Website redesigns"),
+          h("button",{type:"button",className:"btn btn--quiet",onClick:function(){goTo("platform");}},"Explore the platform"))),
       h(StackRecord,null)));
 }
 
@@ -109,7 +110,7 @@ function stateFor(i,on){
 
 function ProcessSection(){
   const steps=[
-    {title:'A crawler finds the worst offenders',body:"It scans thousands of websites daily and scores each on design age, mobile responsiveness, page speed and accessibility. No manual prospecting.",footnote:'Thousands scanned daily'},
+    {title:'A crawler finds outdated sites',body:"It scans thousands of websites daily and scores each on design age, mobile responsiveness, page speed and accessibility. No manual prospecting.",footnote:'Thousands scanned daily'},
     {title:'Our AI drafts a modern mockup',body:"It reads the site’s existing content and branding, then generates a polished redesign. Same business, new look, tailored to each owner.",footnote:'Before and after in seconds'},
     {title:'The owner gets a personal preview',body:'Business owners receive a message with a before and after of their own site. The offer sells itself. No cold calls, no spray and pray.',footnote:'Personalized at scale'},
     {title:'Interested owners become clients',body:'Our team refines the AI-generated design into a production-ready site and handles delivery, end to end.',footnote:'Human-refined, client-approved'}
@@ -146,7 +147,7 @@ function Figures(){
 
 function PlatformSection(){
   const items=[
-    {name:'Rewrite Labs Sites',tag:'Website redesign',body:"We scan for outdated small-business sites and deliver a modern, mobile-ready redesign automatically, with a before and after preview for the owner.",status:'Early access open',tone:'ok',action:'Join early access',href:'#waitlist',lead:true},
+    {name:'Rewrite Labs Sites',tag:'Website redesign',body:"We scan for outdated small-business sites and deliver a modern, mobile-ready redesign automatically, with a before and after preview for the owner.",status:'Early access open',tone:'ok',action:'Explore website redesigns',href:'/sites',lead:true},
     {name:'TRM',tag:'Research engine',body:"Research with an audit trail. TRM ingests sources, extracts facts, scores and crosslinks topics, and logs every change. If there is no evidence, there is no claim.",status:'In development',action:'Get early access',href:'#waitlist'},
     {name:'Sigil',tag:'Agent relay',body:"A signed, auditable relay between AI agents such as Claude, Codex, Grok, and local models. Every message is cryptographically signed, and risky actions wait for a human to approve.",status:'In development',action:'See how Sigil works',href:'/sigil'},
     {name:'Toolforge',tag:'Agent skills',body:"Verified skills and plugins for AI coding agents. Each capability is validated against strict schema contracts and version-pinned before installation, with a public marketplace in development.",status:'In development',action:'Get early access',href:'#waitlist'},
@@ -219,6 +220,7 @@ function Footer(){
       h("nav",{className:"footer__col","aria-label":"Read"},
         h("h2",{className:"footer__h"},"Read"),
         h("ul",null,
+          h("li",null,h("a",{href:"/sites",className:"link"},"Websites")),
           h("li",null,h("a",{href:"/blog/",className:"link"},"Blog")),
           h("li",null,h("a",{href:"/ai-news-feed/",className:"link"},"AI News Feed")),
           h("li",null,h("a",{href:"/case-study",className:"link"},"Case study")))),
