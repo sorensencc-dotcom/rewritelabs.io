@@ -3,6 +3,7 @@ title: "If an AI tool reads your Google Workspace mail, check it before February
 date: 2026-12-18
 description: "Google now requires AI tools that work inside Workspace to connect through its own servers, with enforcement from February 1, 2027. Here is what a small business owner should ask each vendor."
 topics: ["field-notes", "google-workspace"]
+relatedBriefings: ["2026-11-25", "2026-11-30", "2026-12-11"]
 draft: false
 ---
 
@@ -20,7 +21,7 @@ The terms also limit what a tool can keep. It cannot store certain Google data, 
 
 ## What it does not change
 
-Google says over 99% of active developers fall in its standard tier, at no added cost. A separate paid tier for heavy use starts April 1, 2027, for Gmail, Calendar and Drive. It only charges above a daily free allowance.
+Google says over 99% of active developers fall in its standard tier, at no added cost. A separate paid tier for heavy use starts April 1, 2027, for Gmail, Calendar and Drive, and a vendor has to choose it. In that tier, Google says Gmail, Calendar and Drive use through its MCP servers is billed from the first request.
 
 So for most owners this is not a new bill. It is a deadline for your vendors, and a better set of limits on what they can hold.
 
@@ -28,7 +29,7 @@ One thing we could not confirm is how these terms apply to a personal Gmail acco
 
 ## The check, in four steps
 
-1. **List the AI tools with access.** If you have a Workspace admin, ask them. Admins manage third-party access in the Admin console under Security, then API Controls.
+1. **List the AI tools with access.** If you have a Workspace admin, ask them. Admins manage third-party access in the Admin console under Security, then Access and data control, then API controls.
 2. **Ask each vendor one question.** Will you connect through Google's MCP servers before February 1, 2027?
 3. **Ask a second question.** How long do you keep what you learn from my account, and what happens to it when I disconnect?
 4. **Remove what nobody uses.** A tool you tried once in spring still has the access you gave it.
