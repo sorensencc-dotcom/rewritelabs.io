@@ -544,3 +544,26 @@ html:not(.js) .pinstate { position: static; min-height: 0; margin-block: var(--s
 .rl-testimonial blockquote { margin: 0; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); max-width: 62ch; }
 .rl-testimonial figcaption { font-size: var(--text-sm); color: var(--color-muted); }
 .rl-testimonial figcaption strong { color: var(--color-ink); }
+
+/* Real Bay State site preview (used in /case-study and /sites) */
+.bs-real { background: #f7f6f2; color: #14213d; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; line-height: 1.45; border-radius: 4px; overflow: hidden; }
+.bs-real__hero { position: relative; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 16px 18px; color: #ffffff; overflow: hidden; }
+.bs-real__hero--compact { min-height: 185px; border-radius: 6px; }
+.bs-real__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bs-real__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 33, 61, 0.72) 0%, rgba(20, 33, 61, 0.58) 50%, rgba(20, 33, 61, 0.85) 100%); }
+.bs-real__nav { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; }
+.bs-real__brand { font-weight: 700; letter-spacing: -0.01em; }
+.bs-real__links { display: flex; align-items: center; gap: 10px; opacity: 0.92; }
+.bs-real__tel { font-weight: 600; padding: 2px 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); }
+.bs-real__content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; max-width: 34ch; margin-top: 16px; }
+.bs-real__h1 { font-size: 18px; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+.bs-real__sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.9); }
+.bs-real__cta { display: inline-block; margin-top: 4px; padding: 6px 12px; border-radius: 5px; background: #c84b31; color: #ffffff; font-weight: 600; font-size: 11.5px; }
+.bs-real__section { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.bs-real__h2 { font-size: 15px; font-weight: 700; color: #14213d; }
+.bs-real__intro { font-size: 11.5px; color: #4a5568; }
+.bs-real__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.bs-real__tab { display: flex; justify-content: space-between; align-items: center; padding: 6px 9px; border-radius: 5px; background: #eceae2; border: 1px solid #d6d3c9; font-size: 11px; font-weight: 600; color: #14213d; }
+.bs-real__tab.is-active { background: #14213d; color: #ffffff; border-color: #14213d; }
+.bs-real__panel { padding: 10px 12px; border-radius: 5px; background: #ffffff; border: 1px solid #d6d3c9; display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #4a5568; }
+.bs-real__panel strong { color: #14213d; font-size: 12px; }

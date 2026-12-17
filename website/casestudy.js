@@ -24,20 +24,25 @@ function OldSite(){
 }
 
 function NewSite(){
-  return h("div",{className:"ns"},
-    h("div",{className:"ns__nav"},
-      h("div",{className:"ns__name"},"Bay State Cleaning & Painting"),
-      h("div",{className:"ns__links"},h("span",{className:"ns__link"},"Services"),h("span",{className:"ns__link"},"About"),h("span",{className:"ns__link"},"Contact")),
-      h("div",{className:"ns__call"},"617-212-5562")),
-    h("div",{className:"ns__body"},
-      h("div",{className:"ns__head"},"One insured crew for cleaning, maintenance, and painting."),
-      h("div",{className:"ns__sub"},"Serving commercial properties and homeowners inside the Route 128 belt from Watertown, MA."),
-      h("div",{className:"ns__btn"},"Request a free quote"),
-      h("div",{className:"ns__badge"},"Sticky mobile call & quote bar"),
-      h("div",{className:"ns__services"},['Commercial Cleaning','Property Maintenance','Painting','Power Washing'].map(l=>h("div",{key:l,className:"ns__service"},l))),
-      h(Ph,{label:"baystatecleaningandpainting.com"}),
-      h("div",{className:"ns__text"},"Owner-operated by Richard Howard for 25 years. Every core service has its own dedicated page, clear service-area coverage, and zero third-party ad trackers."),
-      h("div",{className:"ns__trust"},h("span",null,"25 years in business"),h("span",null,"Fully insured"),h("span",null,"Route 128 belt"))));
+  const tabs=['Commercial Cleaning','Property Maintenance','Commercial & Residential Painting','Power Washing'];
+  return h("div",{className:"bs-real"},
+    h("div",{className:"bs-real__hero"},
+      h("img",{className:"bs-real__img",src:"/img/baystate-hero.jpg",alt:"Red brick commercial building in Watertown with freshly painted white trim",loading:"lazy"}),
+      h("div",{className:"bs-real__scrim","aria-hidden":"true"}),
+      h("div",{className:"bs-real__nav"},
+        h("span",{className:"bs-real__brand"},"Bay State Cleaning & Painting"),
+        h("div",{className:"bs-real__links"},h("span",null,"Services"),h("span",null,"About"),h("span",null,"Contact"),h("span",{className:"bs-real__tel"},"617-212-5562"))),
+      h("div",{className:"bs-real__content"},
+        h("div",{className:"bs-real__h1"},"Commercial care for Route 128 properties."),
+        h("div",{className:"bs-real__sub"},"Cleaning, property maintenance, painting, and power washing. Insured, owner-operated by Richard Howard for 25 years."),
+        h("div",{className:"bs-real__cta"},"Call 617-212-5562"))),
+    h("div",{className:"bs-real__section"},
+      h("div",{className:"bs-real__h2"},"One insured vendor for the whole property"),
+      h("div",{className:"bs-real__intro"},"Historically commercial across Greater Boston, with residential painting now available inside the Route 128 belt."),
+      h("div",{className:"bs-real__tabs"},tabs.map((t,i)=>h("div",{key:t,className:"bs-real__tab"+(i===0?" is-active":"")},h("span",null,t),h("span",null,"→")))),
+      h("div",{className:"bs-real__panel"},
+        h("strong",null,"Commercial Cleaning"),
+        h("span",null,"Reliable commercial cleaning for offices, storefronts, and managed buildings inside the Route 128 belt."))));
 }
 
 function CaseStudyHeader(){
@@ -53,7 +58,7 @@ function CompareGrid(){
       h("figcaption",{className:"specimen__cap"},"Before: cluttered contractor layout")),
     h("figure",{className:"specimen specimen--new"},
       h("div",{className:"specimen__page","aria-hidden":"true"},h(NewSite,null)),
-      h("figcaption",{className:"specimen__cap"},"After: shipped at baystatecleaningandpainting.com")));
+      h("figcaption",{className:"specimen__cap"},"After: shipped at ",h("a",{href:"https://baystatecleaningandpainting.com",target:"_blank",rel:"noopener noreferrer",className:"link"},"baystatecleaningandpainting.com"))));
 }
 
 function WhatChanged(){
