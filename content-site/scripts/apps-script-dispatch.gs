@@ -93,6 +93,34 @@ function fetchWithRetry_(url, options, maxAttempts) {
   throw lastError;
 }
 
+// Required fields only. Apps Script cannot import export-briefing.mjs, which CI still runs in full.
+function contractProblems_(p) {
+  const isText = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+  const isDay = (s) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const d = new Date(s + 'T00:00:00Z');
+    return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  };
+  const isSource = (s) => !!s && isText(s.title, 300) && isText(s.url, 2000) && /^https?:\/\/[^\s\/]/i.test(s.url);
+  const isTheme = (t) =>
+    !!t &&
+    isText(t.name, 120) &&
+    isText(t.summary, 3000) &&
+    ['accelerating', 'stable', 'decelerating'].indexOf(t.delta7d) !== -1 &&
+    Array.isArray(t.primarySources) &&
+    t.primarySources.length > 0 &&
+    t.primarySources.every(isSource);
+
+  const problems = [];
+  if (!isText(p.title, 200)) problems.push('title');
+  if (!isDay(p.date)) problems.push('date');
+  if (typeof p.confidenceScore !== 'number' || !(p.confidenceScore >= 0 && p.confidenceScore <= 1)) {
+    problems.push('confidenceScore');
+  }
+  if (!Array.isArray(p.themes) || p.themes.length === 0 || !p.themes.every(isTheme)) problems.push('themes');
+  return problems;
+}
+
 function dispatchBriefing(force) {
   const props = PropertiesService.getScriptProperties();
   const token = (props.getProperty('GH_DISPATCH_TOKEN') || '').trim();
@@ -114,6 +142,16 @@ function dispatchBriefing(force) {
   if (force !== true && lastDate === payload.date) {
     Logger.log('Already dispatched briefing for ' + payload.date + '; skipping.');
     return;
+  }
+
+  // Refuse here, where the failed trigger emails the owner, and leave LAST_DISPATCHED_DATE unset
+  // so a corrected file is sent by the next run.
+  const problems = contractProblems_(payload);
+  if (problems.length) {
+    throw new Error(
+      'Not dispatched: ' + FILE_NAME + ' (' + file.getId() + ') breaks the payload contract in content-site/STEP-8C.md. ' +
+        'Invalid or missing: ' + problems.join(', ') + '. Fields present: ' + Object.keys(payload).join(', ') + '.'
+    );
   }
 
   fetchWithRetry_(
