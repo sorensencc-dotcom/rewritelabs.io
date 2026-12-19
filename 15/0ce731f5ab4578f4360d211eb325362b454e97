@@ -1,0 +1,22 @@
+content-site/tests/apps-script-dispatch.test.mjs
+  s_43fee4a1d66322::t_b463c09b57cda4 1-105
+content-site/scripts/apps-script-dispatch.gs
+  s_43fee4a1d66322::t_9c1843bdc0790a 147-156
+  s_43fee4a1d66322::t_4c41c6c28fb869 96-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "150ce731f5ab4578f4360d211eb325362b454e97",
+  "prompts": {},
+  "sessions": {
+    "s_43fee4a1d66322": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "92cdc8d0-0222-49b9-a84e-415a306349fe",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
