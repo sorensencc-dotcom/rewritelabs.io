@@ -10,7 +10,7 @@ import {
   parseBriefingFrontmatter,
   selectLeadTheme,
 } from '../scripts/infographic/extract.mjs';
-import { briefingImageFor } from '../src/lib/briefing-image.ts';
+import { briefingImageFor, briefingInfographicFor } from '../src/lib/briefing-image.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const contentSite = path.resolve(here, '..');
@@ -140,6 +140,36 @@ test('briefingImageFor returns infographic path when PNG exists and /og.png fall
     assert.equal(briefingImageFor('2026-12-21', tmp), '/img/briefings/2026-12-21.png');
     assert.equal(briefingImageFor('2026-12-20', tmp), '/og.png');
     assert.equal(briefingImageFor('../escape', tmp), '/og.png');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('briefingInfographicFor reads manifest alt_text, falls back cleanly, and returns null without PNG', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rl-embed-test-'));
+  try {
+    fs.writeFileSync(path.join(tmp, '2026-12-21.png'), Buffer.from('png'));
+    fs.writeFileSync(
+      path.join(tmp, '2026-12-21.json'),
+      JSON.stringify({ alt_text: 'Manifest alt text for Dec 21.' }),
+    );
+    const withManifest = briefingInfographicFor('2026-12-21', { leadTheme: 'Gemini Helium', dateLabel: 'Dec 21, 2026' }, tmp);
+    assert.deepEqual(withManifest, {
+      src: '/img/briefings/2026-12-21.png',
+      alt: 'Manifest alt text for Dec 21.',
+      width: 1600,
+      height: 900,
+    });
+
+    fs.writeFileSync(path.join(tmp, '2026-12-22.png'), Buffer.from('png'));
+    const withoutManifest = briefingInfographicFor('2026-12-22', { leadTheme: 'Open Models', dateLabel: 'Dec 22, 2026' }, tmp);
+    assert.equal(withoutManifest?.src, '/img/briefings/2026-12-22.png');
+    assert.equal(withoutManifest?.width, 1600);
+    assert.equal(withoutManifest?.height, 900);
+    assert.match(withoutManifest?.alt ?? '', /Dec 22, 2026.*Open Models/);
+
+    assert.equal(briefingInfographicFor('2026-12-20', { dateLabel: 'Dec 20, 2026' }, tmp), null);
+    assert.equal(briefingInfographicFor('../escape', {}, tmp), null);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
