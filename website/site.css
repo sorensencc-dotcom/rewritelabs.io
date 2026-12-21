@@ -427,6 +427,7 @@ a.chip:active { transform: translateY(1px); }
 .chip--stable, .delta--stable { color: var(--color-muted); }
 .post { max-width: 60rem; }
 .post__title { max-width: 22ch; margin-block: var(--space-md); font-size: var(--text-display-s); }
+.post__figure { margin-block: var(--space-xl); }
 
 /* Narrow screens */
 @media (max-width: 60rem) {

@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { allBriefings, publishedPosts, relatedPostsFor, formatDate, deltaGlyph } from '../../lib/content';
-import { briefingImageFor } from '../../lib/briefing-image';
+import { briefingImageFor, briefingInfographicFor } from '../../lib/briefing-image';
 
 export async function getStaticPaths() {
   const briefings = await allBriefings();
@@ -14,6 +14,11 @@ const { briefing } = Astro.props;
 const { Content } = await render(briefing);
 const related = relatedPostsFor(briefing, await publishedPosts());
 const d = briefing.data;
+const infographic = briefingInfographicFor(briefing.id, {
+  leadTheme: d.themes[0]?.name,
+  dateLabel: formatDate(d.date),
+  title: d.title,
+});
 ---
 
 <Base
@@ -31,6 +36,17 @@ const d = briefing.data;
     </div>
     <h1 class="display-lg post__title">{d.title}</h1>
     {d.summary && <p class="lede">{d.summary}</p>}
+    {infographic && (
+      <figure class="article__figure post__figure">
+        <img
+          src={infographic.src}
+          alt={infographic.alt}
+          width={infographic.width}
+          height={infographic.height}
+          decoding="async"
+        />
+      </figure>
+    )}
     <div class="themes">
       {d.themes.map((t) => (
         <section class="theme">
