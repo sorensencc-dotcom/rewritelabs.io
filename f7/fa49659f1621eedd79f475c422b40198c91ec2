@@ -1,0 +1,20 @@
+content-site/src/lib/briefing-image.ts
+  h_5c172e9b435f5a 23-29,39-82
+content-site/src/pages/ai-news-feed/[slug].astro
+  h_5c172e9b435f5a 6,17-21,39-49
+content-site/tests/infographic.test.mjs
+  h_5c172e9b435f5a 13,147-176
+website/site.css
+  h_5c172e9b435f5a 430
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f7fa49659f1621eedd79f475c422b40198c91ec2",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
