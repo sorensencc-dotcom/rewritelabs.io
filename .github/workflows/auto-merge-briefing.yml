@@ -83,6 +83,7 @@ jobs:
         if: steps.pr.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           # Draft PRs cannot be merged. Marking ready is the point of no
@@ -92,4 +93,4 @@ jobs:
           if [ "$is_draft" = "true" ]; then
             gh pr ready "$PR_NUMBER"
           fi
-          gh pr merge "$PR_NUMBER" --merge --delete-branch
+          gh pr merge "$PR_NUMBER" --merge --delete-branch --match-head-commit "$HEAD_SHA"

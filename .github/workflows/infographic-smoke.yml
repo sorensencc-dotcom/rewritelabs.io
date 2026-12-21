@@ -1,0 +1,60 @@
+name: Infographic smoke
+
+# Standalone Playwright smoke check for the daily briefing infographic renderer.
+# Deliberately kept OUT of site-checks.yml so a flaky Playwright install or render
+# can never block publish-briefing.yml or delay a daily briefing PR auto-merge.
+on:
+  pull_request:
+    paths:
+      - 'content-site/scripts/infographic/**'
+      - 'content-site/tests/test_render.py'
+      - 'content-site/tests/fixtures/briefing-data-2026-12-21.json'
+      - 'website/fonts/**'
+      - '.github/workflows/infographic-smoke.yml'
+      - '.github/workflows/publish-briefing.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'content-site/scripts/infographic/**'
+      - 'content-site/tests/test_render.py'
+      - 'content-site/tests/fixtures/briefing-data-2026-12-21.json'
+      - 'website/fonts/**'
+      - '.github/workflows/infographic-smoke.yml'
+      - '.github/workflows/publish-briefing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  infographic-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache Playwright Chromium
+        id: pw_cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-pip-1.62.0-${{ runner.os }}
+
+      - name: Install Playwright (pinned)
+        run: |
+          python3 -m pip install --quiet playwright==1.62.0
+          if [ "${{ steps.pw_cache.outputs.cache-hit }}" != "true" ]; then
+            python3 -m playwright install chromium
+          fi
+          python3 -m playwright install-deps chromium
+
+      - name: Run infographic renderer unit + Playwright smoke tests
+        run: |
+          t0=$(date +%s)
+          python3 -m unittest content-site/tests/test_render.py -v
+          t1=$(date +%s)
+          echo "Infographic smoke test: $((t1 - t0))s (cache-hit=${{ steps.pw_cache.outputs.cache-hit }})" >> "$GITHUB_STEP_SUMMARY"
