@@ -1,11 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function resolveDefaultImgDir(): string {
-  const cwd = process.cwd();
-  const fromContentSite = path.resolve(cwd, '..', 'website', 'img', 'briefings');
-  if (fs.existsSync(path.resolve(cwd, '..', 'website'))) return fromContentSite;
-  return path.resolve(cwd, 'website', 'img', 'briefings');
+  // Walk upward from import.meta.url so this works both unbundled (node --test)
+  // and when Astro bundles the module inside content-site/dist/.
+  let dir = path.dirname(fileURLToPath(import.meta.url));
+  for (let i = 0; i < 8; i++) {
+    const candidate = path.join(dir, 'website');
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
+      return path.join(candidate, 'img', 'briefings');
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return path.resolve(process.cwd(), '..', 'website', 'img', 'briefings');
 }
 
 const SAFE_SLUG = /^[a-z0-9-]+$/i;

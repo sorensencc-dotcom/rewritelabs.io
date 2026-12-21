@@ -620,8 +620,9 @@ def render_bars_html(data: dict, fonts_dir: Path) -> str:
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 22px;
-    padding: 24px 0 22px;
+    gap: 16px;
+    padding: 16px 0 16px;
+    min-height: 0;
   }}
   .hero-b {{
     display: grid;
@@ -736,13 +737,13 @@ def render_bars_html(data: dict, fonts_dir: Path) -> str:
   .side-stack {{
     display: grid;
     grid-template-rows: {side_rows};
-    gap: 16px;
+    gap: 12px;
     min-height: 0;
   }}
   .side-card {{
-    padding: 20px 26px;
+    padding: 16px 24px;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
   }}
   .price-line-b {{
     display: flex;
@@ -864,16 +865,23 @@ def render_bars_html(data: dict, fonts_dir: Path) -> str:
 
 def collect_verified_substrings(data: dict) -> list[str]:
     phrases: list[str] = []
+    def add(val: str) -> None:
+        if val and val not in phrases:
+            phrases.append(val)
+
     for st in data.get("stats") or []:
         if st.get("lines"):
             for ln in st["lines"]:
                 if ln.get("value"):
-                    phrases.append(str(ln["value"]))
+                    add(str(ln["value"]))
         elif st.get("value"):
-            phrases.append(str(st["value"]))
+            add(str(st["value"]))
+    for chart in (data.get("tradeoff") or {}).get("charts") or []:
+        for bar in chart.get("bars") or []:
+            if bar.get("value"):
+                add(str(bar["value"]))
     for phrase in data.get("verified_substrings") or []:
-        if phrase not in phrases:
-            phrases.append(str(phrase))
+        add(str(phrase))
     return phrases
 
 
@@ -990,7 +998,28 @@ def main() -> int:
                 "() => [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family} ${f.weight}`)"
             )
             overflow = page.evaluate(
-                "() => ({ sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight })"
+                """({ tw, th }) => {
+                    const canvas = document.querySelector('.canvas');
+                    const clipped = [];
+                    const containers = document.querySelectorAll('.canvas, .card, .tradeoff-panel, .hero-copy, .header, .footer');
+                    for (const el of containers) {
+                        const r = el.getBoundingClientRect();
+                        if (r.right > tw + 1 || r.bottom > th + 1 || r.left < -1 || r.top < -1) {
+                            clipped.push({ cls: el.className, reason: 'outside_canvas', r: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] });
+                        }
+                        if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+                            clipped.push({ cls: el.className, reason: 'inner_overflow', sw: el.scrollWidth, cw: el.clientWidth, sh: el.scrollHeight, ch: el.clientHeight });
+                        }
+                    }
+                    return {
+                        sw: document.documentElement.scrollWidth,
+                        sh: document.documentElement.scrollHeight,
+                        canvas_sw: canvas ? canvas.scrollWidth : 0,
+                        canvas_sh: canvas ? canvas.scrollHeight : 0,
+                        clipped,
+                    };
+                }""",
+                {"tw": TARGET_W, "th": TARGET_H},
             )
             inner_text = page.evaluate("() => document.body.innerText")
             page.screenshot(path=str(out_png), full_page=False, animations="disabled")
@@ -1030,7 +1059,14 @@ def main() -> int:
 
     if (width, height) != (TARGET_W, TARGET_H):
         errors.append(f"bad_dimensions: expected {TARGET_W}x{TARGET_H}, got {width}x{height}")
-    if overflow.get("sw") != TARGET_W or overflow.get("sh") != TARGET_H:
+    overflow_ok = (
+        overflow.get("sw") == TARGET_W
+        and overflow.get("sh") == TARGET_H
+        and overflow.get("canvas_sw") == TARGET_W
+        and overflow.get("canvas_sh") == TARGET_H
+        and not overflow.get("clipped")
+    )
+    if not overflow_ok:
         errors.append(f"overflow_detected: {overflow}")
     missing_fonts = [f for f in EXPECTED_FONTS if f not in loaded_fonts]
     if missing_fonts:
@@ -1075,7 +1111,7 @@ def main() -> int:
         "verified_numbers": verified,
         "gates": {
             "dimensions_ok": (width, height) == (TARGET_W, TARGET_H),
-            "overflow_ok": overflow == {"sw": TARGET_W, "sh": TARGET_H},
+            "overflow_ok": overflow_ok,
             "fonts_loaded": loaded_fonts,
             "missing_fonts": missing_fonts,
             "verbatim_check_ok": not any(e.startswith("missing_verbatim_number") for e in errors),

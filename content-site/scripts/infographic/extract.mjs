@@ -173,12 +173,24 @@ const STAT_PATTERNS = [
   { re: /(?:>=|<=|>|<|~|\+|-)?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?%/g, score: 100 },
   { re: /~?\$\d+(?:[.,]\d+)?(?:[KMB]|\/(?:M|task|issue|mo|month))?/g, score: 92 },
   { re: /\b\d+(?:[.,]\d+)?x\+?/g, score: 88 },
-  { re: /\b\d+:\d+\b/g, score: 82 },
+  // Only match ratios like "8:1 ratio" / "8:1 agent-to-employee" so times like "10:30" never match.
+  { re: /\b\d+:\d+(?=\s+(?:ratio|agent|employee|team|human|engineer|developer))/gi, score: 82 },
   { re: /\b\d+(?:,\d{3})+\b/g, score: 74 },
   { re: /\b\d+(?:\.\d+)?[KMB]\b/gi, score: 70 },
 ];
 
-function extractCaptionAround(sentence, start, end, token) {
+const DANGLING_END_RE = /\s+(?:on|at|of|in|to|and|or|the|a|an|for|with|by|from|vs|as|that|is|are|was|were)$/i;
+
+function isSafeCaption(snippet) {
+  if (!snippet) return false;
+  if (/^[\d\s.,;:–—/+-]+$/.test(snippet)) return false;
+  const alphaWords = snippet.match(/[A-Za-z]{2,}/g) ?? [];
+  if (alphaWords.length < 1) return false;
+  if (DANGLING_END_RE.test(snippet)) return false;
+  return true;
+}
+
+function extractCaptionAround(sentence, start, end) {
   const afterClause = sentence.slice(end).replace(/^[\s,;:–—-]+/, '').split(/[,;()]/)[0].trim();
   const beforeClause = sentence.slice(0, start).replace(/[\s,;:–—-]+$/, '').split(/[,;()]/).pop().trim();
   const beforeWords = beforeClause.split(/\s+/).filter(Boolean);
@@ -189,14 +201,18 @@ function extractCaptionAround(sentence, start, end, token) {
     snippet = afterWords.slice(0, 6).join(' ').replace(/[.,;:]+$/, '');
   } else if (beforeWords.length >= 2) {
     snippet = beforeWords.slice(-5).join(' ').replace(/[.,;:]+$/, '');
-  } else {
-    snippet = token;
   }
   snippet = snippet.replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
   if (snippet.length > 48) {
     snippet = snippet.slice(0, 48).replace(/\s+\S*$/, '').trim();
   }
-  return cleanForbidden(snippet);
+  // Strip any dangling trailing stopword rather than showing a truncated phrase.
+  while (DANGLING_END_RE.test(snippet)) {
+    snippet = snippet.replace(DANGLING_END_RE, '').trim();
+  }
+  const cleaned = cleanForbidden(snippet);
+  if (!isSafeCaption(cleaned)) return 'reported in briefing';
+  return cleaned;
 }
 
 function inferEyebrow(sentence, token) {
@@ -269,7 +285,7 @@ export function extractStats(summary) {
   return picked;
 }
 
-const TRADEOFF_RE = /\b(?:hallucination|however|but\b|flags?\s+that|skeptical|tradeoff|circuit-breaker|backlog|prevent|risk|limits?|caveat|independent\s+analysis|decline|declining|only\s+\d)/i;
+const TRADEOFF_RE = /\b(?:hallucination|however|skeptical|tradeoff|trade-off|circuit-breaker|backlog|caveat|independent\s+analysis|declining|drawback|downside|cost\s+per\s+task|at\s+the\s+expense|while\s+noting)\b|,\s+but\s+(?:one-third|only|still|also|its|it|they|some|most)\b/i;
 
 function parseNum(tok) {
   const cleaned = String(tok).replace(/[~,$+><%x]/gi, '');
@@ -388,12 +404,14 @@ export function extractInfographicInput(markdown) {
     };
   }
 
-  // Final hard check: every stat value must exist verbatim in lead.summary.
-  for (const st of stats) {
-    if (!summary.includes(st.value)) {
+  // Final hard check: every stat value and every tradeoff chart bar value must exist verbatim in lead.summary.
+  const chartValues = (tradeoff.charts ?? []).flatMap((c) => c.bars.map((b) => String(b.value)));
+  const verifiedSubstrings = [...new Set([...stats.map((s) => s.value), ...chartValues])];
+  for (const val of verifiedSubstrings) {
+    if (!summary.includes(val)) {
       return {
         skip: true,
-        reason: `verbatim_check_failed: ${st.value}`,
+        reason: `verbatim_check_failed: ${val}`,
         lead_theme: lead.name,
       };
     }
@@ -430,7 +448,7 @@ export function extractInfographicInput(markdown) {
     source_label: cleanSourceLabel(lead),
     briefing_url: `https://rewritelabs.io/ai-news-feed/${date}/`,
     footer_line: 'rewritelabs.io/ai-news-feed',
-    verified_substrings: stats.map((s) => s.value),
+    verified_substrings: verifiedSubstrings,
     forbidden_chars: FORBIDDEN,
   };
 

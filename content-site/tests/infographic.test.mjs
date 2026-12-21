@@ -112,6 +112,27 @@ themes:
   assert.equal(result.reason, 'no_verified_tradeoff_found');
 });
 
+test('extractInfographicInput does not treat clock times as ratios', () => {
+  const md = `---
+title: "AI Synthesis Briefing: December 3, 2026"
+date: 2026-12-03
+sourcesEvaluated: 3
+confidenceScore: 0.8
+themes:
+  - name: "Schedule Update"
+    delta7d: "accelerating"
+    summary: "Vendor scheduled a 10:30 UTC launch window with 99.1% uptime and $2.00/M pricing; however rollout limits remain."
+    tags: ["EVALUATE"]
+    primarySources:
+      - title: "Vendor Blog"
+        url: "https://example.com/vendor"
+---
+`;
+  const result = extractInfographicInput(md);
+  assert.equal(result.skip, true);
+  assert.match(result.reason, /insufficient_verified_stats/);
+});
+
 test('briefingImageFor returns infographic path when PNG exists and /og.png fallback otherwise', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rl-og-test-'));
   try {
