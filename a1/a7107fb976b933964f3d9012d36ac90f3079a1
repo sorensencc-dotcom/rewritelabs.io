@@ -1,0 +1,18 @@
+.github/workflows/auto-merge-briefing.yml
+  h_5c172e9b435f5a 86,96
+.github/workflows/infographic-smoke.yml
+  h_5c172e9b435f5a 1-60
+.github/workflows/publish-briefing.yml
+  h_5c172e9b435f5a 275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1a7107fb976b933964f3d9012d36ac90f3079a1",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
