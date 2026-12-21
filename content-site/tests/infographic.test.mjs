@@ -1,0 +1,125 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import {
+  extractInfographicInput,
+  parseBriefingFrontmatter,
+  selectLeadTheme,
+} from '../scripts/infographic/extract.mjs';
+import { briefingImageFor } from '../src/lib/briefing-image.ts';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const contentSite = path.resolve(here, '..');
+const briefingsDir = path.join(contentSite, 'src', 'content', 'briefings');
+const extractScript = path.join(contentSite, 'scripts', 'infographic', 'extract.mjs');
+
+test('selectLeadTheme picks first accelerating theme tagged IMPLEMENT or EVALUATE in page order', () => {
+  const themes = [
+    { name: 'Stable Implement', delta7d: 'stable', tags: ['IMPLEMENT'] },
+    { name: 'Accelerating Monitor', delta7d: 'accelerating', tags: ['MONITOR', 'RESEARCH'] },
+    { name: 'First Match', delta7d: 'accelerating', tags: ['EVALUATE'] },
+    { name: 'Second Match', delta7d: 'accelerating', tags: ['IMPLEMENT'] },
+  ];
+  assert.equal(selectLeadTheme(themes)?.name, 'First Match');
+});
+
+test('selectLeadTheme returns null when no accelerating theme has IMPLEMENT or EVALUATE', () => {
+  const themes = [
+    { name: 'Monitor Only', delta7d: 'accelerating', tags: ['MONITOR'] },
+    { name: 'Stable Eval', delta7d: 'stable', tags: ['EVALUATE'] },
+  ];
+  assert.equal(selectLeadTheme(themes), null);
+});
+
+test('extractInfographicInput extracts verbatim stats and tradeoff from real briefing 2026-12-17.md', () => {
+  const md = fs.readFileSync(path.join(briefingsDir, '2026-12-17.md'), 'utf8');
+  const fm = parseBriefingFrontmatter(md);
+  const lead = selectLeadTheme(fm.themes);
+  assert.ok(lead, 'expected a lead theme in 2026-12-17.md');
+
+  const result = extractInfographicInput(md);
+  assert.equal(result.skip, false, `unexpected skip: ${result.reason}`);
+  assert.equal(result.input.date, '2026-12-17');
+  assert.equal(result.input.stats.length, 3);
+  assert.ok(result.input.tradeoff.text.length > 0);
+  assert.equal(result.input.briefing_url, 'https://rewritelabs.io/ai-news-feed/2026-12-17/');
+
+  // Every extracted stat value must appear verbatim in the lead theme's summary.
+  for (const st of result.input.stats) {
+    assert.ok(
+      lead.summary.includes(st.value),
+      `stat "${st.value}" not found verbatim in lead summary`,
+    );
+  }
+});
+
+test('extractInfographicInput skips cleanly when lead theme has fewer than 3 numbers', () => {
+  const md = `---
+title: "AI Synthesis Briefing: December 1, 2026"
+date: 2026-12-01
+sourcesEvaluated: 3
+confidenceScore: 0.8
+themes:
+  - name: "Quiet Day Launch"
+    delta7d: "accelerating"
+    summary: "Vendor shipped an update cutting latency by 12% for enterprise teams, though rollout limits remain."
+    tags: ["EVALUATE"]
+    primarySources:
+      - title: "Vendor Blog — Update"
+        url: "https://example.com/update"
+---
+`;
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rl-info-skip-'));
+  try {
+    const mdFile = path.join(tmp, '2026-12-01.md');
+    const outFile = path.join(tmp, 'input.json');
+    fs.writeFileSync(mdFile, md, 'utf8');
+    const stdout = execFileSync(process.execPath, [extractScript, mdFile, '--out', outFile], {
+      encoding: 'utf8',
+      windowsHide: true,
+    });
+    const parsed = JSON.parse(stdout.trim());
+    assert.equal(parsed.skip, true);
+    assert.match(parsed.reason, /insufficient_verified_stats/);
+    assert.equal(fs.existsSync(outFile), false, 'skip path must not write output JSON');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('extractInfographicInput skips cleanly when no tradeoff exists', () => {
+  const md = `---
+title: "AI Synthesis Briefing: December 2, 2026"
+date: 2026-12-02
+sourcesEvaluated: 3
+confidenceScore: 0.8
+themes:
+  - name: "Pure Metrics"
+    delta7d: "accelerating"
+    summary: "Model A reached 91.2% accuracy at $1.20/M tokens with 2x throughput and 128K context."
+    tags: ["IMPLEMENT"]
+    primarySources:
+      - title: "Model Blog"
+        url: "https://example.com/model"
+---
+`;
+  const result = extractInfographicInput(md);
+  assert.equal(result.skip, true);
+  assert.equal(result.reason, 'no_verified_tradeoff_found');
+});
+
+test('briefingImageFor returns infographic path when PNG exists and /og.png fallback otherwise', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rl-og-test-'));
+  try {
+    fs.writeFileSync(path.join(tmp, '2026-12-21.png'), Buffer.from('png'));
+    assert.equal(briefingImageFor('2026-12-21', tmp), '/img/briefings/2026-12-21.png');
+    assert.equal(briefingImageFor('2026-12-20', tmp), '/og.png');
+    assert.equal(briefingImageFor('../escape', tmp), '/og.png');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { allBriefings, publishedPosts, relatedPostsFor, formatDate, deltaGlyph } from '../../lib/content';
+import { briefingImageFor } from '../../lib/briefing-image';
 
 export async function getStaticPaths() {
   const briefings = await allBriefings();
@@ -19,6 +20,7 @@ const d = briefing.data;
   title={`${d.title} | Rewrite Labs`}
   description={d.summary ?? 'Daily AI briefing from Rewrite Labs.'}
   rss={{ href: '/ai-news-feed/rss.xml', title: 'Rewrite Labs AI News Feed' }}
+  image={briefingImageFor(briefing.id)}
 >
   <article class="container post">
     <a href="/ai-news-feed/" class="post__back">AI News Feed</a>
