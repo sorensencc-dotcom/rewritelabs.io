@@ -1,0 +1,33 @@
+.github/workflows/auto-merge-briefing.yml
+  s_591d753c6ccad9::t_8dd597045a866e 5-10,35-42,57,75-80
+.github/workflows/publish-briefing.yml
+  s_591d753c6ccad9::t_5e3d2840f8507c 53,210-221,238-245,264-270
+.github/workflows/site-checks.yml
+  s_591d753c6ccad9::t_a9433442c7fe50 54-87
+content-site/scripts/infographic/verify-pr-scope.mjs
+  s_591d753c6ccad9::t_c4dd06621ef057 1-180
+content-site/src/lib/briefing-image.ts
+  s_591d753c6ccad9::t_5ddbb09f7ffc58 3,6-18
+content-site/tests/infographic.test.mjs
+  s_591d753c6ccad9::t_c1542af0db4d42 115-135
+content-site/tests/test_render.py
+  s_591d753c6ccad9::t_70fc4d59f704d9 1-128
+content-site/tests/verify-pr-scope.test.mjs
+  s_591d753c6ccad9::t_7ce720f5436603 1-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4cfda0c39ddf810fab6a607d863135c06c1feb7c",
+  "prompts": {},
+  "sessions": {
+    "s_591d753c6ccad9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "165729e1-d88a-4d65-9f15-d101fe6736cc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
