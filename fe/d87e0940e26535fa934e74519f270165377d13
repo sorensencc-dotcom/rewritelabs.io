@@ -1,0 +1,14 @@
+website/img/briefings/2026-12-21.json
+  h_5c172e9b435f5a 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fed87e0940e26535fa934e74519f270165377d13",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
