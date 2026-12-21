@@ -1,0 +1,26 @@
+.github/workflows/publish-briefing.yml
+  h_5c172e9b435f5a 44-54,105-189,227,245-255
+content-site/scripts/infographic/extract.mjs
+  h_5c172e9b435f5a 1-468
+content-site/scripts/infographic/render.py
+  h_5c172e9b435f5a 1-1102
+content-site/src/lib/briefing-image.ts
+  h_5c172e9b435f5a 1-21
+content-site/src/pages/ai-news-feed/[slug].astro
+  h_5c172e9b435f5a 6,23
+content-site/tests/fixtures/briefing-data-2026-12-21.json
+  h_5c172e9b435f5a 1-72
+content-site/tests/infographic.test.mjs
+  h_5c172e9b435f5a 1-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89f4f6602432703ae96e199b6bcbecc3b8416839",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
