@@ -2,8 +2,12 @@ name: Auto-merge briefing
 
 # Merges a daily AI-news briefing PR once the Site checks pass, so the feed
 # publishes with no human in the loop. Only briefing PRs are ever merged
-# here: one new file under content-site/src/content/briefings/. Anything
-# else fails closed and stays open for a human.
+# here: content-site/src/content/briefings/<date>.md, plus optional paired
+# website/img/briefings/<date>.png and .json. Anything else fails closed.
+#
+# Uses the exact same content-site/scripts/infographic/verify-pr-scope.mjs
+# verifier as publish-briefing.yml so both workflows share one policy when
+# a briefing PR triggers Site checks via workflow_run (e.g. non-GITHUB_TOKEN pushes).
 #
 # Triggered by completion of the Site checks workflow. A workflow_run
 # workflow runs from main, so this file must be merged to main before it
@@ -28,6 +32,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
       - name: Find the briefing PR
         id: pr
         env:
@@ -42,7 +54,7 @@ jobs:
           fi
           echo "number=$pr_number" >> "$GITHUB_OUTPUT"
 
-      - name: Check the PR is exactly one new briefing file, at the checked commit
+      - name: Check the PR matches the briefing scope allowlist at the checked commit
         if: steps.pr.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -60,19 +72,18 @@ jobs:
             echo "::error::PR #$PR_NUMBER head $pr_sha is not the commit the checks ran on ($HEAD_SHA); refusing to merge."
             exit 1
           fi
-          files=$(gh pr view "$PR_NUMBER" --json files --jq '.files[].path')
-          expected="content-site/src/content/briefings/$date.md"
-          if [ "$files" != "$expected" ]; then
-            echo "::error::PR #$PR_NUMBER changes files other than $expected; refusing to merge."
-            echo "Changed files: $files"
-            exit 1
-          fi
-          echo "PR #$PR_NUMBER is a single-file briefing for $date at the checked commit; safe to merge."
+          git fetch origin main "$HEAD_SHA"
+          node content-site/scripts/infographic/verify-pr-scope.mjs \
+            --date "$date" \
+            --base origin/main \
+            --head "$HEAD_SHA"
+          echo "PR #$PR_NUMBER passed fail-closed briefing scope verification for $date at $HEAD_SHA; safe to merge."
 
       - name: Mark ready and merge
         if: steps.pr.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           # Draft PRs cannot be merged. Marking ready is the point of no
@@ -82,4 +93,4 @@ jobs:
           if [ "$is_draft" = "true" ]; then
             gh pr ready "$PR_NUMBER"
           fi
-          gh pr merge "$PR_NUMBER" --merge --delete-branch
+          gh pr merge "$PR_NUMBER" --merge --delete-branch --match-head-commit "$HEAD_SHA"

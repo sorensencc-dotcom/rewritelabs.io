@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-21",
+  "date_display": "Mon Dec 21, 2026",
+  "lead_theme": "Google Gemini Helium",
+  "headline": "Gemini Helium cuts output tokens by >40% at the same API price.",
+  "headline_highlight": ">40%",
+  "stats": [
+    {
+      "eyebrow": "Default High Effort",
+      "value": ">40%",
+      "caption": "fewer output tokens at default high, same API price"
+    },
+    {
+      "eyebrow": "API Pricing",
+      "value": "$1.50/M",
+      "caption": "input, $7.50/M output (incl. thinking tokens)",
+      "note": "(incl. thinking tokens)",
+      "lines": [
+        { "value": "$1.50/M", "label": "input," },
+        { "value": "$7.50/M", "label": "output" }
+      ]
+    },
+    {
+      "eyebrow": "Context",
+      "value": "1M",
+      "caption": "context window"
+    }
+  ],
+  "secondary_eyebrow": "Effort Modes",
+  "secondary": [
+    {
+      "chip": "medium",
+      "text": "20-30% lower live coding costs at medium effort"
+    },
+    {
+      "chip": "xhigh",
+      "text": "2x faster at xhigh, 40% fewer developer cancellations/reverts"
+    }
+  ],
+  "tradeoff": {
+    "label": "Tradeoff:",
+    "text": "general-knowledge hallucination 8% -> 18% at xhigh; $3.80/task vs $2.28 at high",
+    "charts": [
+      {
+        "title": "General-knowledge hallucination",
+        "bars": [
+          { "tag": "from", "value": "8%", "numeric": 8, "tone": "muted" },
+          { "tag": "xhigh", "value": "18%", "numeric": 18, "tone": "bad" }
+        ]
+      },
+      {
+        "title": "Cost per task",
+        "bars": [
+          { "tag": "high", "value": "$2.28", "numeric": 2.28, "tone": "cool" },
+          { "tag": "xhigh", "value": "$3.80", "numeric": 3.80, "tone": "bad" }
+        ]
+      }
+    ]
+  },
+  "source_label": "Source: Google Blog",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-21/",
+  "footer_line": "rewritelabs.io/ai-news-feed",
+  "verified_substrings": [
+    ">40% fewer output tokens at default high, same API price",
+    "$1.50/M input, $7.50/M output (incl. thinking tokens)",
+    "1M context window",
+    "20-30% lower live coding costs at medium effort",
+    "2x faster at xhigh, 40% fewer developer cancellations/reverts",
+    "Tradeoff: general-knowledge hallucination 8% -> 18% at xhigh; $3.80/task vs $2.28 at high"
+  ],
+  "forbidden_chars": ["#", "!"]
+}
