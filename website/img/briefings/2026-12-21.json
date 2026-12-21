@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-21",
+  "asset_file": "2026-12-21.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-21.png",
+  "template": "big-number",
+  "template_reason": "doy_355_odd_fallback_no_charts",
+  "lead_theme": "Google Gemini Helium",
+  "status": "ready",
+  "generated_at": "2026-12-21T21:08:06.352899+00:00",
+  "render_seconds": 2.93,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 178914,
+  "sha256": "6521c03b9328a07e7ab9163c7e727db336ce591effb9e3c40766e75b06666b48",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Mon Dec 21, 2026): Google Gemini Helium: >40% at default high. Key stats: >40% at default high; 20\u201330% at medium; $1.50/M reported in briefing. Tradeoff: xhigh pushes general-knowledge hallucination from 8% to 18% ($3.80/task vs. $2.28 at high). Source: Google Blog.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-21/",
+  "source_label": "Source: Google Blog",
+  "verified_numbers": [
+    ">40%",
+    "20\u201330%",
+    "$1.50/M"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
