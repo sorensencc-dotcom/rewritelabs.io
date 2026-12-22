@@ -1,0 +1,14 @@
+content-site/src/content/briefings/2026-12-20.md
+  h_e858f2c2faea28 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d7ede557a1297f3835f7ea43b223dadee66b150",
+  "prompts": {},
+  "humans": {
+    "h_e858f2c2faea28": {
+      "author": "Test User <test@example.com>"
+    }
+  }
+}
