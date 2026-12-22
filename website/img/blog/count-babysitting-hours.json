@@ -1,0 +1,17 @@
+{
+  "brand": "rewrite-labs",
+  "asset_file": "count-babysitting-hours.png",
+  "asset_type": "infographic",
+  "status": "ready",
+  "generated_at": "2026-12-22T22:54:40.907120+00:00",
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 235802,
+  "sha256": "580a311af2b5646f6f9b418fa1ed5f8fa285caa957635fc9f3bfa77c417b3c9f",
+  "alt_text": "Infographic titled \"The hours nobody counts.\" A bar shows 6.4 hours a week that digital workers spend babysitting AI tools, split into 2.3 hours feeding context, 2.2 hours checking output, 1.7 hours fixing mistakes and 0.2 hours other cleanup. A second figure shows 36% of AI sessions fail outright and need a restart or rework. A third shows that when Rewrite Labs sent quote requests to 20 local contractor chat widgets, 2 replied within 15 minutes. Sources: Glean Work AI Index 2026 and the Rewrite Labs audit of 70 local trade sites.",
+  "page_url": "https://rewritelabs.io/blog/count-babysitting-hours/",
+  "image_url": "https://rewritelabs.io/img/blog/count-babysitting-hours.png",
+  "errors": []
+}

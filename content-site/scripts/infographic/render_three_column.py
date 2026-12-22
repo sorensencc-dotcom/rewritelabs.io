@@ -92,8 +92,14 @@ def render_html(data: dict, fonts_dir: Path) -> str:
 """
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+def spec_strings(data: dict) -> list[str]:
+    spec = [data["headline"], data["subhead"], data["footer"]]
+    return spec + [b[key] for b in data["blocks"] for key in ("value", "text", "source")]
+
+
+def main(render=render_html, spec_of=spec_strings, description=__doc__) -> int:
+    """Render, run the gates, write PNG and manifest. Sibling layouts pass their own render and spec_of."""
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--input", required=True)
     parser.add_argument("--slug", required=True)
     parser.add_argument("--thumb", help="Optional 400x225 QA thumbnail path.")
@@ -105,7 +111,7 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory() as tmp:
         html_path = Path(tmp) / "infographic.html"
-        html_path.write_text(render_html(data, DEFAULT_FONTS_DIR), encoding="utf-8")
+        html_path.write_text(render(data, DEFAULT_FONTS_DIR), encoding="utf-8")
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": TARGET_W, "height": TARGET_H}, device_scale_factor=1)
@@ -115,7 +121,7 @@ def main() -> int:
                 "() => [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family} ${f.weight}`)"
             )
             clipped = page.evaluate(
-                """({ w, h }) => [...document.querySelectorAll('.canvas, .cols, .card, .value, .footer')]
+                """({ w, h }) => [...document.querySelectorAll('.canvas, .cols, .card, .value, .bar, .legend, .legend li, .footer')]
                     .filter(el => {
                         const r = el.getBoundingClientRect();
                         return r.right > w + 1 || r.bottom > h + 1
@@ -137,9 +143,7 @@ def main() -> int:
 
     png = out_png.read_bytes()
     width, height = struct.unpack(">II", png[16:24])
-    spec = [data["headline"], data["subhead"], data["footer"]]
-    spec += [b[key] for b in data["blocks"] for key in ("value", "text", "source")]
-    errors = [f"missing_verbatim: {s}" for s in spec if s not in text]
+    errors = [f"missing_verbatim: {s}" for s in spec_of(data) if s not in text]
     errors += [f"forbidden_char: {c}" for c in "#!" if c in text or c in data["alt_text"]]
     errors += [f"overflow: {c}" for c in clipped]
     errors += [f"missing_font: {f}" for f in EXPECTED_FONTS if f.endswith("500") and f not in fonts]
