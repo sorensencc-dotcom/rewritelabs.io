@@ -1,0 +1,35 @@
+content-site/scripts/infographic/render_three_column.py
+  s_189bf4734978a8::t_e86bdd6859ed3b 1-172
+website/img/blog/meter-the-run-not-the-model.json
+  s_189bf4734978a8::t_dd550e0e207fc5 1-17
+content-site/scripts/infographic/data/meter-the-run-not-the-model.json
+  s_9c59c4c0733d38::t_b1433b1bdb4ba0 1-23
+content-site/src/content/blog/meter-the-run-not-the-model.md
+  s_189bf4734978a8::t_7576ac2e4bfc9f 1-51
+content-site/src/pages/blog/[slug].astro
+  s_9c59c4c0733d38::t_ad6800acc7bf1b 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "125f134d2b2b7099dff364ee0be4172f9437eab0",
+  "prompts": {},
+  "sessions": {
+    "s_189bf4734978a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7c25c5b-fdb3-4153-85ce-ba49f324fabb",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_9c59c4c0733d38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6aeaf5bf-645c-45a8-9c8c-9b3b5ce64ad7",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
