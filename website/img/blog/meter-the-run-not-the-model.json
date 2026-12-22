@@ -1,0 +1,17 @@
+{
+  "brand": "rewrite-labs",
+  "asset_file": "meter-the-run-not-the-model.png",
+  "asset_type": "infographic",
+  "status": "ready",
+  "generated_at": "2026-12-22T20:51:40.833134+00:00",
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 237706,
+  "sha256": "bb5ee0cae27b707109c43650869977c4f1db8745a09a4209600c1e0045cb8e62",
+  "alt_text": "Infographic titled \"Tokens got cheaper. Runs did not.\" Three figures. One: the average price per million paid tokens on OpenRouter fell 84%, from $0.88 to $0.14, between January and November 2026. Two: the same model run through eight coding harnesses used between 17.35 million and 48.23 million tokens per task, a 2.8x spread, while the top six scored within 1.31 points. Three: in one review window of Cockroach Labs' coding-agent pipeline, three issues spent $631 of $1,046. Sources: OpenRouter via Stripe, the MiniMax Code paper, Cockroach Labs.",
+  "page_url": "https://rewritelabs.io/blog/meter-the-run-not-the-model/",
+  "image_url": "https://rewritelabs.io/img/blog/meter-the-run-not-the-model.png",
+  "errors": []
+}

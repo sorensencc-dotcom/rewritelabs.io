@@ -45,7 +45,7 @@ const jsonLd = {
       )}
     </header>
 
-    {image && (
+    {image && !post.body?.includes(`](${image})`) && (
       <figure class="article__figure">
         <img src={image} alt={imageAlt ?? ''} width="1376" height="768" decoding="async" />
       </figure>
