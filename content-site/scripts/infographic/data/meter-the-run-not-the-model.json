@@ -1,0 +1,23 @@
+{
+  "headline": "Tokens got cheaper. Runs did not.",
+  "subhead": "Three 2026 numbers that explain why agent bills grew while prices fell.",
+  "blocks": [
+    {
+      "value": "−84%",
+      "text": "Average price per million paid tokens, $0.88 to $0.14, Jan to Nov 2026",
+      "source": "OpenRouter via Stripe, Dec 8, 2026"
+    },
+    {
+      "value": "2.8x",
+      "text": "Tokens per task across 8 harnesses on the same model: 17.35M to 48.23M, top six within 1.31 points",
+      "source": "MiniMax Code paper, 230 tasks"
+    },
+    {
+      "value": "$631 of $1,046",
+      "text": "Spent by three issues in one review window of a coding-agent pipeline",
+      "source": "Cockroach Labs, MOLT Sinai"
+    }
+  ],
+  "footer": "rewritelabs.io/blog · Rewrite Labs Operator Notes",
+  "alt_text": "Infographic titled \"Tokens got cheaper. Runs did not.\" Three figures. One: the average price per million paid tokens on OpenRouter fell 84%, from $0.88 to $0.14, between January and November 2026. Two: the same model run through eight coding harnesses used between 17.35 million and 48.23 million tokens per task, a 2.8x spread, while the top six scored within 1.31 points. Three: in one review window of Cockroach Labs' coding-agent pipeline, three issues spent $631 of $1,046. Sources: OpenRouter via Stripe, the MiniMax Code paper, Cockroach Labs."
+}
