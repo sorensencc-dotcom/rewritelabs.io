@@ -1,3 +1,4 @@
+import { cleanAttribution, sourceWithUtm } from './attribution.js';
 import { claimKey } from './claimKey.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -79,6 +80,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const source = SOURCE_RE.test(String(data?.source ?? '')) ? String(data.source) : null;
+  const attribution = cleanAttribution(data?.landingUrl);
   const won = await claimKey(key, async () => {
     if (await env.WAITLIST.get(key)) return false;
     await env.WAITLIST.put(
@@ -87,7 +89,8 @@ export async function onRequestPost({ request, env }) {
         email,
         createdAt: new Date().toISOString(),
         country: request.cf?.country || null,
-        source,
+        source: sourceWithUtm(source, attribution),
+        ...(attribution && { attribution }),
       }),
     );
     return true;

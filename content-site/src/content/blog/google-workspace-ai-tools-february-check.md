@@ -43,5 +43,3 @@ Google also lets admins set rules that ask staff to confirm sensitive actions ta
 ## Why this matters for a local business
 
 Your inbox holds customer names, addresses, job details and prices. Most owners gave an AI tool access to it in one click. The new terms make vendors handle that access more carefully. Use the deadline as a reason to look at what you connected.
-
-Want us to look at your site? The mini-audit is free. Email [info@rewritelabs.io](mailto:info@rewritelabs.io?subject=Free%20mini-audit) with the subject "Free mini-audit" and your site address.

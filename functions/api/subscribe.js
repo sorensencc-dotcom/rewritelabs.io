@@ -1,3 +1,4 @@
+import { cleanAttribution, sourceWithUtm } from './attribution.js';
 import { claimKey } from './claimKey.js';
 
 // Newsletter signup for the blog and AI News Feed. Kept apart from the product waitlist on purpose:
@@ -68,7 +69,9 @@ async function kitPost(env, path, body) {
 export async function syncToKit(env, key, entry) {
   try {
     await kitPost(env, '/subscribers', { email_address: entry.email, state: 'inactive' });
-    await kitPost(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: entry.email });
+    // Kit reads the UTM values out of `referrer`, a URL already cleaned by cleanAttribution.
+    const referrer = entry.attribution?.landingUrl;
+    await kitPost(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: entry.email, ...(referrer && { referrer }) });
     for (const track of entry.tracks) {
       try {
         await kitPost(env, `/tags/${env[KIT_TAG_VARS[track]]}/subscribers`, { email_address: entry.email });
@@ -131,10 +134,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   const source = SOURCE_RE.test(String(data?.source ?? '')) ? String(data.source) : null;
+  const attribution = cleanAttribution(data?.landingUrl);
   const entry = {
     email,
     tracks,
-    source,
+    source: sourceWithUtm(source, attribution),
+    ...(attribution && { attribution }),
     status: 'pending',
     createdAt: new Date().toISOString(),
     country: request.cf?.country || null,

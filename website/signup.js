@@ -28,6 +28,7 @@
       var body = { email: email, website: trap ? trap.value : '' };
       var source = form.getAttribute('data-source');
       if (source) body.source = source;
+      if (window.rlLandingUrl) body.landingUrl = window.rlLandingUrl();
       fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

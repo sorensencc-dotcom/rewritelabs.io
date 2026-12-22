@@ -35,6 +35,7 @@ const ogImage = new URL(image, Astro.site).href;
     <script is:inline>document.documentElement.classList.add("js")</script>
     <script is:inline>try{var t=localStorage.getItem("rl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
     <script is:inline src={asset('theme.js')} defer></script>
+    <script is:inline src={asset('attribution.js')} defer></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/host-grotesk-500-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href={asset('fonts.css')} />

@@ -1,0 +1,15 @@
+---
+// The mini-audit call to action on Field Notes posts. The mail subject carries the post's slug,
+// so a reply shows which post it came from.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const subject = `Free mini-audit (${slug})`;
+const href = `mailto:info@rewritelabs.io?subject=${encodeURIComponent(subject)}`;
+---
+
+<p>
+  Want us to look at your site? The mini-audit is free. <a href={href}>Email info@rewritelabs.io</a> with the subject
+  "{subject}" and your site address.
+</p>

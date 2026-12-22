@@ -33,6 +33,7 @@
       var body = { email: email, tracks: tracks, website: trap ? trap.value : '' };
       var source = form.getAttribute('data-source');
       if (source) body.source = source;
+      if (window.rlLandingUrl) body.landingUrl = window.rlLandingUrl();
       fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

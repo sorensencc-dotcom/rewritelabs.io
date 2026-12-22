@@ -78,3 +78,22 @@ We will delve into this crucial topic today.
   assert.ok(result.warnings.some((w) => w.includes('delve')));
   assert.ok(result.warnings.some((w) => w.includes('crucial')));
 });
+
+const postWith = (frontmatter, body) => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'blog-')), 'p.md');
+  fs.writeFileSync(file, `---\ntitle: "T"\ndate: 2026-12-22\ndescription: "D"\ntopics: ["field-notes"]\n${frontmatter}---\n\n${body}\n`);
+  return validateBlogPost(file);
+};
+const PAID = '<a href="https://kit.com/" rel="sponsored noopener">Kit</a> (paid link)';
+
+test('paid links need the flag, the marker and rel', () => {
+  assert.equal(postWith('paidLinks: true\n', PAID).valid, true);
+  assert.equal(postWith('', PAID).valid, false);
+  assert.equal(postWith('paidLinks: true\n', 'No links.').valid, false);
+  assert.equal(postWith('paidLinks: true\n', PAID.replace(' (paid link)', '')).valid, false);
+  assert.equal(postWith('paidLinks: true\n', PAID.replace(' noopener', '')).valid, false);
+});
+
+test('a hand-written mini-audit mailto is rejected', () => {
+  assert.equal(postWith('', '[Email](mailto:info@rewritelabs.io?subject=Free%20mini-audit)').valid, false);
+});

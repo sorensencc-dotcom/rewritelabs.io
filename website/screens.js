@@ -176,7 +176,7 @@ function WaitlistSection({source='landing',title='Be first in line.',lede='We’
     e.preventDefault();
     if(busy)return;
     setBusy(true);setErr('');
-    fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,website:trap,source})})
+    fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,website:trap,source,landingUrl:window.rlLandingUrl&&window.rlLandingUrl()})})
       .then(r=>r.json().then(j=>r.ok&&j.ok?'ok':r.status===429?'limited':r.status>=500?'server':'invalid'))
       .catch(()=>'server')
       .then(res=>{
