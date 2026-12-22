@@ -1,0 +1,64 @@
+content-site/tests/verify-pr-scope.test.mjs
+  s_9c59c4c0733d38::t_4346f21c4aba00 60-61
+  s_9c59c4c0733d38::t_d5136358952d78 10-15
+.trail/learnings/2026-12-22-signup-attribution-is-captured-at-signup-chris.md
+  s_9c59c4c0733d38::t_da870e2141b6e6 1-25
+content-site/scripts/prerender-pages.mjs
+  s_9c59c4c0733d38::t_b41b29b2d8e225 17
+content-site/scripts/validate-blog.mjs
+  s_9c59c4c0733d38::t_fc479d8ebb3b26 107-126
+content-site/src/components/MiniAuditCta.astro
+  s_9c59c4c0733d38::t_f68ed6f3974eb2 1-15
+content-site/src/content.config.ts
+  s_9c59c4c0733d38::t_7ab61e17e1484f 24-25
+content-site/src/layouts/Base.astro
+  s_9c59c4c0733d38::t_8ccdeae6fbd1ff 38
+content-site/src/pages/blog/[slug].astro
+  s_9c59c4c0733d38::t_743aadef3e4887 4,17,55-59
+content-site/tests/attribution.test.mjs
+  s_9c59c4c0733d38::t_7c7715ff174397 1-177
+content-site/tests/validate-blog.test.mjs
+  s_9c59c4c0733d38::t_318d2d2ecbc043 81-99
+docs/gate1-affiliate-and-utm.md
+  s_9c59c4c0733d38::t_407589030ae0d2 1-76
+functions/api/attribution.js
+  s_9c59c4c0733d38::t_4597f9aad3c7d0 1-40
+functions/api/subscribe.js
+  s_9c59c4c0733d38::t_701c4e68bc1f9f 1,72-74,137,141-142
+functions/api/waitlist.js
+  s_9c59c4c0733d38::t_db49502a364908 1,83,92-93
+website/attribution.js
+  s_9c59c4c0733d38::t_f4141638cb1f32 1-32
+website/case-study.html
+  s_9c59c4c0733d38::t_da1bbdb0214db9 3
+website/index.html
+  s_9c59c4c0733d38::t_10f7db12dcdddc 3
+website/newsletter.js
+  s_9c59c4c0733d38::t_232f8f12da773c 36
+website/privacy.html
+  s_9c59c4c0733d38::t_cc313287d8ada5 3
+website/screens.js
+  s_9c59c4c0733d38::t_866ccbbace3698 179
+website/sigil.html
+  s_9c59c4c0733d38::t_c946ddca5ae4fc 3
+website/signup.js
+  s_9c59c4c0733d38::t_d14c3a710cf2fc 31
+website/sites.html
+  s_9c59c4c0733d38::t_3c0ebeac35b906 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bd55b054857bfb9afd03c79fe875d865e006ee3e",
+  "prompts": {},
+  "sessions": {
+    "s_9c59c4c0733d38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6aeaf5bf-645c-45a8-9c8c-9b3b5ce64ad7",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
