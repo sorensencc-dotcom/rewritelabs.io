@@ -21,6 +21,8 @@ const blog = defineCollection({
     imageAlt: z.string().optional(),
     originalUrl: httpUrl.optional(),
     originalLabel: z.string().optional(),
+    // Renders the paid-link line at the top of the post. See docs/gate1-affiliate-and-utm.md.
+    paidLinks: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

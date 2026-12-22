@@ -68,5 +68,3 @@ The sites that scored in the 90s on mobile audits were almost aggressively simpl
 They run on static HTML and minimal CSS. Their hero images are compressed and sized for mobile screens. Their phone number sits at the top of the screen in large, tappable text with a clear emergency callout.
 
 Building a fast local business site does not require complicated optimization. It requires saying no to uncompressed camera uploads, cutting abandoned third-party widgets, and putting the phone number where the customer can reach it.
-
-Want us to look at your site? The mini-audit is free. [Email info@rewritelabs.io](mailto:info@rewritelabs.io?subject=Free%20mini-audit) with the subject "Free mini-audit" and your site address.

@@ -7,6 +7,12 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { verifyGitPrScope, verifyScopeEntries } from '../scripts/infographic/verify-pr-scope.mjs';
 
+// A git hook in a linked worktree exports GIT_DIR and GIT_INDEX_FILE, which override `cwd`. Left set, the
+// temp-repo commands below run against the real repository: they commit, switch branch and rewrite its config.
+for (const key of Object.keys(process.env)) {
+  if (key.startsWith('GIT_')) delete process.env[key];
+}
+
 const DATE = '2026-12-21';
 const MD = `content-site/src/content/briefings/${DATE}.md`;
 const PNG = `website/img/briefings/${DATE}.png`;
@@ -51,7 +57,8 @@ function withTempRepo(fn) {
     git(['checkout', '-b', `briefing/${DATE}`]);
     fn({ dir, git });
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    // Windows can hold a fresh git object open for a moment (EPERM), so retry.
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 

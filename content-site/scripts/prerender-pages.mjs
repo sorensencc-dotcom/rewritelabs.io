@@ -14,7 +14,7 @@ const { renderToString } = require('react-dom/server');
 // Local assets a browser could cache stale. Their ?v= is a content hash, so it changes whenever the file does.
 // Only the Cloudflare Pages build (CF_PAGES=1) stamps it. A committed stamp goes stale whenever any of these
 // files changes, so two PRs that each passed could leave main red.
-const VERSIONED = ['site.css', 'fonts.css', 'theme.js', 'screens.js', 'casestudy.js', 'sigil.js', 'sites.js'];
+const VERSIONED = ['site.css', 'fonts.css', 'theme.js', 'attribution.js', 'screens.js', 'casestudy.js', 'sigil.js', 'sites.js'];
 const stampRe = new RegExp(`((?:href|src)="/?)(${VERSIONED.map((f) => f.replace('.', '\\.')).join('|')})(?:\\?v=[0-9a-f]+)?"`, 'g');
 const unstamp = (html) => html.replace(stampRe, (_m, head, file) => `${head}${file}"`);
 export const stampAssetVersions = (html, dir = website) =>

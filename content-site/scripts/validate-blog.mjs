@@ -104,6 +104,26 @@ export function validateBlogPost(filePath) {
     errors.push('draft must be a boolean');
   }
 
+  // The Field Notes template renders the mini-audit CTA with the post's slug; a hand-written one loses it.
+  if (/mailto:[^)\s"']*subject=Free(%20|\+)mini-audit/i.test(body)) {
+    errors.push('remove the mini-audit mailto link: posts with the "field-notes" topic get it from the template');
+  }
+
+  // Paid links (docs/gate1-affiliate-and-utm.md)
+  if (data.paidLinks !== undefined && typeof data.paidLinks !== 'boolean') {
+    errors.push('paidLinks must be a boolean');
+  }
+  const paid = [...body.matchAll(/<a\s[^>]*\brel="([^"]*\bsponsored\b[^"]*)"[^>]*>[\s\S]*?<\/a>( \(paid link\))?/g)];
+  if (paid.length > 0 && data.paidLinks !== true) {
+    errors.push('a post with paid links needs "paidLinks: true" for the disclosure line');
+  }
+  if (data.paidLinks === true && paid.length === 0) {
+    errors.push('"paidLinks: true" but no <a rel="sponsored noopener"> link in the body');
+  }
+  if (paid.some(([, rel, marker]) => !marker || !/\bnoopener\b/.test(rel))) {
+    errors.push('each paid link needs rel="sponsored noopener" and " (paid link)" right after it');
+  }
+
   // Unslop checks
   if (EM_DASH.test(body) || EM_DASH.test(text)) {
     errors.push('unslop violation: em dash detected. Use periods or commas instead.');

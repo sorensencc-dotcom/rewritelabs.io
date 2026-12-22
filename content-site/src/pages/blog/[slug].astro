@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import MiniAuditCta from '../../components/MiniAuditCta.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { publishedPosts, allBriefings, relatedBriefingsFor, formatDate, readingMinutes } from '../../lib/content';
 
@@ -13,7 +14,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const related = relatedBriefingsFor(post, await allBriefings());
 const minutes = readingMinutes(post.body);
-const { title, description, date, topics, image, imageAlt, originalUrl, originalLabel } = post.data;
+const { title, description, date, topics, image, imageAlt, originalUrl, originalLabel, paidLinks } = post.data;
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -51,7 +52,11 @@ const jsonLd = {
       </figure>
     )}
 
-    <div class="prose prose--article"><Content /></div>
+    <div class="prose prose--article">
+      {paidLinks && <p>Some links in this post are paid links: Rewrite Labs gets a commission if you sign up through them.</p>}
+      <Content />
+      {topics.includes('field-notes') && <MiniAuditCta slug={post.id} />}
+    </div>
 
     {originalUrl && (
       <p class="article__source">
