@@ -1,0 +1,29 @@
+content-site/scripts/infographic/render_split.py
+  s_f6d029bfd04c92::t_b4611b8b1c0fc3 50
+  s_f6d029bfd04c92::t_8113b6522440bc 1-49,51-97
+website/img/blog/count-babysitting-hours.json
+  s_f6d029bfd04c92::t_b4611b8b1c0fc3 5-16
+  s_f6d029bfd04c92::t_bd523172dfaff2 1-4,17
+content-site/scripts/infographic/data/count-babysitting-hours.json
+  s_f6d029bfd04c92::t_09bcc0c44eab8c 1-41
+content-site/scripts/infographic/render_three_column.py
+  s_f6d029bfd04c92::t_8c3b0fe107badb 95-102,114,124,146
+content-site/src/content/blog/count-babysitting-hours.md
+  s_f6d029bfd04c92::t_ddbfc51aefef5d 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "33af6db55bfd06e48183f7ef3f2657bc29004391",
+  "prompts": {},
+  "sessions": {
+    "s_f6d029bfd04c92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df315d87-40cd-48c0-ba84-3ed1aec68934",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
