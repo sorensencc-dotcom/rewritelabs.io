@@ -1,0 +1,19 @@
+content-site/src/content/briefings/2026-12-21.md
+  s_9c59c4c0733d38::t_4600c194014454 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e4d9e620192be431b94e27f89021525d6310a628",
+  "prompts": {},
+  "sessions": {
+    "s_9c59c4c0733d38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6aeaf5bf-645c-45a8-9c8c-9b3b5ce64ad7",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Test User <test@example.com>"
+    }
+  }
+}
