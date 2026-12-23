@@ -1,0 +1,19 @@
+content-site/src/components/NewsletterSignup.astro
+  s_48f1b20651f85a::t_e9d7f7371e0f9e 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35e2204a8cf95fe7f7cd34cdda4e82e639e14d11",
+  "prompts": {},
+  "sessions": {
+    "s_48f1b20651f85a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "accf796d-ad88-4d99-8f20-c0e9b65f7d4c",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
