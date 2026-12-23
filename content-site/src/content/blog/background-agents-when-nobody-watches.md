@@ -62,7 +62,7 @@ Fix: the dead man's switch.
 
 ### Stale state
 
-The job runs, but on an old picture of the world. A Kubernetes CronJob that has missed more than 100 schedules [starts a job only for the most recent one](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). The earlier ones never run. A job that only looks at "the last hour" will skip everything from the outage.
+The job runs, but on an old picture of the world. After an outage, a Kubernetes CronJob [starts a job only for the most recent schedule it missed](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). The earlier ones never run, however many there were. A job that only looks at "the last hour" will skip everything from the outage.
 
 Fix: save a checkpoint after each success and resume from it. Before acting, read the current state again.
 
@@ -70,7 +70,7 @@ Fix: save a checkpoint after each success and resume from it. Before acting, rea
 
 The same Kubernetes page says there are cases where [two jobs might be created for one scheduled time, or none](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/), and that jobs should be idempotent. Idempotent means a second run changes nothing.
 
-Fix: give each unit of work an ID, record it before you act, and check the record first. For a message, that is the difference between one email and two.
+Fix: give each unit of work an ID. Mark it started before you act and done after. Skip anything done, and send anything started but not done to a person. For a message, that is the difference between one email and two.
 
 ## Before you schedule it
 
