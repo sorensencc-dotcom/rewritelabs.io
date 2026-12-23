@@ -1,0 +1,21 @@
+content-site/src/content/blog/background-agents-when-nobody-watches.md
+  s_06919af5144883::t_ce14f579f70043 65,73
+website/img/blog/background-agents-when-nobody-watches.json
+  s_06919af5144883::t_ce14f579f70043 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f292640216bd911642598ce0c3a64c0bf02e40f2",
+  "prompts": {},
+  "sessions": {
+    "s_06919af5144883": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e86f51e-5f2f-4ae0-b979-d8e0c32a5497",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
