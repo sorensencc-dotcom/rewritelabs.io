@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-23",
+  "asset_file": "2026-12-23.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-23.png",
+  "template": "big-number",
+  "template_reason": "doy_357_odd_fallback_no_charts",
+  "lead_theme": "200 GPT-Ada Agents Hand-Build",
+  "status": "ready",
+  "generated_at": "2026-12-23T18:23:38.805666+00:00",
+  "render_seconds": 9.93,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 190660,
+  "sha256": "461ab667b5893fd8266adbcebac461f2b7190787bd65084ca02775d39031ba90",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Wed Dec 23, 2026): 200 GPT-Ada Agents Hand-Build: 96.4% sparse zeros. Key stats: 96.4% sparse zeros; 100% across 400 arithmetic and 300 logic; ~94% on BIG-Bench Hard. Context: Beating 7-Zip PPMd (1.85), xz (2.17), bzip2 (2.25), and gzip (2.82), though trailing a trained 117M-param GPT-2 (1.16). Source: A Language Model Built by Hand | Vals AI.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-23/",
+  "source_label": "Source: A Language Model Built by Hand | Vals AI",
+  "verified_numbers": [
+    "96.4%",
+    "100%",
+    "~94%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
