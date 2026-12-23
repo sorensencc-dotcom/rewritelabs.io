@@ -1,0 +1,29 @@
+content-site/scripts/infographic/extract.mjs
+  s_643b57035eaf6d::t_dba81d3b092023 9,11-16,125-128,160-161,232,381-441,471-472,476,480-484,527
+content-site/tests/infographic.test.mjs
+  s_3fee6bbc4a4f02::t_9f300de64f6309 94-95,104-128,137,140-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5d8322aca0813782b0d81446527779215e5b22d",
+  "prompts": {},
+  "sessions": {
+    "s_3fee6bbc4a4f02": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f097c933-7e85-4344-ae2b-71afa0dd3d02",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_643b57035eaf6d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ec7bc0d-1277-4819-b662-e54dda5081bb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
