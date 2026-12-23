@@ -68,7 +68,7 @@ strings, so this is where attribution is read.
 
 ## Mini-audit subject
 
-Posts with the `field-notes` topic get the call to action from the template, with the subject
+Posts with the `field-notes` topic, or `miniAudit: true` in frontmatter, get the call to action from the template, with the subject
 `Free mini-audit (post-slug)`. Do not write the link into the post.
 
 ## Privacy page: add only after Kit approves the affiliate application

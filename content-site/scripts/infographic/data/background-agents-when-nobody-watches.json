@@ -1,0 +1,23 @@
+{
+  "headline": "Nobody is watching the run.",
+  "subhead": "Three numbers to know before you schedule an agent.",
+  "blocks": [
+    {
+      "value": "93%",
+      "text": "Of manual permission prompts were accepted by Claude Code users",
+      "source": "Anthropic"
+    },
+    {
+      "value": "60",
+      "text": "Days with no repository activity, then GitHub disables schedules in a public repo",
+      "source": "GitHub Docs"
+    },
+    {
+      "value": "360",
+      "text": "Minutes a GitHub Actions job can run by default before it is cancelled",
+      "source": "GitHub Docs"
+    }
+  ],
+  "footer": "rewritelabs.io/blog · Rewrite Labs Operator Notes",
+  "alt_text": "Infographic titled \"Nobody is watching the run.\" Three figures. One: Claude Code users accepted 93% of manual permission prompts, according to Anthropic. Two: 60 days with no repository activity and GitHub disables scheduled workflows in a public repository. Three: 360 minutes is the default time a GitHub Actions job can run before it is cancelled. Sources: Anthropic and GitHub Docs."
+}

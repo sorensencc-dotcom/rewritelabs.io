@@ -1,0 +1,17 @@
+{
+  "brand": "rewrite-labs",
+  "asset_file": "background-agents-when-nobody-watches.png",
+  "asset_type": "infographic",
+  "status": "ready",
+  "generated_at": "2026-12-23T18:08:55.501751+00:00",
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 198798,
+  "sha256": "92da8bd45359324708459822f6caef0148bdd054213d27b80789ac0cd73deba6",
+  "alt_text": "Infographic titled \"Nobody is watching the run.\" Three figures. One: Claude Code users accepted 93% of manual permission prompts, according to Anthropic. Two: 60 days with no repository activity and GitHub disables scheduled workflows in a public repository. Three: 360 minutes is the default time a GitHub Actions job can run before it is cancelled. Sources: Anthropic and GitHub Docs.",
+  "page_url": "https://rewritelabs.io/blog/background-agents-when-nobody-watches/",
+  "image_url": "https://rewritelabs.io/img/blog/background-agents-when-nobody-watches.png",
+  "errors": []
+}
