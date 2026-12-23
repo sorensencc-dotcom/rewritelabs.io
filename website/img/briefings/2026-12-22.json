@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-22",
+  "asset_file": "2026-12-22.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-22.png",
+  "template": "big-number",
+  "template_reason": "doy_356_even",
+  "lead_theme": "Claude Opus 5.6",
+  "status": "ready",
+  "generated_at": "2026-12-23T18:23:26.726074+00:00",
+  "render_seconds": 19.58,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 197684,
+  "sha256": "fbb56331c84629e492fa449038e31ab42b2bf31cff8bb0f0e0ea250a4117ef72",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Tue Dec 22, 2026): Claude Opus 5.6: $4/M input and $20/M output for Opus. Key stats: $4/M input and $20/M output for Opus; $20/M output for Opus; $2/M and $10/M for Sonnet. Context: Ahead of GPT-6.3 Astra at 61, while redirecting certain biology, cybersecurity, cryptography, and LLM pretraining requests to earlier models. Source: Claude Opus 5.6 and Sonnet 5.6.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-22/",
+  "source_label": "Source: Claude Opus 5.6 and Sonnet 5.6",
+  "verified_numbers": [
+    "$4/M",
+    "$20/M",
+    "$2/M"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
