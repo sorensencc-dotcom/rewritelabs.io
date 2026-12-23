@@ -1,0 +1,21 @@
+website/img/briefings/2026-12-23.json
+  s_643b57035eaf6d::t_fe50c7c0041943 1-41
+website/img/briefings/2026-12-22.json
+  s_643b57035eaf6d::t_fe50c7c0041943 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a24feab11e1370483531de793f51f0c476cbaf13",
+  "prompts": {},
+  "sessions": {
+    "s_643b57035eaf6d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ec7bc0d-1277-4819-b662-e54dda5081bb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
