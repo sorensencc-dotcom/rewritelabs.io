@@ -23,6 +23,8 @@ const blog = defineCollection({
     originalLabel: z.string().optional(),
     // Renders the paid-link line at the top of the post. See docs/gate1-affiliate-and-utm.md.
     paidLinks: z.boolean().default(false),
+    // Adds the mini-audit call to action to a post outside the field-notes topic.
+    miniAudit: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

@@ -106,7 +106,7 @@ export function validateBlogPost(filePath) {
 
   // The Field Notes template renders the mini-audit CTA with the post's slug; a hand-written one loses it.
   if (/mailto:[^)\s"']*subject=Free(%20|\+)mini-audit/i.test(body)) {
-    errors.push('remove the mini-audit mailto link: posts with the "field-notes" topic get it from the template');
+    errors.push('remove the mini-audit mailto link: the template adds it for the "field-notes" topic or "miniAudit: true"');
   }
 
   // Paid links (docs/gate1-affiliate-and-utm.md)
