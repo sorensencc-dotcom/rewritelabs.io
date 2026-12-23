@@ -6,8 +6,14 @@
 //
 // Hard fallback rule:
 //   Every rendered number must appear verbatim in that lead theme's summary.
-//   If extraction cannot produce 3 verified stats + a tradeoff, exit 0 without writing
+//   If extraction cannot produce 3 verified stats, exit 0 without writing
 //   an output file (stdout prints JSON with { "skip": true, "reason": "..." }).
+//
+// Tradeoff fallback:
+//   Bars template needs a tradeoff sentence. When the lead theme has none, the big-number
+//   template still ships: its callout becomes a "Context:" line cut verbatim from the
+//   theme summary (so every printed number is still verbatim). No charts are emitted, so
+//   render.py always picks big-number.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -116,6 +122,10 @@ export function selectLeadTheme(themes) {
   return null;
 }
 
+function normalizeWs(t) {
+  return String(t ?? '').replace(/\s+/g, ' ').trim();
+}
+
 function cleanForbidden(text) {
   let out = String(text ?? '').replace(/\s+/g, ' ').trim();
   for (const ch of FORBIDDEN) {
@@ -147,6 +157,8 @@ function shortThemeName(name) {
   }
   if (out.length > 44) {
     out = out.slice(0, 44).replace(/\s+\S*$/, '').trim();
+    // Never end a kicker on a dangling stopword ("... Hand-Build a").
+    while (DANGLING_END_RE.test(out)) out = out.replace(DANGLING_END_RE, '').trim();
   }
   return cleanForbidden(out) ?? out.replace(/[# !]+/g, ' ').trim();
 }
@@ -217,7 +229,7 @@ function extractCaptionAround(sentence, start, end) {
 
 function inferEyebrow(sentence, token) {
   const lower = sentence.toLowerCase();
-  if (/\$[\d.]+\/m/.test(token.toLowerCase()) || /price|pricing|cost|token/.test(lower)) return 'Pricing & Cost';
+  if (/\$[\d.]+\/m/.test(token.toLowerCase()) || /price|pricing|cost/.test(lower)) return 'Pricing & Cost';
   if (/hallucination|revert|cancel|error|injection|fail/.test(lower)) return 'Reliability';
   if (/context|window/.test(lower)) return 'Context';
   if (/faster|speed|latency|time/.test(lower)) return 'Speed';
@@ -366,6 +378,67 @@ export function extractTradeoff(summary) {
   return null;
 }
 
+const CONTEXT_CAP = 180;
+const CONTRAST_RE = /\b(?:though|while|despite|but|amid|backlash|struggling|trailing|however|skeptic\w*|restrict\w*)\b/i;
+
+// Split into clauses at top-level ", ", "; " and em-dashes (not inside parentheses).
+function splitClauses(sentence) {
+  const clauses = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < sentence.length; i++) {
+    const ch = sentence[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (depth === 0 && ((ch === ',' || ch === ';') && sentence[i + 1] === ' ')) {
+      clauses.push(sentence.slice(start, i + 1));
+      start = i + 2;
+    } else if (depth === 0 && ch === '\u2014') {
+      clauses.push(sentence.slice(start, i));
+      start = i + 1;
+    }
+  }
+  if (start < sentence.length) clauses.push(sentence.slice(start));
+  return clauses.map((c) => c.trim()).filter(Boolean);
+}
+
+// Fallback callout for themes without a tradeoff sentence: a contiguous slice of the
+// summary (never reworded), preferring the clause that carries a contrast/limitation.
+export function extractContext(summary) {
+  const sentences = splitSentences(summary).filter((s) => !/^Surfaced by\b[^,]*\.$/i.test(s));
+  const join = (clauses) => clauses.join(' ').replace(/[\s,;:\u2014-]+$/, '').trim();
+  const finish = (raw, truncated) => {
+    let text = raw.replace(/\.$/, '').trim();
+    text = text.charAt(0).toUpperCase() + text.slice(1);
+    if (truncated) text += '...';
+    return text;
+  };
+  const ordered = [];
+  for (const sent of sentences) {
+    const clauses = splitClauses(sent);
+    const idx = clauses.findIndex((c) => CONTRAST_RE.test(c));
+    ordered.push({ sent, clauses, idx });
+  }
+  const candidates = [...ordered.filter((o) => o.idx !== -1), ...ordered.filter((o) => o.idx === -1)];
+  for (const { sent, clauses, idx } of candidates) {
+    let lo = Math.max(idx, 0);
+    let hi = Math.max(idx, 0);
+    if (join(clauses.slice(lo, hi + 1)).length > CONTEXT_CAP) continue;
+    while (hi + 1 < clauses.length && join(clauses.slice(lo, hi + 2)).length <= CONTEXT_CAP) hi++;
+    while (idx !== -1 && lo > 0 && join(clauses.slice(lo - 1, hi + 1)).length <= CONTEXT_CAP) lo--;
+    if (idx === -1) { lo = 0; }
+    const slice = join(clauses.slice(lo, hi + 1));
+    const clean = cleanForbidden(finish(slice, idx === -1 && hi < clauses.length - 1));
+    if (clean && slice.length >= 30) return { label: 'Context:', text: clean, charts: [], fallback: true, sentence: sent };
+  }
+  // No clause-sized slice fits: word-truncate the first substantive sentence.
+  const first = sentences[0];
+  if (!first) return null;
+  const cut = first.slice(0, CONTEXT_CAP - 3).replace(/[\s,;:\u2014-]*\S*$/, '').trim();
+  const clean = cleanForbidden(finish(cut, true));
+  return clean && cut.length >= 30 ? { label: 'Context:', text: clean, charts: [], fallback: true, sentence: first } : null;
+}
+
 function formatDateDisplay(dateStr) {
   const d = new Date(`${dateStr}T12:00:00Z`);
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -395,13 +468,19 @@ export function extractInfographicInput(markdown) {
     };
   }
 
-  const tradeoff = extractTradeoff(summary);
+  // Prefer a real tradeoff; otherwise ship big-number with a verbatim Context callout.
+  const tradeoff = extractTradeoff(summary) ?? extractContext(summary);
   if (!tradeoff) {
     return {
       skip: true,
-      reason: 'no_verified_tradeoff_found',
+      reason: 'no_verified_tradeoff_or_context_found',
       lead_theme: lead.name,
     };
+  }
+  // The callout must be a verbatim slice of the summary (ellipsis aside) so no unverified number is printed.
+  const calloutCore = tradeoff.text.replace(/\.\.\.$/, '');
+  if (tradeoff.fallback && !normalizeWs(summary).toLowerCase().includes(normalizeWs(calloutCore).toLowerCase())) {
+    return { skip: true, reason: 'context_not_verbatim', lead_theme: lead.name };
   }
 
   // Final hard check: every stat value and every tradeoff chart bar value must exist verbatim in lead.summary.
@@ -445,6 +524,7 @@ export function extractInfographicInput(markdown) {
       text: tradeoff.text,
       ...(tradeoff.charts.length > 0 ? { charts: tradeoff.charts } : {}),
     },
+    ...(tradeoff.fallback ? { callout_source: 'summary_context' } : {}),
     source_label: cleanSourceLabel(lead),
     briefing_url: `https://rewritelabs.io/ai-news-feed/${date}/`,
     footer_line: 'rewritelabs.io/ai-news-feed',
