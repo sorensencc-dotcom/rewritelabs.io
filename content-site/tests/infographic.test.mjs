@@ -91,7 +91,8 @@ themes:
   }
 });
 
-test('extractInfographicInput skips cleanly when no tradeoff exists', () => {
+test('extractInfographicInput falls back to a verbatim Context callout when no tradeoff exists', () => {
+  const summary = 'Model A reached 91.2% accuracy at $1.20/M tokens with 2x throughput and 128K context.';
   const md = `---
 title: "AI Synthesis Briefing: December 2, 2026"
 date: 2026-12-02
@@ -100,7 +101,31 @@ confidenceScore: 0.8
 themes:
   - name: "Pure Metrics"
     delta7d: "accelerating"
-    summary: "Model A reached 91.2% accuracy at $1.20/M tokens with 2x throughput and 128K context."
+    summary: "${summary}"
+    tags: ["IMPLEMENT"]
+    primarySources:
+      - title: "Model Blog"
+        url: "https://example.com/model"
+---
+`;
+  const result = extractInfographicInput(md);
+  assert.equal(result.skip, false, `unexpected skip: ${result.reason}`);
+  assert.equal(result.input.tradeoff.label, 'Context:');
+  assert.equal(result.input.tradeoff.charts, undefined, 'fallback must not emit bars data');
+  assert.equal(result.input.callout_source, 'summary_context');
+  for (const st of result.input.stats) assert.ok(summary.includes(st.value));
+});
+
+test('extractInfographicInput still skips when stats are insufficient even with context available', () => {
+  const md = `---
+title: "AI Synthesis Briefing: December 2, 2026"
+date: 2026-12-02
+sourcesEvaluated: 3
+confidenceScore: 0.8
+themes:
+  - name: "One Number"
+    delta7d: "accelerating"
+    summary: "Model A shipped with 91.2% accuracy on the internal suite and wide availability today."
     tags: ["IMPLEMENT"]
     primarySources:
       - title: "Model Blog"
@@ -109,8 +134,27 @@ themes:
 `;
   const result = extractInfographicInput(md);
   assert.equal(result.skip, true);
-  assert.equal(result.reason, 'no_verified_tradeoff_found');
+  assert.match(result.reason, /insufficient_verified_stats/);
 });
+
+for (const day of ['2026-12-22', '2026-12-23']) {
+  test(`real briefing ${day}.md (no tradeoff trigger) yields a verbatim big-number input`, () => {
+    const md = fs.readFileSync(path.join(briefingsDir, `${day}.md`), 'utf8');
+    const lead = selectLeadTheme(parseBriefingFrontmatter(md).themes);
+    const result = extractInfographicInput(md);
+    assert.equal(result.skip, false, `unexpected skip: ${result.reason}`);
+    const { input } = result;
+    assert.equal(input.date, day);
+    assert.equal(input.stats.length, 3);
+    assert.equal(input.tradeoff.label, 'Context:');
+    assert.equal(input.tradeoff.charts, undefined);
+    for (const st of input.stats) assert.ok(lead.summary.includes(st.value), `${st.value} not verbatim`);
+    const core = input.tradeoff.text.replace(/\.\.\.$/, '').toLowerCase();
+    assert.ok(lead.summary.replace(/\s+/g, ' ').toLowerCase().includes(core), 'callout must be a verbatim summary slice');
+    assert.ok(!/[#!]/.test(JSON.stringify(input.stats) + input.tradeoff.text + input.headline));
+    assert.ok(!/\s(?:a|an|the|of|and)$/i.test(input.lead_theme), `dangling kicker: ${input.lead_theme}`);
+  });
+}
 
 test('extractInfographicInput does not treat clock times as ratios', () => {
   const md = `---
