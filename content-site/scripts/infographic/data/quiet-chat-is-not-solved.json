@@ -1,0 +1,23 @@
+{
+  "headline": "A quiet chat is not a solved one.",
+  "subhead": "Three numbers to know before you trust the dashboard.",
+  "blocks": [
+    {
+      "value": "27%",
+      "text": "Of customers would try a chatbot again after a negative experience",
+      "source": "Gartner"
+    },
+    {
+      "value": "7%",
+      "text": "Used a chatbot or digital assistant in their most recent service interaction",
+      "source": "Gartner"
+    },
+    {
+      "value": "48",
+      "text": "Hours with no request for more help, and Intercom Fin counts an answer as resolved",
+      "source": "Intercom Help"
+    }
+  ],
+  "footer": "rewritelabs.io/blog · Rewrite Labs Operator Notes",
+  "alt_text": "Infographic titled \"A quiet chat is not a solved one.\" Three figures. One: 27% of customers would try a chatbot again after a negative experience, according to Gartner. Two: 7% used a chatbot or digital assistant in their most recent service interaction, according to Gartner. Three: a Fin resolution is counted when no further help is requested within 48 hours of the first answer, according to Intercom Help. Sources: Gartner and Intercom Help."
+}
