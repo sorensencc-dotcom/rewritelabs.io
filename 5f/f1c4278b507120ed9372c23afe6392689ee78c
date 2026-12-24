@@ -1,0 +1,23 @@
+.github/workflows/nightly-rebuild.yml
+  s_214b51051d06f0::t_1993d4488c877b 1-42
+content-site/tests/nightly-rebuild.test.mjs
+  s_214b51051d06f0::t_1993d4488c877b 1-63
+content-site/scripts/nightly-rebuild.mjs
+  s_214b51051d06f0::t_1993d4488c877b 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ff1c4278b507120ed9372c23afe6392689ee78c",
+  "prompts": {},
+  "sessions": {
+    "s_214b51051d06f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4bf4207d-7499-4a38-95db-0d9578cb57e4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
