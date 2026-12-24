@@ -1,0 +1,42 @@
+name: Nightly rebuild
+
+# Releases future-dated blog posts at 00:05 America/New_York by asking Cloudflare Pages for a fresh production build.
+# Without this, a post goes live only when some other merge happens to trigger a build that day.
+# GitHub cron is UTC, so both 04:05 (EDT) and 05:05 (EST) are scheduled and the script lets only the one that lands
+# in the 00:xx ET hour through. A rebuild is idempotent: with nothing new to release it republishes the same site.
+#
+# Requires the repository secret CF_PAGES_DEPLOY_HOOK_URL (Cloudflare Pages > rewritelabs-io > Settings > Builds >
+# Deploy hooks, production branch main). If it is missing the run fails.
+on:
+  schedule:
+    - cron: '5 4 * * *'
+    - cron: '5 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: content-site/scripts/nightly-rebuild.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      - name: Trigger Cloudflare Pages build
+        env:
+          HOOK_URL: ${{ secrets.CF_PAGES_DEPLOY_HOOK_URL }}
+          # A manual run always triggers; a scheduled run only at 00:xx ET.
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: node content-site/scripts/nightly-rebuild.mjs $FORCE
