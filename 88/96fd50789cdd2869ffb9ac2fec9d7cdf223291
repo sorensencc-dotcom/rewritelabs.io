@@ -1,0 +1,26 @@
+content-site/src/lib/publish-gate.mjs
+  s_214b51051d06f0::t_1e51e758a2dede 1-51
+content-site/src/lib/content.ts
+  s_214b51051d06f0::t_3c4f771b6ceae7 10-11,13-14
+  s_214b51051d06f0::t_d1491ae8931048 2
+content-site/tests/publish-gate.test.mjs
+  s_214b51051d06f0::t_79856f1221b78f 1-48
+content-site/README.md
+  s_214b51051d06f0::t_814b42f4b94176 29-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8896fd50789cdd2869ffb9ac2fec9d7cdf223291",
+  "prompts": {},
+  "sessions": {
+    "s_214b51051d06f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4bf4207d-7499-4a38-95db-0d9578cb57e4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
