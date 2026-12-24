@@ -26,6 +26,12 @@ npm run build   # build, then copy dist/blog, dist/ai-news-feed into ../website
 
 `website/blog/`, `website/ai-news-feed/`, and `website/_cs/` are build output and stay out of git.
 
+## Future-dated posts
+
+A blog post whose frontmatter `date` is after today (America/New_York) is left out of the build: no route, blog index, RSS, sitemap, related lists or share metadata. It appears on the first build on or after its date. Briefings are not gated. `draft: true` still hides a post regardless of date.
+
+The daily briefing merge triggers a Cloudflare Pages build, which releases that day's posts. For a day with no briefing, trigger a rebuild by hand (Pages deploy hook or an empty commit). `SHOW_FUTURE_POSTS=1` (and `astro dev`) show future posts for preview. Never set it on the production project. Logic and tests: `src/lib/publish-gate.mjs`, `tests/publish-gate.test.mjs`.
+
 ## Publishing a briefing (Step 8c)
 
 The daily news skill writes a payload JSON (see `scripts/export-briefing.mjs` for the shape), then runs:
