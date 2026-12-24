@@ -1,0 +1,23 @@
+{
+  "headline": "Check the size of the change.",
+  "subhead": "Agent and human pull requests in 200 public repositories.",
+  "blocks": [
+    {
+      "value": "29%",
+      "text": "Of agent pull requests changed over 500 lines. For human ones it was 15%",
+      "source": "Khare study"
+    },
+    {
+      "value": "1.1",
+      "text": "Point gap in reverts or later fixes at equal repository and size. The interval includes zero",
+      "source": "Raw rates: 13.7% agent, 7.0% human"
+    },
+    {
+      "value": "2",
+      "text": "Fewer reverted or fixed per 100 agent pull requests with passing CI, same repository",
+      "source": "An association, not a cause"
+    }
+  ],
+  "footer": "rewritelabs.io/blog · Rewrite Labs Operator Notes",
+  "alt_text": "Infographic titled \"Check the size of the change.\" Three figures from Siddhant Khare's study of 200 public repositories. One: 29% of agent pull requests changed more than 500 lines, against 15% of human ones. Two: at equal repository and size, the gap in pull requests reverted or later fixed was 1.1 points, with an interval that includes zero. The raw rates were 13.7% for agents and 7.0% for humans. Three: in the same repository, agent pull requests with passing CI had about 2 fewer per 100 reverted or later fixed. This is an association, not a cause."
+}

@@ -1,0 +1,17 @@
+{
+  "brand": "rewrite-labs",
+  "asset_file": "agent-pull-request-size.png",
+  "asset_type": "infographic",
+  "status": "ready",
+  "generated_at": "2026-12-24T03:03:06.865827+00:00",
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 204940,
+  "sha256": "e86697e9cb76ab5625e0d91b0116b9dff869cd0ea07a3a8ecb4fa6c6a813ba31",
+  "alt_text": "Infographic titled \"Check the size of the change.\" Three figures from Siddhant Khare's study of 200 public repositories. One: 29% of agent pull requests changed more than 500 lines, against 15% of human ones. Two: at equal repository and size, the gap in pull requests reverted or later fixed was 1.1 points, with an interval that includes zero. The raw rates were 13.7% for agents and 7.0% for humans. Three: in the same repository, agent pull requests with passing CI had about 2 fewer per 100 reverted or later fixed. This is an association, not a cause.",
+  "page_url": "https://rewritelabs.io/blog/agent-pull-request-size/",
+  "image_url": "https://rewritelabs.io/img/blog/agent-pull-request-size.png",
+  "errors": []
+}
