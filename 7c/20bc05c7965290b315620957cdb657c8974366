@@ -1,0 +1,21 @@
+website/img/blog/what-you-need-online-2027.json
+  s_c23a04915564cd::t_2e11ea900e2ce1 6,11-12
+content-site/scripts/infographic/data/what-you-need-online-2027.json
+  s_c23a04915564cd::t_aeda9c6a88d191 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7c20bc05c7965290b315620957cdb657c8974366",
+  "prompts": {},
+  "sessions": {
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
