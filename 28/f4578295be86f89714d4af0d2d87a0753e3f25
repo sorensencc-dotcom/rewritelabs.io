@@ -1,0 +1,23 @@
+content-site/scripts/infographic/data/agent-pull-request-size.json
+  s_0ecac7a8987309::t_af3d46a5b1ac0d 3,16,22
+content-site/src/content/blog/agent-pull-request-size.md
+  s_0ecac7a8987309::t_af3d46a5b1ac0d 4,7,9,13,17,25,36,38,44
+website/img/blog/agent-pull-request-size.json
+  s_0ecac7a8987309::t_af3d46a5b1ac0d 6,11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28f4578295be86f89714d4af0d2d87a0753e3f25",
+  "prompts": {},
+  "sessions": {
+    "s_0ecac7a8987309": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7d96e702-7a91-4ff9-828d-1e6cfb441204",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
