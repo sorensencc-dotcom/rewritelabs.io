@@ -4,13 +4,13 @@ date: 2027-01-29
 description: "Four things, in order. A Google Business Profile, a fast website, recent reviews and an email address on your own domain. What each one is for and where to start."
 topics: ["field-notes", "local-search"]
 image: "/img/blog/what-you-need-online-2027.png"
-imageAlt: "Infographic titled \"What customers check before they call.\" 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev."
+imageAlt: "Infographic titled \"Fresh reviews and a fast page.\" 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev."
 draft: false
 ---
 
 You do not need to be everywhere online. You need four things that work, and it helps to do them in this order.
 
-![Infographic titled "What customers check before they call." 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev.](/img/blog/what-you-need-online-2027.png)
+![Infographic titled "Fresh reviews and a fast page." 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev.](/img/blog/what-you-need-online-2027.png)
 
 ## 1. Your Google Business Profile
 
@@ -29,7 +29,7 @@ Your profile gets you found. Your website answers the next questions. Do you do 
 
 Put those answers at the top, with a phone number people can tap. A good target is for [the main content to show within 2.5 seconds](https://web.dev/articles/vitals). When we checked seventy local trade sites, [the middle score for speed on phones was 31 out of 100](/blog/why-local-sites-fail-mobile-audits/). Oversized photos were the biggest drag.
 
-Here is what this looked like on one of our builds, for [Bay State Cleaning and Painting in Watertown, Massachusetts](/case-study). We gave each of the four main services its own page. We added a call bar that stays on screen on phones and a clear way to ask for a quote. We kept the site light, with no ad trackers. You can [see the live site](https://baystatecleaningandpainting.com).
+Here is what this looked like on one of our builds, for [Bay State Cleaning and Painting in Watertown, Massachusetts](/case-study). We gave each of the four main services its own page. We added a call bar that stays on screen on phones and a clear way to ask for a quote. We kept the site light, with no ad trackers.
 
 ## 3. Recent reviews
 
@@ -43,7 +43,7 @@ So asking for reviews is a habit, not a one time push.
 
 ## 4. Email on your own domain
 
-An address like `you@yourbusiness.com` matches your website and your truck. It also belongs to the business, not to whichever internet or free mail account you opened years ago.
+An address like `you@yourbusiness.com` matches your website and your truck. It also belongs to the business, so it stays the same if you change internet providers.
 
 You can get it from several providers. As one price point, in December 2026 [Google Workspace Business Starter was listed at $7 per person per month](https://workspace.google.com/pricing) on an annual plan, with a lower first year offer for new customers.
 

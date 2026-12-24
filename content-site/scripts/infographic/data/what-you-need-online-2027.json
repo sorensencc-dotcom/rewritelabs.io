@@ -1,5 +1,5 @@
 {
-  "headline": "What customers check before they call",
+  "headline": "Fresh reviews and a fast page",
   "subhead": "Recent reviews, and a page that loads fast.",
   "blocks": [
     {
@@ -19,5 +19,5 @@
     }
   ],
   "footer": "rewritelabs.io/blog · Rewrite Labs Field Notes",
-  "alt_text": "Infographic titled \"What customers check before they call.\" 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev."
+  "alt_text": "Infographic titled \"Fresh reviews and a fast page.\" 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev."
 }
