@@ -1,0 +1,23 @@
+{
+  "headline": "What customers check before they call",
+  "subhead": "Recent reviews, and a page that loads fast.",
+  "blocks": [
+    {
+      "value": "97%",
+      "text": "Of consumers read reviews for local businesses",
+      "source": "BrightLocal Local Consumer Review Survey 2026"
+    },
+    {
+      "value": "74%",
+      "text": "Only care about reviews written in the last three months",
+      "source": "BrightLocal Local Consumer Review Survey 2026"
+    },
+    {
+      "value": "2.5s",
+      "text": "Target for a page to show its main content, so visitors are not left waiting",
+      "source": "web.dev, Web Vitals"
+    }
+  ],
+  "footer": "rewritelabs.io/blog · Rewrite Labs Field Notes",
+  "alt_text": "Infographic titled \"What customers check before they call.\" 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev."
+}

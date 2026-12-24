@@ -1,0 +1,17 @@
+{
+  "brand": "rewrite-labs",
+  "asset_file": "what-you-need-online-2027.png",
+  "asset_type": "infographic",
+  "status": "ready",
+  "generated_at": "2026-12-24T05:08:30.167701+00:00",
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 211161,
+  "sha256": "00f04fb9edd321ef1b007764811a28e3e241a1da4067d8f14665245f463f2343",
+  "alt_text": "Infographic titled \"What customers check before they call.\" 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev.",
+  "page_url": "https://rewritelabs.io/blog/what-you-need-online-2027/",
+  "image_url": "https://rewritelabs.io/img/blog/what-you-need-online-2027.png",
+  "errors": []
+}
