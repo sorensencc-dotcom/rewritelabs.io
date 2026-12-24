@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { filterPublished, showFuturePosts } from './publish-gate.mjs';
 
 export type Post = CollectionEntry<'blog'>;
 export type Briefing = CollectionEntry<'briefings'>;
@@ -6,8 +7,11 @@ export type Briefing = CollectionEntry<'briefings'>;
 const byDateDesc = <T extends { data: { date: Date } }>(a: T, b: T) =>
   b.data.date.getTime() - a.data.date.getTime();
 
+// Every blog consumer (index, post routes, RSS, related lists, sitemap via the built routes) goes through here.
+// Drafts and future-dated posts are excluded; see publish-gate.mjs. astro dev shows future posts.
 export async function publishedPosts(): Promise<Post[]> {
-  return (await getCollection('blog', (e) => !e.data.draft)).sort(byDateDesc);
+  const includeFuture = import.meta.env.DEV || showFuturePosts();
+  return filterPublished(await getCollection('blog'), { includeFuture }).sort(byDateDesc);
 }
 
 export async function allBriefings(): Promise<Briefing[]> {
