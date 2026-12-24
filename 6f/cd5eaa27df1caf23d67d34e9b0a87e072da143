@@ -1,0 +1,24 @@
+content-site/scripts/infographic/data/quiet-chat-is-not-solved.json
+  s_76d4864dbcf4f3::t_b04770acc3c752 1-23
+content-site/src/content/blog/quiet-chat-is-not-solved.md
+  s_76d4864dbcf4f3::t_6ad5e654b03827 12
+  s_76d4864dbcf4f3::t_0e8ac3d9b2e569 1-11,13-56
+website/img/blog/quiet-chat-is-not-solved.json
+  s_76d4864dbcf4f3::t_af5186967b9293 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fcd5eaa27df1caf23d67d34e9b0a87e072da143",
+  "prompts": {},
+  "sessions": {
+    "s_76d4864dbcf4f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "adca92ff-e6f7-4c44-b174-73f75efe637a",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
