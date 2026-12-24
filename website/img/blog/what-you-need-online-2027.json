@@ -3,13 +3,13 @@
   "asset_file": "what-you-need-online-2027.png",
   "asset_type": "infographic",
   "status": "ready",
-  "generated_at": "2026-12-24T05:27:45.618065+00:00",
+  "generated_at": "2026-12-24T05:29:21.502521+00:00",
   "dimensions": {
     "width": 1600,
     "height": 900
   },
-  "file_size_bytes": 205955,
-  "sha256": "26dd9945c0612edcaaaa3597e0ee21f460d8b351df09115e8152b08d29c8b1a0",
+  "file_size_bytes": 208185,
+  "sha256": "f498ad2e84cb6337bfcbbad67baf755608df34e17698094f8015ccd6b220f9f9",
   "alt_text": "Infographic titled \"Fresh reviews and a fast page.\" 97% of consumers read reviews for local businesses. 74% only care about reviews written in the last three months. 2.5 seconds is the target for a page to show its main content. Sources: BrightLocal Local Consumer Review Survey 2026 and web.dev.",
   "page_url": "https://rewritelabs.io/blog/what-you-need-online-2027/",
   "image_url": "https://rewritelabs.io/img/blog/what-you-need-online-2027.png",
