@@ -1,0 +1,19 @@
+content-site/src/content/blog/quiet-chat-is-not-solved.md
+  s_9e2890bbe9d45c::t_bc0a0d2fcf70de 23,48,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82805e6d3d7195afe1b1b7b419a489e4a0466e74",
+  "prompts": {},
+  "sessions": {
+    "s_9e2890bbe9d45c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5944933f-eef1-496e-98bf-eea8ea665742",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
