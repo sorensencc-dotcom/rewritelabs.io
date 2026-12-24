@@ -20,7 +20,7 @@ The Gartner figures here are about customer service. They do not measure sales o
 We set out to write about dead chat widgets. The evidence we found does not say they are dead. It says use is low and has not moved.
 
 - Gartner found that [use of company chatbots is statistically unchanged since 2022](https://www.gartner.com/en/newsroom/press-releases/2026-07-08-gartner-survey-finds-customers-are-three-times-more-likely-to-use-third-party-genai-than-company-provided-chatbots-for-customer-service).
-- In the same research, customers were about three times more likely to use third-party GenAI tools than a company's chatbot to resolve a service issue.
+- In the same research, customers were [about three times more likely to use third-party GenAI tools than a company's chatbot](https://www.gartner.com/en/newsroom/press-releases/2026-07-08-gartner-survey-finds-customers-are-three-times-more-likely-to-use-third-party-genai-than-company-provided-chatbots-for-customer-service) to resolve a service issue.
 - [49% said they would have been willing to use a chatbot if the company had provided one, and 7% used a chatbot or digital assistant](https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience) in their most recent service interaction. Some of that gap may be companies that offer none.
 
 ## What "resolved" can mean
@@ -45,12 +45,12 @@ These are our recommendations. We have no benchmark for any of them, so compare 
 
 ## Keep it, shrink it or replace it
 
-Gartner's advice is [reliability over reach](https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience): start with issue types the bot resolves often, say what it can do, and widen only after that holds. The same release reports that 87% of customers say access to a human is essential when companies use GenAI in customer service.
+Gartner's advice is [reliability over reach](https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience): start with issue types the bot resolves often, say what it can do, and widen only after that holds. The same release reports that [87% of customers say access to a human is essential](https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience) when companies use GenAI in customer service.
 
 - **Keep it** for the questions your 20 chats show it answers correctly.
 - **Shrink it** when it handles a few topics well and guesses at the rest. Name those topics in the first message and offer a person for everything else.
 - **Replace it** with a short form and a stated reply time when you cannot staff the handoff or nobody reads the transcripts.
 
-Whichever you choose, keep a visible way to reach a person and pass along what the customer already typed. Count the hours your team spends cleaning up after the bot too. We covered how to [count babysitting hours](/blog/count-babysitting-hours/) earlier this month.
+Whichever you choose, keep a visible way to reach a person and pass along what the customer already typed. Count the hours your team spends cleaning up after the bot too. We covered how to [count babysitting hours](/blog/count-babysitting-hours/) in an earlier post.
 
 Daily signals, free: [AI News Feed](/ai-news-feed/).
