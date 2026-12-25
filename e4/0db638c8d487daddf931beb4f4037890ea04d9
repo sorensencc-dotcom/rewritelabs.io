@@ -1,0 +1,33 @@
+.github/workflows/nightly-rebuild.yml
+  s_613fb2f3583a59::t_b538476910c0a7 3-6,40
+content-site/tests/nightly-rebuild.test.mjs
+  s_613fb2f3583a59::t_b538476910c0a7 4,10,12,16-17,22,28
+.github/workflows/publish-briefing.yml
+  s_613fb2f3583a59::t_b538476910c0a7 201-203
+content-site/scripts/nightly-rebuild.mjs
+  s_613fb2f3583a59::t_b538476910c0a7 1-5,10-11,21
+content-site/src/content/briefings/2026-12-25.md
+  s_613fb2f3583a59::t_b538476910c0a7 1-56
+README.md
+  s_613fb2f3583a59::t_b538476910c0a7 13
+website/img/briefings/2026-12-25.json
+  s_613fb2f3583a59::t_b538476910c0a7 1-41
+.trail/learnings/2026-12-25-scheduled-github-runs-start-hours-late-chris.md
+  s_613fb2f3583a59::t_b538476910c0a7 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e40db638c8d487daddf931beb4f4037890ea04d9",
+  "prompts": {},
+  "sessions": {
+    "s_613fb2f3583a59": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4390be7-c029-4a65-a5fb-777856554845",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
