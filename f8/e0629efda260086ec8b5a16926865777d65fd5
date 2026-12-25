@@ -1,0 +1,19 @@
+.trail/learnings/2026-12-25-root-discovery-and-engine-tests-run-chris.md
+  s_1123fb3e75720a::t_cc17dfab096b78 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f8e0629efda260086ec8b5a16926865777d65fd5",
+  "prompts": {},
+  "sessions": {
+    "s_1123fb3e75720a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d310eec7-8d9a-463e-bfa7-2a2fd2b56ad2",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
