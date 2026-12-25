@@ -229,7 +229,7 @@ jobs:
     if: needs.create-briefing-pr.outputs.pr_number != ''
     uses: ./.github/workflows/site-checks.yml
     with:
-      ref: ${{ needs.create-briefing-pr.outputs.branch }}
+      ref: ${{ needs.create-briefing-pr.outputs.head_sha }}
 
   auto-merge:
     needs: [create-briefing-pr, site-checks]
