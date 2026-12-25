@@ -198,7 +198,9 @@ jobs:
           pr_number=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
           head_sha=""
           if [ -n "$pr_number" ]; then
-            head_sha=$(gh pr view "$pr_number" --json headRefOid --jq '.headRefOid')
+            # Read the branch ref, not the PR: headRefOid lags a few seconds behind the infographic push,
+            # and auto-merge then refuses the PR because its head moved.
+            head_sha=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
           fi
           echo "date=$date" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
