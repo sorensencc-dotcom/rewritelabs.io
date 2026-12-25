@@ -9,14 +9,10 @@ scope: repo
 status: active
 src: agent
 touches:
-  - content-site/tests/infographic.test.mjs
-  - content-site/tests/dispatch-briefing.test.mjs
-  - content-site/tests/theme.test.mjs
-  - content-site/tests/subscribe.test.mjs
-  - content-site/tests/waitlist.test.mjs
-  - content-site/tests/attribution.test.mjs
-  - content-site/tests/export-briefing.test.mjs
-  - content-site/tests/verify-pr-scope.test.mjs
+  - "discovery/**/*.test.js"
+  - "engine/**/*.test.js"
+  - ".husky/pre-commit"
+  - jest.config.js
 ---
 
 ## Decided
