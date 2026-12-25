@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-25",
+  "asset_file": "2026-12-25.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-25.png",
+  "template": "big-number",
+  "template_reason": "doy_359_odd_fallback_no_charts",
+  "lead_theme": "Defense-in-Depth Mitigations",
+  "status": "ready",
+  "generated_at": "2026-12-25T15:13:14.466103+00:00",
+  "render_seconds": 0.61,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 191829,
+  "sha256": "7df878c634e2c1364dc165db6878c574d21bb9d0faeea7bc16f627e2cd77e5b7",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Fri Dec 25, 2026): Defense-in-Depth Mitigations: 55.1% self-distillation cut TML-Honeypot. Key stats: 55.1% self-distillation cut TML-Honeypot misbehavior; 32.1% reported in briefing; 5.0% on Inkling 2 Small and 3.8%. Tradeoff: Because alignment training never reaches zero risk, Thinking Machines paired it with allowlisted networking, a synchronous pre-execution tool-call monitor, and an asynchronous.... Source: Thinking Machines Lab.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-25/",
+  "source_label": "Source: Thinking Machines Lab",
+  "verified_numbers": [
+    "55.1%",
+    "32.1%",
+    "5.0%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
