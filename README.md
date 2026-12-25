@@ -10,8 +10,7 @@ Source for [rewritelabs.io](https://rewritelabs.io) and the scan/redesign pipeli
 | `content-site/` | Astro app that builds `/blog` and `/ai-news-feed` into `website/`. See [content-site/README.md](content-site/README.md). |
 | `engine/`, `scanner/`, `discovery/` | Site scanning, discovery and rewrite pipeline (Node). |
 | `data/`, `reports/` | Pipeline data (feeds, metrics, results) and generated reports. |
-| `setup/` | `validate.sh`, run by the bootstrap and nightly workflows. |
-| `.github/workflows/` | `bootstrap`, `nightly-validate`, `dashboard`, and `publish-briefing` (opens a draft PR for each daily briefing). |
+| `.github/workflows/` | Includes `site-checks` (tests and build), `publish-briefing` (opens a PR for each daily briefing and merges it after checks), and `nightly-rebuild`. |
 
 ## Working on the website
 
