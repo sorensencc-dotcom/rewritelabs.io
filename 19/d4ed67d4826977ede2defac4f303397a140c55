@@ -1,0 +1,19 @@
+.github/workflows/publish-briefing.yml
+  s_613fb2f3583a59::t_6e378d8afa7271 201-203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "19d4ed67d4826977ede2defac4f303397a140c55",
+  "prompts": {},
+  "sessions": {
+    "s_613fb2f3583a59": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d4390be7-c029-4a65-a5fb-777856554845",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
