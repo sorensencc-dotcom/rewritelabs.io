@@ -1,0 +1,19 @@
+README.md
+  s_f845cc0c9e0f45::t_98cbebfa1895a6 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "268b0fb45f2e6dc7cc58e04717ef9e52383d7085",
+  "prompts": {},
+  "sessions": {
+    "s_f845cc0c9e0f45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d864f2e0-e505-47d1-b189-481a50311497",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
