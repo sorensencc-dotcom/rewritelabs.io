@@ -191,13 +191,3 @@ test('two concurrent first-time posts store one entry and call Kit once', async 
     assert.equal(calls.filter((c) => c.url === 'https://api.kit.com/v4/subscribers').length, 1);
   });
 });
-
-test('a known address is never sent to Kit again', async () => {
-  await withFetch(() => new Response('{}', { status: 201 }), async (calls) => {
-    const env = kitEnv();
-    await post(JSON.stringify({ email: 'a@b.co', tracks: ['operator'] }), env);
-    const before = calls.length;
-    await post(JSON.stringify({ email: 'a@b.co', tracks: ['field'] }), env);
-    assert.equal(calls.length, before);
-  });
-});

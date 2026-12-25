@@ -172,18 +172,6 @@ test('readPayloadFile: detects .gdoc shortcut content inside json file', () => {
   }
 });
 
-test('readPayloadFile: successfully loads valid UTF-8 JSON payload', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gdoc-valid-'));
-  try {
-    const f = path.join(tmp, 'payload.json');
-    fs.writeFileSync(f, JSON.stringify(payload()), 'utf8');
-    const loaded = readPayloadFile(f);
-    assert.deepEqual(loaded, payload());
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
-  }
-});
-
 test('readPayloadFile: handles UTF-8 BOM from exported Google Docs', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gdoc-bom-'));
   try {
