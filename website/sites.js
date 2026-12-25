@@ -23,7 +23,7 @@ function SitesHero(){
           h("span",{className:"site-preview__url measured"},"baystatecleaningandpainting.com")),
         h("div",{className:"site-preview__viewport"},
           h("div",{className:"bs-real__hero bs-real__hero--compact"},
-            h("img",{className:"bs-real__img",src:"/img/baystate-hero.jpg",alt:"Red brick commercial building in Watertown with freshly painted white trim"}),
+            h("img",{className:"bs-real__img",src:"/img/baystate-hero-960.webp",srcSet:"/img/baystate-hero-960.webp 960w, /img/baystate-hero-1344.webp 1344w",sizes:"(max-width: 60rem) 100vw, 660px",alt:"Red brick commercial building in Watertown with freshly painted white trim"}),
             h("div",{className:"bs-real__scrim","aria-hidden":"true"}),
             h("div",{className:"bs-real__nav"},
               h("span",{className:"bs-real__brand"},"Bay State Cleaning & Painting"),
