@@ -1,0 +1,21 @@
+.github/workflows/publish-briefing.yml
+  s_c825a5a8f1fbc4::t_ee2bbbf7f6afb1 201-202,231
+.trail/learnings/2026-12-25-briefing-auto-merge-must-record-the-chris.md
+  s_c825a5a8f1fbc4::t_096aab1223afca 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ecc06895a0b038fc7277c9530bbb2dbcdbf716c7",
+  "prompts": {},
+  "sessions": {
+    "s_c825a5a8f1fbc4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b9be76e3-0612-4a39-b1a8-3c713b429e36",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
