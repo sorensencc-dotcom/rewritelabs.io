@@ -1,0 +1,19 @@
+.trail/learnings/2026-12-25-scheduled-github-runs-start-hours-late-chris.md
+  s_f845cc0c9e0f45::t_c9a925c9b59e3f 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "70415d6efcb1d70519e3ea6dd873278d62224bce",
+  "prompts": {},
+  "sessions": {
+    "s_f845cc0c9e0f45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d864f2e0-e505-47d1-b189-481a50311497",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
