@@ -198,7 +198,8 @@ jobs:
           pr_number=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
           head_sha=""
           if [ -n "$pr_number" ]; then
-            head_sha=$(gh pr view "$pr_number" --json headRefOid --jq '.headRefOid')
+            # Ask git, not the PR API: the API can still report the old head right after the infographic push.
+            head_sha=$(git ls-remote --exit-code origin "refs/heads/$branch" | cut -f1)
           fi
           echo "date=$date" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
@@ -227,7 +228,7 @@ jobs:
     if: needs.create-briefing-pr.outputs.pr_number != ''
     uses: ./.github/workflows/site-checks.yml
     with:
-      ref: ${{ needs.create-briefing-pr.outputs.branch }}
+      ref: ${{ needs.create-briefing-pr.outputs.head_sha }}
 
   auto-merge:
     needs: [create-briefing-pr, site-checks]
