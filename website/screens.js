@@ -35,7 +35,7 @@ function Nav(){
         h("a",{href:"/case-study",className:"nav__link"},"Case study"),
         h("a",{href:"/blog/",className:"nav__link"},"Blog"),
         h("a",{href:"/ai-news-feed/",className:"nav__link"},"AI news"),
-        h("a",{href:"https://rooms.rewritelabs.io",className:"nav__link"},"Sigil Rooms"),
+        h("a",{href:"https://rooms.rewritelabs.io",className:"nav__link"},"Sigil Rooms",h("span",{className:"nav__note"},"(invite only)")),
         h("a",{href:"/privacy",className:"nav__link nav__link--menu"},"Privacy"),
         h("a",{href:"mailto:info@rewritelabs.io",className:"nav__link nav__link--menu"},"Contact"),
         h("a",{href:"/#waitlist",className:"nav__link nav__link--menu"},"Get early access")),
