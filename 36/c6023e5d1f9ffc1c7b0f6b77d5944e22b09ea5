@@ -1,0 +1,41 @@
+content-site/src/layouts/Base.astro
+  s_cc01a94f59cb6a::t_5bd6e944890604 99
+website/case-study.html
+  s_7aedb6c612391e::t_cb0b3795a277b9 8
+website/index.html
+  s_cc01a94f59cb6a::t_5964c61da46361 8
+website/privacy.html
+  s_cc01a94f59cb6a::t_292538cc86e048 2-3,8,24,27,29,37-48,52,55,58-59
+website/screens.js
+  s_cc01a94f59cb6a::t_a573b285314852 152,166-167,231
+website/sigil.html
+  s_7aedb6c612391e::t_317e1b5c6af3e0 8
+website/sites.html
+  s_7aedb6c612391e::t_8ae3cf2e6f0f2f 8
+.trail/learnings/2026-12-26-the-privacy-page-describes-what-sigil-chris.md
+  s_cc01a94f59cb6a::t_804d1e22742914 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "36c6023e5d1f9ffc1c7b0f6b77d5944e22b09ea5",
+  "prompts": {},
+  "sessions": {
+    "s_7aedb6c612391e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7fe2a432-23c6-46ef-8adf-37f8d33718e5",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_cc01a94f59cb6a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "23ba84ea-c83a-4af4-b8b9-31d76294881b",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
