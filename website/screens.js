@@ -29,15 +29,22 @@ function Nav(){
   return h("nav",{className:"nav","aria-label":"Primary"},
     h("a",{className:"skip",href:"#main"},"Skip to content"),
     h("div",{className:"nav__bar"},
-      h("div",{className:"nav__links"},
+      h("div",{className:"nav__links",id:"nav-menu"},
         h("a",{href:"/sites",className:"nav__link"},"Websites"),
         h("a",{href:"/case-study",className:"nav__link"},"Case study"),
-        h("a",{href:"/blog/",className:"nav__link nav__link--wide"},"Blog"),
-        h("a",{href:"/ai-news-feed/",className:"nav__link nav__link--wide"},"AI news")),
+        h("a",{href:"/blog/",className:"nav__link"},"Blog"),
+        h("a",{href:"/ai-news-feed/",className:"nav__link"},"AI news"),
+        h("a",{href:"https://rooms.rewritelabs.io",className:"nav__link"},"Sigil Rooms",h("span",{className:"nav__note"},"(invite only)")),
+        h("a",{href:"/privacy",className:"nav__link nav__link--menu"},"Privacy"),
+        h("a",{href:"mailto:info@rewritelabs.io",className:"nav__link nav__link--menu"},"Contact")),
       h("a",{href:"/",className:"nav__brand","aria-label":"Rewrite Labs home"},h(Wordmark,null)),
       h("div",{className:"nav__actions"},
         h(ThemeToggle,null),
-        h("button",{type:"button",className:"btn btn--quiet",onClick:function(){goTo("waitlist");}},"Get early access"))));
+        h("button",{type:"button",className:"btn btn--quiet",onClick:function(){goTo("waitlist");}},"Get early access"),
+        h("button",{type:"button",className:"nav__toggle","aria-label":"Menu","aria-expanded":"false","aria-controls":"nav-menu"},
+          h("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round","aria-hidden":"true",focusable:"false"},
+            h("path",{className:"nav__bars",d:"M4 7h16M4 12h16M4 17h16"}),
+            h("path",{className:"nav__close",d:"M6 6l12 12M18 6L6 18"}))))));
 }
 
 /* The home-ground stack, built at full size: what runs where, and the four claims it rests on. */
