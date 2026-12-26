@@ -1,0 +1,31 @@
+website/case-study.html
+  s_7784236c259bf3::t_87a2a942f8b2cd 8
+website/index.html
+  s_7784236c259bf3::t_b5a3106b924190 8
+website/privacy.html
+  s_7784236c259bf3::t_a172ec5f5a54e3 8
+website/screens.js
+  s_7784236c259bf3::t_f5d35f1138c67d 39
+website/sigil.html
+  s_7784236c259bf3::t_f3f84a78d723dd 8
+website/site.css
+  s_7784236c259bf3::t_b52ca07ae40493 163-164
+website/sites.html
+  s_7784236c259bf3::t_cf88d4dc50ae71 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "762aa0e55d690a26346ed8346f3eefbb8c44b08f",
+  "prompts": {},
+  "sessions": {
+    "s_7784236c259bf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdbb26a9-0c28-4f41-a6ff-5ba8a29d4bcb",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
