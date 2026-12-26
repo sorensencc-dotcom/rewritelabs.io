@@ -16,7 +16,8 @@
           ▼                      ▼                      ▼
    Static Assets           Astro Content         Edge Functions
    - website/index.html    - /blog/*             - /api/waitlist
-   - website/case-study    - /ai-news-feed/*     - KV: WAITLIST
+   - website/about         - /ai-news-feed/*     - KV: WAITLIST
+   - website/case-study
    - website/privacy       - website/sitemap.xml
    - Self-hosted fonts
    - Self-hosted React
@@ -28,7 +29,7 @@
 
 ### 1. Static Web Surface (`website/`)
 - Pure HTML, CSS, and JS served from Cloudflare's edge cache.
-- Pages are pre-rendered into static markup (`website/index.html`, `website/case-study.html`, `website/privacy.html`) so search crawlers and non-JS clients receive complete content immediately.
+- Pages are pre-rendered into static markup (`website/index.html`, `website/about.html`, `website/case-study.html`, `website/privacy.html`) so search crawlers and non-JS clients receive complete content immediately.
 - On client load, `website/theme.js` immediately applies saved color theme preferences before paint to prevent theme flash, followed by React hydration.
 
 ### 2. Astro Content Compiler (`content-site/`)

@@ -14,7 +14,7 @@ For any change touching `website/**` or `content-site/src/**` (HTML, CSS, client
 
 2. **Rendered Browser Verification (`browser` subagent):**
    - Serve the built static site locally (`npm run preview:ui`, which runs `npx serve website -l 4173` — run outside the sandbox if the `browser` subagent needs to reach `localhost:4173`).
-   - Delegate to the built-in `browser` subagent to inspect the rendered pages (`index.html`, `case-study.html`, `sigil.html`, `privacy.html`, and any modified `blog/` or `briefings/` routes):
+   - Delegate to the built-in `browser` subagent to inspect the rendered pages (`index.html`, `about.html`, `case-study.html`, `sigil.html`, `privacy.html`, and any modified `blog/` or `briefings/` routes):
      - Verify zero console errors and zero failed network/asset loads.
      - Check both desktop (`1440×900`) and mobile (`390×844`) viewports for overflow, clipping, and typography.
      - Exercise interactive controls (including the light/dark theme toggle and waitlist/subscribe forms).

@@ -144,9 +144,9 @@ a.chip { transition: background-color var(--dur-micro) var(--ease-out); }
 a.chip:hover { background: var(--color-paper-3); }
 a.chip:active { transform: translateY(1px); }
 
-/* Below 72rem the centred wordmark leaves no room for the link row, so the links fold into a menu.
+/* Below 76rem the centred wordmark leaves no room for the link row, so the links fold into a menu.
    Without JavaScript the toggle cannot work, so the links wrap onto a second line instead. */
-@media (max-width: 72rem) {
+@media (max-width: 76rem) {
   .nav__bar { display: flex; justify-content: space-between; }
   .nav__brand { order: -1; }
   .nav__link--menu { display: inline-flex; }
@@ -591,3 +591,7 @@ html:not(.js) .pinstate { position: static; min-height: 0; margin-block: var(--s
 .bs-real__foot-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .bs-real__foot-bot { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; justify-content: space-between; font-size: 10.5px; color: rgba(255, 255, 255, 0.65); }
 @media (max-width: 60rem) { .bs-real { min-height: 0; } }
+
+/* About page sections below the fold share one vertical rhythm. */
+.about-block { padding-bottom: var(--section-gap); }
+.about-block--last { padding-bottom: var(--section-gap-s); }
