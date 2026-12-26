@@ -1,0 +1,19 @@
+website/privacy.html
+  s_ba202bb5dc5db5::t_73a0468244eeb9 8,41,44,53,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8085619a736ae86592a8047132f2c8cc1b8aaf89",
+  "prompts": {},
+  "sessions": {
+    "s_ba202bb5dc5db5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77e6a20e-2701-4a1f-970f-091c4b385260",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
