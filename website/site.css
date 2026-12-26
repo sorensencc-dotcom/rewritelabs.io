@@ -108,6 +108,7 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 .nav__link:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-2); }
 .nav__brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .nav__actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-sm); }
+.nav__link--menu, .nav__toggle { display: none; }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; border: var(--rule-hair) solid transparent; border-radius: var(--radius-pill); color: var(--color-ink-2); cursor: pointer; transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
 .theme-toggle:hover { color: var(--color-ink); background: var(--color-paper-2); }
 .theme-toggle:active { background: var(--color-paper-3); }
@@ -142,6 +143,23 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 a.chip { transition: background-color var(--dur-micro) var(--ease-out); }
 a.chip:hover { background: var(--color-paper-3); }
 a.chip:active { transform: translateY(1px); }
+
+/* Below 72rem the centred wordmark leaves no room for the link row, so the links fold into a menu.
+   Without JavaScript the toggle cannot work, so the links wrap onto a second line instead. */
+@media (max-width: 72rem) {
+  .nav__bar { display: flex; justify-content: space-between; }
+  .nav__brand { order: -1; }
+  .nav__link--menu { display: inline-flex; }
+  html:not(.js) .nav { position: static; }
+  html:not(.js) .nav__bar { flex-wrap: wrap; height: auto; }
+  html:not(.js) .nav__links { order: 1; flex-basis: 100%; flex-wrap: wrap; column-gap: var(--space-lg); }
+  .js .nav__toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); color: var(--color-ink); cursor: pointer; }
+  .nav__toggle[aria-expanded="false"] .nav__close, .nav__toggle[aria-expanded="true"] .nav__bars { display: none; }
+  .js .nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; padding: var(--space-xs) var(--gutter) var(--space-md); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .js .nav__links.is-open { display: flex; }
+  .js .nav__link { min-height: 48px; flex-shrink: 0; font-size: var(--text-md); border-top: var(--rule-hair) solid var(--color-rule); }
+  .js .nav__link:first-child { border-top: 0; }
+}
 
 /* Hero: Stage, the text on five columns and the scan record on seven */
 .hero { display: flex; align-items: center; min-height: calc(100dvh - var(--nav-h)); padding-block: var(--space-2xl); }
@@ -432,10 +450,6 @@ a.chip:active { transform: translateY(1px); }
 /* Narrow screens */
 @media (max-width: 60rem) {
   h1 { max-width: none; }
-  .nav__bar { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .nav__brand { order: 1; }
-  .nav__links { order: 2; justify-content: flex-end; }
-  .nav__actions { order: 3; }
   .hero { min-height: 0; }
   .hero__grid, .waitlist__grid, .headblock--split, .cs-compare, .legal__sec { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .pin__steps { display: block; }
@@ -454,7 +468,6 @@ a.chip:active { transform: translateY(1px); }
   .specimen__page, .old, .ns { min-height: 0; }
 }
 @media (max-width: 40rem) {
-  .nav__link--wide { display: none; }
   .nav__actions .btn { display: none; }
   .record, .waitlist__panel, .article__cta, .blog-feature, .pinstate, .index__row { padding: var(--space-lg); }
   .hero__actions .btn { flex: 1 1 auto; }

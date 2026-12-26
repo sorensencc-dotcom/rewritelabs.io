@@ -22,3 +22,30 @@
   });
   label();
 })();
+
+// Narrow-screen nav menu. Listeners sit on document and look nodes up per event, so React hydration can't strand them.
+(function () {
+  function toggle() { return document.querySelector('.nav__toggle'); }
+  function isOpen() { var t = toggle(); return !!t && t.getAttribute('aria-expanded') === 'true'; }
+  function set(open) {
+    var t = toggle();
+    var menu = document.getElementById('nav-menu');
+    if (!t || !menu) return;
+    t.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('is-open', open);
+    if (open) menu.querySelector('a').focus();
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.nav__toggle')) set(!isOpen());
+    else if (isOpen() && (e.target.closest('#nav-menu a') || !e.target.closest('#nav-menu'))) set(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    set(false);
+    toggle().focus();
+  });
+  document.addEventListener('focusin', function (e) {
+    if (isOpen() && !e.target.closest('.nav')) set(false);
+  });
+  window.matchMedia('(min-width: 72.01rem)').addEventListener('change', function (e) { if (e.matches) set(false); });
+})();
