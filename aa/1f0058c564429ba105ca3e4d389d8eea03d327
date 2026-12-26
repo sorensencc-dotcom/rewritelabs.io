@@ -1,0 +1,53 @@
+.trail/learnings/2026-12-26-the-header-now-carries-six-links-chris.md
+  s_c3a9711a2dc2d8::t_cbcd66f6d9fad2 1-34
+content-site/scripts/copy-to-website.mjs
+  s_c3a9711a2dc2d8::t_301591cc91e0f3 29
+content-site/scripts/prerender-pages.mjs
+  s_c3a9711a2dc2d8::t_7c98d0708873fb 17
+content-site/src/layouts/Base.astro
+  s_c3a9711a2dc2d8::t_baf757021c45da 55,107
+content-site/tests/nav.test.mjs
+  s_c3a9711a2dc2d8::t_27e2eff7274575 19
+content-site/tests/prerender.test.mjs
+  s_c3a9711a2dc2d8::t_f88bd3369768b3 10,38
+content-site/tests/theme.test.mjs
+  s_c3a9711a2dc2d8::t_f65766dad0af4b 65
+website/_redirects
+  s_c3a9711a2dc2d8::t_f8aa98433aa4c4 2
+website/about.html
+  s_c3a9711a2dc2d8::t_1fb288342d5fb8 1-14
+website/about.js
+  s_c3a9711a2dc2d8::t_940dd808df6ce8 1-84
+website/case-study.html
+  s_c3a9711a2dc2d8::t_d2872ae06680fb 8
+website/index.html
+  s_c3a9711a2dc2d8::t_9d9af7b707dfd9 8
+website/privacy.html
+  s_c3a9711a2dc2d8::t_29b02cdbccce92 8,24,29
+website/screens.js
+  s_c3a9711a2dc2d8::t_a20422efc6e67d 37,239
+website/sigil.html
+  s_c3a9711a2dc2d8::t_ee4f239cc43377 8
+website/site.css
+  s_c3a9711a2dc2d8::t_60139f0d54a762 147,149,594-597
+website/sites.html
+  s_c3a9711a2dc2d8::t_ef5ee360ac28ad 8
+website/vercel.json
+  s_c3a9711a2dc2d8::t_6a5174e9fee5f8 5,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa1f0058c564429ba105ca3e4d389d8eea03d327",
+  "prompts": {},
+  "sessions": {
+    "s_c3a9711a2dc2d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad7302a5-bb4f-458f-8a79-cf52c1b6609e",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
