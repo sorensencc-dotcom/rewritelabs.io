@@ -1,0 +1,21 @@
+.agents/rules/ui-verification.md
+  s_c3a9711a2dc2d8::t_38f38d10522e5a 17
+wiki/Architecture.md
+  s_c3a9711a2dc2d8::t_ef6a1fba8c96c5 19-20,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5c501c05e85723346e76609ee92fc33061c1999",
+  "prompts": {},
+  "sessions": {
+    "s_c3a9711a2dc2d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad7302a5-bb4f-458f-8a79-cf52c1b6609e",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
