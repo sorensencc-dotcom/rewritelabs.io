@@ -160,6 +160,8 @@ a.chip:active { transform: translateY(1px); }
   .js .nav__links.is-open { display: flex; }
   .js .nav__link { min-height: 48px; flex-shrink: 0; font-size: var(--text-md); border-top: var(--rule-hair) solid var(--color-rule); }
   .js .nav__link:first-child { border-top: 0; }
+  .js .nav__link--menu { min-height: 44px; font-size: var(--text-sm); color: var(--color-muted); border-top: 0; }
+  .js .nav__link:not(.nav__link--menu) + .nav__link--menu { margin-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
 }
 
 /* Hero: Stage, the text on five columns and the scan record on seven */
