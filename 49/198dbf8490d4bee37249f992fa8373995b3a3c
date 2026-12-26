@@ -1,0 +1,19 @@
+.trail/learnings/2026-12-26-the-small-screen-menu-is-kept-chris.md
+  s_7784236c259bf3::t_88acd56886c0bc 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "49198dbf8490d4bee37249f992fa8373995b3a3c",
+  "prompts": {},
+  "sessions": {
+    "s_7784236c259bf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdbb26a9-0c28-4f41-a6ff-5ba8a29d4bcb",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
