@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-26",
+  "asset_file": "2026-12-26.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-26.png",
+  "template": "big-number",
+  "template_reason": "doy_360_even",
+  "lead_theme": "Neutrino-2 Compresses a 26.4B Looped",
+  "status": "ready",
+  "generated_at": "2026-12-26T15:12:36.126591+00:00",
+  "render_seconds": 1.12,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 200925,
+  "sha256": "29378deb2ba06eec958c5cfae6fc57d45ae91c7a93ff079183d07604c1413ad3",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Sat Dec 26, 2026): Neutrino-2 Compresses a 26.4B Looped: 98.82% of official quality. Key stats: 98.82% of official quality; 86.97% vs. 88.01%; 88.01% reported in briefing. Tradeoff: Tradeoff: GPQA-Diamond drops 6.82 percentage points (85.61% to 78.79%) and strict IFEval drops 3.33 percentage points (92.98% to 89.65%), while execution relies on proprietary.... Source: Fermion Research.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-26/",
+  "source_label": "Source: Fermion Research",
+  "verified_numbers": [
+    "98.82%",
+    "86.97%",
+    "88.01%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
