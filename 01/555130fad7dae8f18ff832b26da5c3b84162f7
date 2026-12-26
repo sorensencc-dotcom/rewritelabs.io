@@ -1,0 +1,35 @@
+content-site/src/layouts/Base.astro
+  s_7784236c259bf3::t_ee56d9fa7d1bd2 56
+content-site/tests/nav.test.mjs
+  s_7784236c259bf3::t_39672521d97580 11,13,18
+website/case-study.html
+  s_7784236c259bf3::t_2794a8bbda02c7 8
+website/index.html
+  s_7784236c259bf3::t_c580038d248a7c 8
+website/privacy.html
+  s_7784236c259bf3::t_91b51988fd2117 8
+website/screens.js
+  s_7784236c259bf3::t_e06f9381fb10e8 38
+website/sigil.html
+  s_7784236c259bf3::t_c113858edb5ae6 8
+website/site.css
+  s_7784236c259bf3::t_035ee8b0dc2380 111,153
+website/sites.html
+  s_7784236c259bf3::t_e30adccf3df3da 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01555130fad7dae8f18ff832b26da5c3b84162f7",
+  "prompts": {},
+  "sessions": {
+    "s_7784236c259bf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdbb26a9-0c28-4f41-a6ff-5ba8a29d4bcb",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
