@@ -34,6 +34,7 @@ function Nav(){
         h("a",{href:"/case-study",className:"nav__link"},"Case study"),
         h("a",{href:"/blog/",className:"nav__link"},"Blog"),
         h("a",{href:"/ai-news-feed/",className:"nav__link"},"AI news"),
+        h("a",{href:"/about",className:"nav__link"},"About"),
         h("a",{href:"https://rooms.rewritelabs.io",className:"nav__link"},"Sigil Rooms",h("span",{className:"nav__note"},"(invite only)")),
         h("a",{href:"/privacy",className:"nav__link nav__link--menu"},"Privacy"),
         h("a",{href:"mailto:info@rewritelabs.io",className:"nav__link nav__link--menu"},"Contact")),
@@ -235,6 +236,7 @@ function Footer(){
       h("nav",{className:"footer__col","aria-label":"Company"},
         h("h2",{className:"footer__h"},"Company"),
         h("ul",null,
+          h("li",null,h("a",{href:"/about",className:"link"},"About")),
           h("li",null,h("a",{href:"https://rooms.rewritelabs.io",className:"link"},"Sigil Rooms (invite only)")),
           h("li",null,h("a",{href:"/privacy",className:"link"},"Privacy")),
           h("li",null,h("a",{href:"mailto:info@rewritelabs.io",className:"link"},"info@rewritelabs.io"))))));
