@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-27",
+  "asset_file": "2026-12-27.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-27.png",
+  "template": "big-number",
+  "template_reason": "doy_361_odd_fallback_no_charts",
+  "lead_theme": "CMU FlashCUA Cuts Open Computer-Use Latency",
+  "status": "ready",
+  "generated_at": "2026-12-27T15:12:30.667243+00:00",
+  "render_seconds": 1.24,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 208690,
+  "sha256": "cb073f78084362380ee15678d9c9f65e3bf055d92414073f03c36df7e7bfc6e8",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Sun Dec 27, 2026): CMU FlashCUA Cuts Open Computer-Use Latency: >98% static pixels at 10 FPS. Key stats: >98% static pixels at 10 FPS; 87.6% on OSWorld-50 in 7.83 s median; 75.8% single-B300 Qwen4-35B-A3B scores. Tradeoff: Tradeoff: On OSWorld-50, single-B300 Qwen4-35B-A3B scores 75.8% (37/50) versus 88.3% for Skydive fastest (a 12.5-point gap), Inkling-Small-2 and unpatched DeepSeek exhibited.... Source: CMU L3 Lab.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-27/",
+  "source_label": "Source: CMU L3 Lab",
+  "verified_numbers": [
+    ">98%",
+    "87.6%",
+    "75.8%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
