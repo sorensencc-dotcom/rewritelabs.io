@@ -60,6 +60,15 @@ test('dispatches a payload that meets the contract', () => {
   assert.equal(props.LAST_DISPATCHED_DATE, example().date);
 });
 
+test('dispatches a payload with valid relatedPosts slugs', () => {
+  const p = { ...example(), relatedPosts: ['autonomy-is-a-tooling-problem', 'local-models-on-hardware-you-own'] };
+  validatePayload(p);
+  const { sent, props, error } = run(p);
+  assert.equal(error, null);
+  assert.equal(sent.length, 1);
+  assert.equal(props.LAST_DISPATCHED_DATE, p.date);
+});
+
 // Field names of the 2026-12-19 staged file, which was dispatched and then rejected by CI.
 test('refuses the headline/runId shape without sending it or marking the date', () => {
   const { sent, props, error } = run({
@@ -91,6 +100,10 @@ const broken = {
   'bad delta7d': (p) => (p.themes[0].delta7d = 'up'),
   'no primarySources': (p) => (p.themes[0].primarySources = []),
   'source without http url': (p) => (p.themes[0].primarySources[0].url = 'example.org'),
+  'non-array relatedPosts': (p) => (p.relatedPosts = 'autonomy-is-a-tooling-problem'),
+  'relatedPosts non-slug': (p) => (p.relatedPosts = ['Not A Slug']),
+  'relatedPosts over 60 chars': (p) => (p.relatedPosts = ['a'.repeat(61)]),
+  'relatedPosts over 50 entries': (p) => (p.relatedPosts = Array.from({ length: 51 }, (_, i) => `post-${i}`)),
 };
 
 for (const [name, mutate] of Object.entries(broken)) {

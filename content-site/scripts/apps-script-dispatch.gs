@@ -96,6 +96,11 @@ function fetchWithRetry_(url, options, maxAttempts) {
 // Required fields only. Apps Script cannot import export-briefing.mjs, which CI still runs in full.
 function contractProblems_(p) {
   const isText = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+  const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const isSlugList = (v, max) =>
+    Array.isArray(v) &&
+    v.length <= 50 &&
+    v.every((x) => isText(x, max) && !/[\r\n]/.test(x) && slug.test(x));
   const isDay = (s) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
     const d = new Date(s + 'T00:00:00Z');
@@ -117,6 +122,7 @@ function contractProblems_(p) {
   if (typeof p.confidenceScore !== 'number' || !(p.confidenceScore >= 0 && p.confidenceScore <= 1)) {
     problems.push('confidenceScore');
   }
+  if (p.relatedPosts !== undefined && !isSlugList(p.relatedPosts, 60)) problems.push('relatedPosts');
   if (!Array.isArray(p.themes) || p.themes.length === 0 || !p.themes.every(isTheme)) problems.push('themes');
   return problems;
 }
