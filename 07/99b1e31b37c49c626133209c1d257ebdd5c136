@@ -1,0 +1,16 @@
+content-site/scripts/apps-script-dispatch.gs
+  h_5c172e9b435f5a 99-103,125
+content-site/tests/apps-script-dispatch.test.mjs
+  h_5c172e9b435f5a 63-71,103-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0799b1e31b37c49c626133209c1d257ebdd5c136",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
