@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-28",
+  "asset_file": "2026-12-28.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-28.png",
+  "template": "big-number",
+  "template_reason": "doy_362_even",
+  "lead_theme": "Agentic Offensive Frameworks Cut 5-Day",
+  "status": "ready",
+  "generated_at": "2026-12-28T15:13:20.259892+00:00",
+  "render_seconds": 3.62,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 200202,
+  "sha256": "c6584fe97c34c123616bfec4792dbc5bcc644f6919626af33dbbcb24f1fed98d",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Mon Dec 28, 2026): Agentic Offensive Frameworks Cut 5-Day: 62% deepseek-flash and 38%. Key stats: 62% deepseek-flash and 38%; 38% 62% deepseek-flash; ~95% cached input. Tradeoff: Tradeoff: Attacker-side agentic reliability remains brittle, as exposed logs showed fabricated merchant balances, misunderstood instructions that drained wallets prematurely,.... Source: Microsoft Security.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-28/",
+  "source_label": "Source: Microsoft Security",
+  "verified_numbers": [
+    "62%",
+    "38%",
+    "~95%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
