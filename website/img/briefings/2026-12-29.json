@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-29",
+  "asset_file": "2026-12-29.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-29.png",
+  "template": "big-number",
+  "template_reason": "doy_363_odd_fallback_no_charts",
+  "lead_theme": "Anthropic Removes Hidden Umber Finch Device",
+  "status": "ready",
+  "generated_at": "2026-12-29T15:12:21.143157+00:00",
+  "render_seconds": 0.56,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 179025,
+  "sha256": "9327f29e796b71ead7e536a026bdf175eea69a44c604081d6320aedf122dfa42",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Tue Dec 29, 2026): Anthropic Removes Hidden Umber Finch Device: 10% of Free. Key stats: 10% of Free; 255,597 byte encrypted payload; 191,337 bytes in 19.39161.4. Tradeoff: Tradeoff: Anti-fraud device attestation remains operationally necessary against bulk fake-account resale, yet shipping encrypted telemetry modules whose code scope exceeded.... Source: Anthropic.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-29/",
+  "source_label": "Source: Anthropic",
+  "verified_numbers": [
+    "10%",
+    "255,597",
+    "191,337"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
