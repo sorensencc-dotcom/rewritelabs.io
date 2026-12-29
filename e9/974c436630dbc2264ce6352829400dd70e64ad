@@ -1,0 +1,23 @@
+website/sigil.js
+  s_bf7003425d7139::t_d9c07c8c6821bf 104,145
+website/sigil.html
+  s_bf7003425d7139::t_d9c07c8c6821bf 8
+.trail/learnings/2026-12-29-public-copy-about-sigil-rooms-access-chris.md
+  s_bf7003425d7139::t_d9c07c8c6821bf 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e9974c436630dbc2264ce6352829400dd70e64ad",
+  "prompts": {},
+  "sessions": {
+    "s_bf7003425d7139": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "450537d3-3c55-4b83-ac06-6216ff600b33",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
