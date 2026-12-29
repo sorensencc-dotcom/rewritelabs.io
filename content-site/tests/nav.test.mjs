@@ -15,7 +15,7 @@ const menuLinks = (html) =>
 const blog = read('content-site/src/layouts/Base.astro');
 
 test('the blog header and the static page headers offer the same menu', () => {
-  assert.ok(menuLinks(blog).includes('Sigil Rooms (invite only) https://rooms.rewritelabs.io'));
+  assert.ok(menuLinks(blog).includes('Sigil Rooms (invite only) /sigil'));
   for (const file of ['index.html', 'sites.html', 'case-study.html', 'sigil.html', 'privacy.html', 'about.html']) {
     const html = read(`website/${file}`);
     assert.deepEqual(menuLinks(html), menuLinks(blog), `${file} and Base.astro menus differ`);
