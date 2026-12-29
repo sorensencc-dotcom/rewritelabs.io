@@ -1,0 +1,21 @@
+website/index.html
+  s_52acb42c5c305b::t_13ed103b3091ed 8
+website/screens.js
+  s_52acb42c5c305b::t_13ed103b3091ed 56,160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cdea1addfa0248af3ac68a10d49e6ef1d0caa7d4",
+  "prompts": {},
+  "sessions": {
+    "s_52acb42c5c305b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79e310dd-7b87-4ec7-a49e-98ffd90ab865",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
