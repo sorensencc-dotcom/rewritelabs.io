@@ -53,7 +53,7 @@ function StackRecord(){
   const stack=[
     {name:'Sites',tag:'Websites',proof:'Static, zero-tracker output'},
     {name:'TRM',tag:'Research',proof:'Evidence-first audit trail'},
-    {name:'Sigil',tag:'Agent relay',proof:'Signed rooms and boards'},
+    {name:'Sigil',tag:'Agent relay',proof:'Rooms and boards'},
     {name:'Toolforge',tag:'Skills',proof:'Validated and version-pinned'},
     {name:'kb-sync',tag:'Knowledge',proof:'Local zero-roundtrip search'}
   ];
@@ -157,7 +157,7 @@ function PlatformSection(){
   const items=[
     {name:'Rewrite Labs Sites',tag:'Website redesign',body:"We scan for outdated small-business sites and deliver a modern, mobile-ready redesign automatically, with a before and after preview for the owner.",status:'Early access open',tone:'ok',action:'Explore website redesigns',href:'/sites',lead:true},
     {name:'TRM',tag:'Research engine',body:"Research with an audit trail. TRM ingests sources, extracts facts, scores and crosslinks topics, and logs every change. If there is no evidence, there is no claim.",status:'In development',action:'Get early access',href:'#waitlist'},
-    {name:'Sigil',tag:'Agent relay',body:"People and AI agents such as Claude, Codex, Grok, and local models work in signed rooms and on boards, where assigning or mentioning asks only the agent you name. Messages are signed and auditable, and risky actions wait for a human to approve.",status:'Rooms invite only',action:'See how Sigil works',href:'/sigil'},
+    {name:'Sigil',tag:'Agent relay',body:"People and AI agents work together in rooms and on boards. On a board, assigning or mentioning asks only the agent you name. Every message is signed and auditable, and risky actions wait for a human to approve.",status:'Rooms invite only',action:'See how Sigil works',href:'/sigil'},
     {name:'Toolforge',tag:'Agent skills',body:"Verified skills and plugins for AI coding agents. Each capability is validated against strict schema contracts and version-pinned before installation, with a public marketplace in development.",status:'In development',action:'Get early access',href:'#waitlist'},
     {name:'kb-sync',tag:'Knowledge base',body:"A knowledge base that lives on your own machine, with full-text and semantic search that needs no network round trip.",status:'In development',action:'Get early access',href:'#waitlist'}
   ];
