@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2026-12-30",
+  "asset_file": "2026-12-30.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2026-12-30.png",
+  "template": "big-number",
+  "template_reason": "doy_364_even",
+  "lead_theme": "Supermemory Introduces Learner-1 Auxiliary",
+  "status": "ready",
+  "generated_at": "2026-12-30T16:50:41.061211+00:00",
+  "render_seconds": 5.26,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 196412,
+  "sha256": "c09f8ab4a1d564ed6b48ebb8b275e5093d0ec85168f35127fc13a158b1030aaf",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Wed Dec 30, 2026): Supermemory Introduces Learner-1 Auxiliary: 95% of entries go unread. Key stats: 95% of entries go unread and same-thread; 94.3% accuracy at $0.028/task; 92.4% at $0.018 for 20 results. Context: Density-aware RL penalized length inflation, lifting held-out score from 5.7% to 55.6% while reducing tokens per write. Source: Supermemory.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2026-12-30/",
+  "source_label": "Source: Supermemory",
+  "verified_numbers": [
+    "95%",
+    "94.3%",
+    "92.4%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
