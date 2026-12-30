@@ -5,9 +5,11 @@
 //   First theme with delta7d === "accelerating" AND tag IMPLEMENT or EVALUATE (page order tie-break).
 //
 // Hard fallback rule:
-//   Every rendered number must appear verbatim in that lead theme's summary.
-//   If extraction cannot produce 3 verified stats, exit 0 without writing
-//   an output file (stdout prints JSON with { "skip": true, "reason": "..." }).
+//   Every rendered number must appear verbatim in the selected theme's summary.
+//   If the lead theme cannot produce 3 verified stats (or fails another gate),
+//   walk remaining themes in page order and use the first theme that qualifies.
+//   If no theme qualifies, exit 0 without writing an output file
+//   (stdout prints JSON with { "skip": true, "reason": "..." }).
 //
 // Tradeoff fallback:
 //   Bars template needs a tradeoff sentence. When the lead theme has none, the big-number
@@ -179,6 +181,31 @@ function splitSentences(text) {
     .filter(Boolean);
 }
 
+// Unit nouns eligible for number+unit count stats (scored below %/$/x/ratio/comma/KMB).
+const UNIT_COUNT_NOUNS = [
+  'day', 'days', 'hour', 'hours', 'hr', 'hrs', 'minute', 'minutes', 'min', 'mins',
+  'second', 'seconds', 'sec', 'secs', 'week', 'weeks', 'month', 'months', 'year', 'years',
+  'field', 'fields', 'query', 'queries', 'question', 'questions',
+  'line', 'lines', 'file', 'files', 'node', 'nodes', 'step', 'steps', 'turn', 'turns',
+  'tool', 'tools', 'agent', 'agents', 'model', 'models', 'layer', 'layers',
+  'param', 'params', 'parameter', 'parameters', 'pod', 'pods', 'worker', 'workers',
+  'token', 'tokens', 'word', 'words', 'char', 'chars', 'character', 'characters',
+  'byte', 'bytes', 'entry', 'entries', 'record', 'records', 'row', 'rows', 'table', 'tables',
+  'endpoint', 'endpoints', 'server', 'servers', 'instance', 'instances',
+  'gpu', 'gpus', 'cpu', 'cpus', 'core', 'cores', 'session', 'sessions',
+  'user', 'users', 'customer', 'customers', 'repo', 'repos', 'repository', 'repositories',
+  'commit', 'commits', 'pr', 'prs', 'issue', 'issues',
+  'benchmark', 'benchmarks', 'eval', 'evals', 'evaluation', 'evaluations',
+  'check', 'checks', 'test', 'tests', 'task', 'tasks', 'result', 'results',
+  'declaration', 'declarations', 'theorem', 'theorems', 'proof', 'proofs',
+  'sandbox', 'sandboxes', 'operation', 'operations', 'mode', 'modes',
+  'identity', 'identities', 'signal', 'signals', 'source', 'sources',
+  'gb', 'tb', 'mb', 'kb', 'ms', 'ns',
+].join('|');
+
+// Reject unit-count matches immediately preceded by version/document/month identifiers.
+const NON_STAT_PREFIX_RE = /\b(?:item|form|section|part|chapter|phase|tier|version|gemini|gpt|claude|llama|qwen|mistral|opus|sonnet|haiku|jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\s+$/i;
+
 // High-signal quantitative token patterns, ordered by visual prominence.
 // Every match is extracted verbatim from theme.summary.
 const STAT_PATTERNS = [
@@ -189,6 +216,11 @@ const STAT_PATTERNS = [
   { re: /\b\d+:\d+(?=\s+(?:ratio|agent|employee|team|human|engineer|developer))/gi, score: 82 },
   { re: /\b\d+(?:,\d{3})+\b/g, score: 74 },
   { re: /\b\d+(?:\.\d+)?[KMB]\b/gi, score: 70 },
+  // Hyphenated unit-count tokens like "7-day", "136-field", "14-month".
+  { re: new RegExp(`\\b\\d+(?:\\.\\d+)?-(?:${UNIT_COUNT_NOUNS})\\b`, 'gi'), score: 58, maxLen: 24, isUnitCount: true },
+  // Spaced unit-count tokens like "153 native system queries", "132 GB", "50 search results".
+  // Modifiers are restricted to lowercase words so titles/dates/versions never match.
+  { re: new RegExp(`\\b\\d+(?:,\\d{3})*(?:\\.\\d+)?(?:\\s+[a-z][a-z-]{1,14}){0,2}\\s+(?:${UNIT_COUNT_NOUNS})\\b`, 'g'), score: 54, maxLen: 28, isUnitCount: true },
 ];
 
 const DANGLING_END_RE = /\s+(?:on|at|of|in|to|and|or|the|a|an|for|with|by|from|vs|as|that|is|are|was|were)$/i;
@@ -248,7 +280,7 @@ export function extractStats(summary) {
     // Skip pure source-list attribution sentence if it only has newsletter dates.
     if (/^Surfaced by\b/i.test(sent) && !/[%$x]/i.test(sent)) continue;
 
-    for (const { re, score } of STAT_PATTERNS) {
+    for (const { re, score, maxLen = 14, isUnitCount = false } of STAT_PATTERNS) {
       re.lastIndex = 0;
       let match;
       while ((match = re.exec(sent)) !== null) {
@@ -256,8 +288,14 @@ export function extractStats(summary) {
         // Skip bare date years / trivial tokens.
         if (/^(?:19|20)\d{2}$/.test(token)) continue;
         if (/^40[0-9]$/.test(token)) continue;
-        if (token.length > 14) continue;
+        if (token.length > maxLen) continue;
         if (FORBIDDEN.some((ch) => token.includes(ch))) continue;
+        if (isUnitCount) {
+          const prefixSlice = sent.slice(Math.max(0, match.index - 20), match.index);
+          if (NON_STAT_PREFIX_RE.test(prefixSlice)) continue;
+          // Reject tokens starting with a year (e.g. "2026 sources").
+          if (/^(?:19|20)\d{2}\b/.test(token)) continue;
+        }
         // Must exist verbatim in summary.
         if (!summary.includes(token)) continue;
         const normKey = token.toLowerCase();
@@ -446,25 +484,14 @@ function formatDateDisplay(dateStr) {
   return `${days[d.getUTCDay()]} ${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 }
 
-export function extractInfographicInput(markdown) {
-  const fm = parseBriefingFrontmatter(markdown);
-  const date = typeof fm.date === 'string' ? fm.date : '';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    return { skip: true, reason: 'missing_or_invalid_date' };
-  }
-
-  const lead = selectLeadTheme(fm.themes);
-  if (!lead) {
-    return { skip: true, reason: 'no_accelerating_implement_or_evaluate_theme' };
-  }
-
-  const summary = String(lead.summary ?? '');
+function extractThemeInput(theme, date) {
+  const summary = String(theme.summary ?? '');
   const stats = extractStats(summary);
   if (stats.length < 3) {
     return {
       skip: true,
       reason: `insufficient_verified_stats: found ${stats.length}, need 3`,
-      lead_theme: lead.name,
+      lead_theme: theme.name,
     };
   }
 
@@ -474,16 +501,16 @@ export function extractInfographicInput(markdown) {
     return {
       skip: true,
       reason: 'no_verified_tradeoff_or_context_found',
-      lead_theme: lead.name,
+      lead_theme: theme.name,
     };
   }
   // The callout must be a verbatim slice of the summary (ellipsis aside) so no unverified number is printed.
   const calloutCore = tradeoff.text.replace(/\.\.\.$/, '');
   if (tradeoff.fallback && !normalizeWs(summary).toLowerCase().includes(normalizeWs(calloutCore).toLowerCase())) {
-    return { skip: true, reason: 'context_not_verbatim', lead_theme: lead.name };
+    return { skip: true, reason: 'context_not_verbatim', lead_theme: theme.name };
   }
 
-  // Final hard check: every stat value and every tradeoff chart bar value must exist verbatim in lead.summary.
+  // Final hard check: every stat value and every tradeoff chart bar value must exist verbatim in theme.summary.
   const chartValues = (tradeoff.charts ?? []).flatMap((c) => c.bars.map((b) => String(b.value)));
   const verifiedSubstrings = [...new Set([...stats.map((s) => s.value), ...chartValues])];
   for (const val of verifiedSubstrings) {
@@ -491,20 +518,22 @@ export function extractInfographicInput(markdown) {
       return {
         skip: true,
         reason: `verbatim_check_failed: ${val}`,
-        lead_theme: lead.name,
+        lead_theme: theme.name,
       };
     }
   }
 
-  const leadShort = shortThemeName(lead.name);
+  const leadShort = shortThemeName(theme.name);
   const hero = stats[0];
-  let headline = `${leadShort}: ${hero.value} ${hero.caption}`.replace(/\.$/, '') + '.';
+  let headline = `${leadShort}: ${hero.value} ${hero.caption}`.replace(/\.$/, '');
   if (headline.length > 78) {
-    headline = headline.slice(0, 75).replace(/\s+\S*$/, '').trim() + '.';
+    headline = headline.slice(0, 75).replace(/\s+\S*$/, '').trim();
+    while (DANGLING_END_RE.test(headline)) headline = headline.replace(DANGLING_END_RE, '').trim();
   }
+  headline = headline + '.';
   const cleanHeadline = cleanForbidden(headline);
   if (!cleanHeadline) {
-    return { skip: true, reason: 'forbidden_char_in_headline', lead_theme: lead.name };
+    return { skip: true, reason: 'forbidden_char_in_headline', lead_theme: theme.name };
   }
 
   const input = {
@@ -525,7 +554,7 @@ export function extractInfographicInput(markdown) {
       ...(tradeoff.charts.length > 0 ? { charts: tradeoff.charts } : {}),
     },
     ...(tradeoff.fallback ? { callout_source: 'summary_context' } : {}),
-    source_label: cleanSourceLabel(lead),
+    source_label: cleanSourceLabel(theme),
     briefing_url: `https://rewritelabs.io/ai-news-feed/${date}/`,
     footer_line: 'rewritelabs.io/ai-news-feed',
     verified_substrings: verifiedSubstrings,
@@ -533,6 +562,32 @@ export function extractInfographicInput(markdown) {
   };
 
   return { skip: false, input };
+}
+
+export function extractInfographicInput(markdown) {
+  const fm = parseBriefingFrontmatter(markdown);
+  const date = typeof fm.date === 'string' ? fm.date : '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return { skip: true, reason: 'missing_or_invalid_date' };
+  }
+
+  const themes = Array.isArray(fm.themes) ? fm.themes : [];
+  const lead = selectLeadTheme(themes);
+  if (!lead) {
+    return { skip: true, reason: 'no_accelerating_implement_or_evaluate_theme' };
+  }
+
+  // Try the lead theme first; if it lacks 3 verified stats (or fails another gate),
+  // walk the remaining themes in page order and use the first one that qualifies.
+  const candidates = [lead, ...themes.filter((t) => t !== lead)];
+  let firstSkip = null;
+  for (const theme of candidates) {
+    const res = extractThemeInput(theme, date);
+    if (!res.skip) return res;
+    if (!firstSkip) firstSkip = res;
+  }
+
+  return firstSkip ?? { skip: true, reason: 'no_qualifying_theme', lead_theme: lead.name };
 }
 
 function main() {

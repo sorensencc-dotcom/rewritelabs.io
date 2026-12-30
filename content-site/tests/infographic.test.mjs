@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   extractInfographicInput,
+  extractStats,
   parseBriefingFrontmatter,
   selectLeadTheme,
 } from '../scripts/infographic/extract.mjs';
@@ -175,6 +176,107 @@ themes:
   const result = extractInfographicInput(md);
   assert.equal(result.skip, true);
   assert.match(result.reason, /insufficient_verified_stats/);
+});
+
+test('extractStats matches unit-count tokens verbatim and scores below %/$/x', () => {
+  const unitOnly = 'Audit logged 7-day retention, 136-field schema validation, and 153 native system queries in staging.';
+  const unitStats = extractStats(unitOnly).map((s) => s.value);
+  assert.deepEqual(unitStats.sort(), ['136-field', '153 native system queries', '7-day']);
+
+  const mixed = 'Pipeline hit 94.3% accuracy at $0.028/task and 5x speed over a 7-day audit with 136-field schemas.';
+  const mixedStats = extractStats(mixed).map((s) => s.value);
+  assert.deepEqual(mixedStats, ['94.3%', '$0.028/task', '5x']);
+});
+
+test('extractStats rejects dates, years, version numbers, and bare small counts', () => {
+  const noise = 'Alphabet filed an Item 1.05 Form 8-K for a Dec 24-25, 2026 intrusion involving Gemini 4; separately November 3 and 4 saw 2 incidents and 404 errors.';
+  assert.deepEqual(extractStats(noise), []);
+
+  const prefixGuard = 'December 24-day window and Gemini 4 models plus version 2 checks should not match.';
+  assert.deepEqual(extractStats(prefixGuard), []);
+});
+
+test('extractInfographicInput falls back to next qualifying theme in page order', () => {
+  const md = `---
+title: "AI Synthesis Briefing: December 4, 2026"
+date: 2026-12-04
+sourcesEvaluated: 3
+confidenceScore: 0.8
+themes:
+  - name: "Lead Without Enough Stats"
+    delta7d: "accelerating"
+    summary: "Vendor disclosed an Item 1.05 filing covering a 7-day retention window on December 24-25, 2026."
+    tags: ["IMPLEMENT"]
+    primarySources:
+      - title: "Vendor Security"
+        url: "https://example.com/security"
+  - name: "Second Also Thin"
+    delta7d: "accelerating"
+    summary: "Cloud provider launched a preview with zero surcharge on December 28, 2026."
+    tags: ["IMPLEMENT","EVALUATE"]
+    primarySources:
+      - title: "Cloud Blog"
+        url: "https://example.com/cloud"
+  - name: "Third Theme Has Rich Stats"
+    delta7d: "accelerating"
+    summary: "Benchmarks hit 94.3% accuracy at $0.028/task with 5x throughput; however cold-start latency remains high."
+    tags: ["EVALUATE"]
+    primarySources:
+      - title: "Benchmark Blog"
+        url: "https://example.com/bench"
+---
+`;
+  const result = extractInfographicInput(md);
+  assert.equal(result.skip, false, `unexpected skip: ${result.reason}`);
+  assert.equal(result.input.lead_theme, 'Third Theme Has Rich Stats');
+  assert.equal(result.input.source_label, 'Source: Benchmark Blog');
+  assert.deepEqual(result.input.stats.map((s) => s.value), ['94.3%', '$0.028/task', '5x']);
+});
+
+test('extractInfographicInput skips cleanly when no theme has 3 verified stats', () => {
+  const md = `---
+title: "AI Synthesis Briefing: December 5, 2026"
+date: 2026-12-05
+sourcesEvaluated: 2
+confidenceScore: 0.8
+themes:
+  - name: "Thin Lead"
+    delta7d: "accelerating"
+    summary: "Vendor shipped an Item 1.05 notice for December 24-25, 2026."
+    tags: ["IMPLEMENT"]
+    primarySources:
+      - title: "Vendor"
+        url: "https://example.com/1"
+  - name: "Thin Second"
+    delta7d: "stable"
+    summary: "Model updated with 7-day retention only."
+    tags: ["EVALUATE"]
+    primarySources:
+      - title: "Vendor 2"
+        url: "https://example.com/2"
+---
+`;
+  const result = extractInfographicInput(md);
+  assert.equal(result.skip, true);
+  assert.match(result.reason, /insufficient_verified_stats/);
+});
+
+test('real briefing 2026-12-30.md falls back to Supermemory Learner-1 theme with verbatim stats', () => {
+  const md = fs.readFileSync(path.join(briefingsDir, '2026-12-30.md'), 'utf8');
+  const fm = parseBriefingFrontmatter(md);
+  const supermemory = fm.themes.find((t) => /Supermemory/i.test(t.name));
+  assert.ok(supermemory, 'expected Supermemory theme in 2026-12-30.md');
+
+  const result = extractInfographicInput(md);
+  assert.equal(result.skip, false, `unexpected skip: ${result.reason}`);
+  assert.equal(result.input.date, '2026-12-30');
+  assert.match(result.input.lead_theme, /Supermemory/i);
+  assert.equal(result.input.source_label, 'Source: Supermemory');
+  assert.equal(result.input.stats.length, 3);
+  for (const st of result.input.stats) {
+    assert.ok(supermemory.summary.includes(st.value), `${st.value} not verbatim in Supermemory summary`);
+  }
+  assert.ok(!/\s(?:and|or|the|a|an|of|to|in)\.$/i.test(result.input.headline), `dangling headline: ${result.input.headline}`);
 });
 
 test('briefingImageFor returns infographic path when PNG exists and /og.png fallback otherwise', () => {
