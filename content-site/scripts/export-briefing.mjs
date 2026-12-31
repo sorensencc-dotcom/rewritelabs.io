@@ -72,6 +72,7 @@ export function validatePayload(p) {
       fail(`theme "${t.name}" must not contain internal operator directives or repository names`);
     }
     if (!DELTAS.includes(t.delta7d)) fail(`delta7d must be one of ${DELTAS.join(', ')}`);
+    if (typeof t.tags === 'string') t.tags = [t.tags];
     if (t.tags !== undefined && !isStringList(t.tags, MAX.topic)) fail(`theme "${t.name}" tags must be a list of short text values`);
     if (!Array.isArray(t.primarySources) || t.primarySources.length === 0 || t.primarySources.length > MAX.sources) {
       fail(`theme "${t.name}" needs at least one primary source`);

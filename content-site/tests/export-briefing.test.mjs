@@ -71,7 +71,14 @@ test('rejects wrong types that would fail the whole site build or change what is
   assert.throws(() => validatePayload({ ...base(), summary: { x: 1 } }), /summary/);
   assert.throws(() => validatePayload({ ...base(), title: 42 }), /title/);
   assert.throws(() => validatePayload({ ...base(), confidenceScore: Number.NaN }), /confidenceScore/);
-  assert.throws(() => validatePayload(withTheme({ tags: 'RESEARCH' })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: 42 })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: '' })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: '   ' })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: 'x'.repeat(61) })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: 'line1\nline2' })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: [1] })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: [''] })), /tags/);
+  assert.throws(() => validatePayload(withTheme({ tags: {} })), /tags/);
   assert.throws(() => validatePayload(withTheme({ name: 7 })), /name/);
   assert.throws(() => validatePayload([]), /object/);
 });
@@ -130,6 +137,32 @@ test('rejects internal operator directives and internal repository names', () =>
     () => validatePayload({ ...base(), themes: [{ ...theme(), name: 'Update cic-jev' }] }),
     /internal operator directives/,
   );
+});
+
+test('coerces a bare string theme tags value to a one-element list in output frontmatter', () => {
+  const stringTagsPayload = withTheme({ tags: 'IMPLEMENT' });
+  const arrayTagsPayload = withTheme({ tags: ['IMPLEMENT'] });
+  const renderedFromString = renderBriefing(stringTagsPayload);
+  const renderedFromArray = renderBriefing(arrayTagsPayload);
+  assert.deepEqual(stringTagsPayload.themes[0].tags, ['IMPLEMENT']);
+  assert.match(renderedFromString, /^    tags: \["IMPLEMENT"\]$/m);
+  assert.equal(renderedFromString, renderedFromArray);
+
+  const multiThemePayload = {
+    ...base(),
+    date: '2026-12-31',
+    themes: [
+      { ...theme(), name: 'vLLM-Router Shifts to Agent-Aware Program Scheduling', tags: 'IMPLEMENT' },
+      { ...theme(), name: 'Theme Two', tags: 'WATCH' },
+      { ...theme(), name: 'Theme Three', tags: 'RESEARCH' },
+      { ...theme(), name: 'Theme Four', tags: 'BENCHMARK' },
+      { ...theme(), name: 'Theme Five', tags: 'DEPLOY' },
+    ],
+  };
+  const multiRendered = renderBriefing(multiThemePayload);
+  for (const tag of ['IMPLEMENT', 'WATCH', 'RESEARCH', 'BENCHMARK', 'DEPLOY']) {
+    assert.match(multiRendered, new RegExp(`^    tags: \\["${tag}"\\]$`, 'm'));
+  }
 });
 
 test('all published briefings in src/content/briefings contain zero leaked internal directives', () => {
