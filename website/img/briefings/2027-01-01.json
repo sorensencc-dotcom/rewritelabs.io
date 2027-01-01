@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2027-01-01",
+  "asset_file": "2027-01-01.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2027-01-01.png",
+  "template": "big-number",
+  "template_reason": "doy_1_odd_fallback_no_charts",
+  "lead_theme": "SpaceXSI Grok 5 Beta: 1.8T Looped",
+  "status": "ready",
+  "generated_at": "2027-01-01T15:12:39.842788+00:00",
+  "render_seconds": 1.97,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 207664,
+  "sha256": "660199abc0be56d2af0f8829ec3c6ff4d554d8908cd0a90807ac00780b8d8ea5",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Fri Jan 1, 2027): SpaceXSI Grok 5 Beta: 1.8T Looped: 86% median utilization of 136 kW racks. Key stats: 86% median utilization of 136 kW racks; 50% off during beta; 67.5% on CodeBench 4.1 at $4.27/task. Context: 67.7% on Terminal-Bench 4.1, 85.0% on SWE-Marathon v1.2, and 94.8% on SpaceX GNC Eval, though it trails on HLE-Diamond at 60.2% versus Opus 5.6 at 75.9%. Source: Grok 5 Beta Release.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2027-01-01/",
+  "source_label": "Source: Grok 5 Beta Release",
+  "verified_numbers": [
+    "86%",
+    "50%",
+    "67.5%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
