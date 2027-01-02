@@ -1,0 +1,41 @@
+{
+  "brand": "rewrite-labs",
+  "date": "2027-01-02",
+  "asset_file": "2027-01-02.png",
+  "asset_type": "infographic",
+  "image_url": "https://rewritelabs.io/img/briefings/2027-01-02.png",
+  "template": "big-number",
+  "template_reason": "doy_2_even",
+  "lead_theme": "Blind Structured Multi-Agent Reviews Beat",
+  "status": "ready",
+  "generated_at": "2027-01-02T15:12:24.908323+00:00",
+  "render_seconds": 1.22,
+  "dimensions": {
+    "width": 1600,
+    "height": 900
+  },
+  "file_size_bytes": 192521,
+  "sha256": "26dc0b8f21d6fa5750933a68c69619183ac364c049b7c8ddae34e7efeae95080",
+  "alt_text": "Rewrite Labs Daily AI Briefing infographic (Sat Jan 2, 2027): Blind Structured Multi-Agent Reviews Beat: 96.6% recall in 261 seconds. Key stats: 96.6% recall in 261 seconds average versus; 94.9% in 341 seconds for open-chat deliberation; 24% reported in briefing. Tradeoff: Tradeoff: blind two-stage review prevents early-consensus anchoring and cuts 24% latency versus open-chat deliberation, but increases wall-clock time on multi-table audits.... Source: Chorus.",
+  "briefing_url": "https://rewritelabs.io/ai-news-feed/2027-01-02/",
+  "source_label": "Source: Chorus",
+  "verified_numbers": [
+    "96.6%",
+    "94.9%",
+    "24%"
+  ],
+  "gates": {
+    "dimensions_ok": true,
+    "overflow_ok": true,
+    "fonts_loaded": [
+      "Host Grotesk 400",
+      "Host Grotesk 500",
+      "Atkinson Hyperlegible Mono 400",
+      "Atkinson Hyperlegible Mono 500"
+    ],
+    "missing_fonts": [],
+    "verbatim_check_ok": true,
+    "forbidden_chars_ok": true
+  },
+  "errors": []
+}
